@@ -356,6 +356,28 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 .natal .dec.l{left:1.5%}.natal .dec.r{right:1.5%;animation-delay:-1.4s}
 .foot .xm{display:flex;gap:6px;margin-left:auto;align-items:flex-end}.foot .xm svg{width:34px;height:40px}
 @media (prefers-reduced-motion:reduce){.lights i,.rays .orn,.natal .dec{animation:none}}
+
+/* ===== DUFAN CUAN (cover) ===== */
+.dpark{border:4px solid var(--gold);border-radius:26px;overflow:hidden;background:var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.dpark .dh{padding:clamp(16px,3vw,26px) clamp(14px,3vw,26px) 4px;text-align:center;background:linear-gradient(180deg,#E4262F,#c81f28)}
+.dpark .dh h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,6.4vw,60px);line-height:1;color:var(--cream);text-shadow:3px 3px 0 var(--ink);margin:6px 0 4px}
+.dpark .dh h3 span{color:var(--gold)}
+.dpark .dh p{color:#fff;font-weight:700;margin:0 auto 12px;max-width:62ch}
+.dpark svg.scene{display:block;width:100%;height:auto;background:linear-gradient(180deg,#0B1F55 0,#1D43A0 100%)}
+.dpark .rides{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));padding:14px clamp(12px,2.4vw,20px) 0}
+.dpark .rides button{display:flex;flex-direction:column;gap:3px;text-align:left;padding:12px 14px;border-radius:16px;border:2px dashed var(--gold);background:var(--ink2);cursor:pointer;position:relative}
+.dpark .rides button .no{font-family:var(--display);font-weight:800;font-size:28px;color:var(--hot);line-height:1}
+.dpark .rides button b{font-family:var(--display);font-size:17px;color:var(--cream);line-height:1.1}
+.dpark .rides button small{color:var(--muted);font-size:12px;font-weight:600}
+.dpark .rides button[aria-pressed="true"]{background:var(--gold);border-style:solid}
+.dpark .rides button[aria-pressed="true"] .no{color:var(--red)}.dpark .rides button[aria-pressed="true"] b,.dpark .rides button[aria-pressed="true"] small{color:var(--ink)}
+.dpark .dpan{margin:12px clamp(12px,2.4vw,20px) 0;background:var(--ink2);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.dpark .dpan h4{font-family:var(--display);font-size:22px;color:var(--gold);margin:0 0 6px}
+.dpark .dpan p{margin:4px 0}
+.dpark .dpan .btn{margin-top:10px}
+.dpark .dfoot{padding:12px clamp(12px,2.4vw,20px) 16px;color:var(--muted);font-weight:700;font-size:13px;text-align:center}
+.dpark .dfoot b{color:var(--gold)}
+.dpark .rn{cursor:pointer}.dpark .rn:focus{outline:none}.dpark .rn:focus circle,.dpark .rn:hover circle{stroke:#fff}
 </style>
 </head>
 <body>
@@ -477,6 +499,19 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
     <p class="lead" style="font-size:15px;margin-bottom:10px">Cuan Desember datang dari lima sumber. Ketuk tiap kartu untuk melihat rincian dan angkanya.</p>
     <div class="imap" id="imap" role="group" aria-label="Sumber insentif"></div>
     <div class="ipanel" id="ipan" aria-live="polite"></div>
+  </div>
+  <div class="sec">
+    <div class="dpark" id="dpark">
+      <div class="dh">
+        <span class="burst">TIKET MASUK GRATIS · 1–31 DES</span>
+        <h3>Selamat datang di <span>DUFAN CUAN!</span></h3>
+        <p>Toko kita taman hiburan. Customer tidak dipaksa naik semua wahana, tapi setiap wahana ditunjukkan. Roller coaster (GPO) tidak boleh di-skip!</p>
+      </div>
+      <svg class="scene" id="dscene" viewBox="0 0 640 300" role="group" aria-label="Taman Dufan Cuan dengan empat wahana. Ketuk nomor untuk membuka penjelasan"></svg>
+      <div class="rides" id="drides" role="group" aria-label="Pilih wahana"></div>
+      <div class="dpan" id="dpan" aria-live="polite"></div>
+      <div class="dfoot">Jangan fast track: <b>dampingi customer</b> melewati wahana yang relevan. Closing adalah hasil, mendampingi adalah kewajiban.</div>
+    </div>
   </div>
   <div class="sec">
     <h3>Empat senjata, <span>satu shift</span></h3>
@@ -1643,6 +1678,48 @@ function put(id,v,ok,gone,now){var e=document.getElementById(id),s=document.getE
 put('dN',dd(11,25),'Siapkan toko, rak, dan senyum','Selamat Natal!','Semoga laris');
 put('dY',dd(11,31),'Kejar L1 sebelum tutup buku','Hari terakhir, gas!','Tutup tahun');
 var pk=dd(11,11),pe=dd(11,20);var e1=document.getElementById('dP'),e2=document.getElementById('dPs');if(e1){if(pk>0){e1.textContent=pk+' hari';e2.textContent='Peak Day 11–20 Des mulai'}else if(pe>=0){e1.textContent='AKTIF!';e2.textContent='Sampai 20 Des, voucher Rp10.000 per Rp120.000'}else{e1.textContent='Selesai';e2.textContent='Pakai voucher mulai 21 Des'}}
+})();
+
+/* ===== dufan cover ===== */
+(function(){
+var sc=document.getElementById('dscene');if(!sc)return;
+var R=[
+ {n:'GPO',sub:'Roller coaster · wajib',x:195,y:34,w:'Semua customer, kecuali yang jelas terburu-buru.',a:'Dudukkan customer, cek tensi gratis, tawarkan cek lengkap (gula darah, kolesterol, asam urat), lalu rekomendasikan produk GPO.',i:'Pillar 3 (GPO) + item GPO berlabel ProMax = Pillar 1'},
+ {n:'Penyakit ringan',sub:'Kora-kora di kasir',x:392,y:34,w:'Batuk, pilek, demam, pusing, maag, diare, gatal, nyeri ringan.',a:'Gali keluhan dulu, cek daftar short ED di kasir, kalau tidak ada jalankan MK Paket Alpro.',i:'Clearance Pillar 2 · MK Pillar 3 · MK/greenlist ProMax Pillar 1'},
+ {n:'ProMax & Clearance',sub:'Bianglala pilihan',x:505,y:34,w:'Customer menunggu, atau ada kebutuhan sendi, berat badan, BAB, hati, stamina, fokus.',a:'Dengarkan kebutuhan, cocokkan dengan jalur ProMax, satu kalimat pembuka, lalu ajak ke Clearance Zone.',i:'FCS ProMax Pillar 1 (Rp150.000 + komisi 6% naik ke 8%) · Clearance Pillar 2'},
+ {n:'Member / VIP',sub:'Pintu keluar',x:598,y:158,w:'Customer belum terdaftar sebagai member.',a:'Sebelum customer pergi: cek status member, daftarkan, aktifkan WhatsApp toko, lalu tawarkan ProMax yang sesuai.',i:'Recruitment RR / New Member Pillar 3 · tawarkan ProMax ke member'}];
+var ns='http://www.w3.org/2000/svg',sel=0;
+var st='';for(var k=0;k<34;k++){st+='<circle cx="'+((k*53)%640)+'" cy="'+((k*37)%130+6)+'" r="'+(k%3?1:1.8)+'" fill="#FFF6E0" opacity=".7"/>'}
+sc.innerHTML=st+
+'<g id="dsup" stroke="#7F93D1" stroke-width="3" opacity=".6"></g>'+
+'<path id="dtrk" d="M100 238 Q130 50 172 150 T244 88 T312 170 L334 238" fill="none" stroke="#FFC629" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>'+
+'<path d="M100 238 Q130 50 172 150 T244 88 T312 170 L334 238" fill="none" stroke="#E4262F" stroke-width="2.5" stroke-dasharray="6 8" class="flowpath"/>'+
+'<g><rect x="-13" y="-10" width="26" height="14" rx="4" fill="#E4262F" stroke="#FFF6E0" stroke-width="2"/><circle cx="-6" cy="-3" r="3" fill="#FFF6E0"/><circle cx="5" cy="-3" r="3" fill="#FFF6E0"/><animateMotion dur="6s" repeatCount="indefinite" rotate="auto"><mpath href="#dtrk"/></animateMotion></g>'+
+/* kora-kora */
+'<g><line x1="392" y1="86" x2="360" y2="240" stroke="#7F93D1" stroke-width="5"/><line x1="392" y1="86" x2="424" y2="240" stroke="#7F93D1" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" values="-32 392 86;32 392 86;-32 392 86" dur="4.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" keyTimes="0;.5;1"/><line x1="392" y1="86" x2="392" y2="186" stroke="#FFF6E0" stroke-width="4"/><path d="M356 186 H428 Q420 214 392 218 Q364 214 356 186Z" fill="#EF5B2A" stroke="#FFC629" stroke-width="3"/><circle cx="376" cy="182" r="5" fill="#FFF6E0"/><circle cx="392" cy="180" r="5" fill="#FFF6E0"/><circle cx="408" cy="182" r="5" fill="#FFF6E0"/></g><circle cx="392" cy="86" r="7" fill="#FFC629"/></g>'+
+/* bianglala */
+'<g><line x1="505" y1="136" x2="476" y2="240" stroke="#7F93D1" stroke-width="5"/><line x1="505" y1="136" x2="534" y2="240" stroke="#7F93D1" stroke-width="5"/><g><animateTransform attributeName="transform" type="rotate" from="0 505 136" to="360 505 136" dur="26s" repeatCount="indefinite"/><circle cx="505" cy="136" r="64" fill="none" stroke="#FFC629" stroke-width="4"/><circle cx="505" cy="136" r="38" fill="none" stroke="#FFC629" stroke-width="2" opacity=".6"/>'+
+(function(){var o='',c=['#E4262F','#37E8A8','#EF5B2A','#fff','#4D8DFF','#E4262F','#37E8A8','#EF5B2A'];for(var i=0;i<8;i++){var a=i*Math.PI/4,x=505+64*Math.cos(a),y=136+64*Math.sin(a);o+='<line x1="505" y1="136" x2="'+x.toFixed(1)+'" y2="'+y.toFixed(1)+'" stroke="#FFC629" stroke-width="2"/><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8" fill="'+c[i]+'" stroke="#0B1F55" stroke-width="2"/>'}return o})()+
+'</g><circle cx="505" cy="136" r="8" fill="#FFC629"/></g>'+
+/* pintu keluar */
+'<g><rect x="566" y="190" width="62" height="50" rx="4" fill="#1D43A0" stroke="#FFC629" stroke-width="3"/><path d="M558 192 L597 164 L636 192Z" fill="#E4262F" stroke="#FFC629" stroke-width="3" stroke-linejoin="round"/><rect x="578" y="208" width="38" height="32" fill="#0B1F55"/><text x="597" y="204" text-anchor="middle" font-size="11" font-weight="800" fill="#FFF6E0" font-family="Bricolage Grotesque,Arial Black,sans-serif">EXIT</text><path d="M583 232 H611" stroke="#FFC629" stroke-width="3" stroke-dasharray="4 4"/></g>'+
+/* gerbang masuk */
+'<g><rect x="10" y="176" width="12" height="64" fill="#EF5B2A"/><rect x="62" y="176" width="12" height="64" fill="#EF5B2A"/><rect x="2" y="150" width="80" height="30" rx="8" fill="#E4262F" stroke="#FFC629" stroke-width="3"/><text x="42" y="171" text-anchor="middle" font-size="12" font-weight="800" fill="#FFF6E0" font-family="Bricolage Grotesque,Arial Black,sans-serif">DUFAN</text></g>'+
+/* tanah + jalur */
+'<rect x="0" y="240" width="640" height="60" fill="#0a1640"/><rect x="0" y="238" width="640" height="6" fill="#FFC629"/>'+
+'<path d="M46 270 H598" stroke="#FFF6E0" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round" opacity=".7"/>'+
+'<g fill="#FFC629" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="12" text-anchor="middle"><text x="195" y="288">1 GPO</text><text x="392" y="288">2 RINGAN</text><text x="505" y="288">3 PROMAX</text><text x="598" y="288">4 MEMBER</text></g>'+
+'<g id="dnd" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800"></g>';
+try{var tk=document.getElementById('dtrk'),L=tk.getTotalLength(),sp=document.getElementById('dsup'),h='';for(var q=0;q<=1;q+=.07){var pt=tk.getPointAtLength(L*q);h+='<line x1="'+pt.x.toFixed(1)+'" y1="'+(pt.y+4).toFixed(1)+'" x2="'+pt.x.toFixed(1)+'" y2="240"/>'}sp.innerHTML=h}catch(e){}
+var nd=document.getElementById('dnd'),bt=document.getElementById('drides'),pn=document.getElementById('dpan'),nodes=[],btns=[];
+function pick(i){sel=i;btns.forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});nodes.forEach(function(g,j){g.firstChild.setAttribute('fill',j===i?'#FFC629':'#E4262F');g.childNodes[1].setAttribute('fill',j===i?'#0B1F55':'#FFF6E0')});
+ var r=R[i];pn.innerHTML='<h4>Wahana '+(i+1)+' · '+r.n+' <span style="font-size:14px;color:var(--muted)">('+r.sub+')</span></h4><p><b>Kapan dibuka:</b> '+r.w+'</p><p><b>Aksi di kasir:</b> '+r.a+'</p><p><b>Pillar dan insentif:</b> '+r.i+'</p><a class="btn" href="#hal-6">Buka alur lengkap di Halaman 6</a>'}
+R.forEach(function(r,i){
+ var g=document.createElementNS(ns,'g');g.setAttribute('class','rn');g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label','Wahana '+(i+1)+' '+r.n);
+ g.innerHTML='<circle cx="'+r.x+'" cy="'+r.y+'" r="19" fill="#E4262F" stroke="#FFC629" stroke-width="4"/><text x="'+r.x+'" y="'+(r.y+8)+'" text-anchor="middle" font-size="22" fill="#FFF6E0">'+(i+1)+'</text>';
+ g.addEventListener('click',function(){pick(i)});g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(i)}});nd.appendChild(g);nodes.push(g);
+ var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed','false');b.innerHTML='<span class="no">'+(i+1)+'</span><b>'+r.n+'</b><small>'+r.sub+'</small>';b.addEventListener('click',function(){pick(i)});bt.appendChild(b);btns.push(b)});
+pick(0);
 })();
 calc();show();
 })();

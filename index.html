@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year-End Cuan Outlet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Palette: plum ink ground, sale red + hot orange + gold as the shout colours, mint only for "good" state.
+   Layout idea: one poster-like page at a time, tabs on top, each page ends in something to tap or calculate. */
+:root{
+  --ink:#0B1F55; --ink2:#14307A; --ink3:#1D43A0;
+  --red:#E4262F; --hot:#EF5B2A; --gold:#FFC629; --cream:#FFF6E0; --mint:#37E8A8;
+  --muted:#BCCBF2; --line:rgba(255,244,214,.18);
+  --display:'Bricolage Grotesque','Arial Black',system-ui,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--ink) radial-gradient(rgba(255,198,41,.09) 2px,transparent 2.6px) 0 0/36px 36px;color:var(--cream);font-family:var(--body);font-size:16px;line-height:1.5}
+h1,h2,h3,h4{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.05}
+p{margin:0}
+a{color:var(--gold)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+
+/* top bar + tabs */
+.bar{position:sticky;top:0;z-index:20;background:rgba(11,31,85,.96);border-bottom:2px solid var(--gold);backdrop-filter:blur(6px)}
+.bar-in{max-width:1100px;margin:0 auto;padding:8px 16px;display:flex;gap:12px;align-items:center}
+.logo{font-family:var(--display);font-weight:800;font-size:15px;letter-spacing:.02em;color:var(--gold);white-space:nowrap}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;min-width:0;flex:1;padding:2px}
+.tabs a{flex:0 0 auto;text-decoration:none;color:var(--cream);font-weight:700;font-size:13px;padding:8px 12px;border-radius:999px;border:1.5px solid var(--line);white-space:nowrap;min-height:40px;display:flex;align-items:center;gap:6px}
+.tabs a b{font-family:var(--display);color:var(--gold)}
+.tabs a[aria-current="page"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.tabs a[aria-current="page"] b{color:var(--red)}
+
+main{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
+.pg{display:none}
+.pg.on{display:block}
+.pg-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.kicker{font-family:var(--display);font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--hot);text-transform:uppercase}
+.pg-head h2{font-size:clamp(34px,6vw,60px);font-weight:800;color:var(--cream)}
+.pg-head h2 em{font-style:normal;color:var(--gold)}
+.lead{max-width:62ch;color:var(--muted);font-size:17px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--ink2);border:1.5px solid var(--line);border-radius:18px;padding:18px;min-width:0}
+.card h3{font-size:22px;margin-bottom:8px}
+.card h4{font-size:16px;color:var(--gold);margin-bottom:6px}
+.card.red{background:var(--red);border-color:var(--red)}
+.card.gold{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.card.gold h4{color:var(--red)}
+.card.hot{background:var(--hot);color:var(--ink);border-color:var(--hot)}
+.say{font-style:italic;border-left:4px solid var(--gold);padding:6px 0 6px 12px;margin-top:10px;color:var(--cream)}
+.gold .say{border-color:var(--red);color:var(--ink)}
+.tag{display:inline-block;font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.08em;padding:4px 10px;border-radius:999px;background:var(--gold);color:var(--ink);text-transform:uppercase}
+.tag.r{background:var(--red);color:#fff}
+.tag.m{background:var(--mint);color:var(--ink)}
+.tag.o{background:var(--hot);color:var(--ink)}
+.sec{margin-top:30px}
+.sec>h3{font-size:clamp(24px,4vw,34px);margin-bottom:12px}
+.sec>h3 span{color:var(--gold)}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+
+/* controls */
+.row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:700;color:var(--muted);min-width:140px;flex:1}
+select,input[type=number]{background:var(--ink);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--cream);width:100%}
+.seg{display:inline-flex;border:1.5px solid var(--gold);border-radius:999px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:10px 16px;min-height:44px;font-weight:700;cursor:pointer;color:var(--cream)}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--ink)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--ink)}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.chk:has(input:checked){border-color:var(--mint);background:rgba(55,232,168,.12)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:800;border:0;border-radius:999px;padding:12px 22px;min-height:46px;cursor:pointer;text-decoration:none;font-size:16px}
+.btn.alt{background:transparent;color:var(--gold);border:2px solid var(--gold)}
+.btn:hover{filter:brightness(1.08)}
+
+/* result strip */
+.result{background:var(--gold);color:var(--ink);border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:space-between}
+.result .big{font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1}
+.result small{font-weight:700;display:block}
+.stack{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--ink);margin-top:12px;border:1px solid var(--line)}
+.stack i{display:block;height:100%;transition:width .35s}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--c)}
+
+/* tables */
+.tw{overflow-x:auto;border-radius:14px;border:1.5px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--ink3);font-family:var(--display);font-size:14px;color:var(--gold);white-space:nowrap}
+td.hl,th.hl{background:var(--gold);color:var(--ink);font-weight:800}
+tr.hlr td:first-child{box-shadow:inset 4px 0 0 var(--gold);font-weight:800}
+
+/* flow */
+.flow{display:flex;gap:6px;align-items:stretch;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}
+.flow>.st{flex:1 0 150px;border-radius:14px;padding:12px;background:var(--ink3);border:2px solid transparent;text-align:left;cursor:pointer;min-height:96px}
+.flow>.st[aria-pressed="true"]{border-color:var(--gold);background:var(--red)}
+.flow .n{font-family:var(--display);font-weight:800;font-size:28px;color:var(--gold);line-height:1}
+.flow .t{font-family:var(--display);font-weight:800;font-size:18px}
+.flow .d{font-size:13px;color:var(--muted)}
+.flow>.ar{flex:0 0 auto;align-self:center;color:var(--hot);font-size:22px;font-weight:800}
+.flow.static>.st{cursor:default}
+
+/* ladder */
+.ladder{display:grid;gap:8px}
+.step{display:flex;gap:12px;align-items:center;border-radius:14px;padding:12px 14px;background:var(--ink);border:2px solid var(--line)}
+.step.on{border-color:var(--gold);background:var(--ink3)}
+.step .pc{font-family:var(--display);font-weight:800;font-size:22px;min-width:84px;color:var(--gold)}
+.step.on .pc{color:var(--mint)}
+.meter{height:14px;border-radius:99px;background:var(--ink);overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--gold));transition:width .3s}
+
+/* poster blocks */
+.rays{background:repeating-conic-gradient(from 0deg at 50% 118%,var(--hot) 0 6deg,var(--red) 6deg 12deg);border-radius:26px;position:relative;overflow:hidden;padding:clamp(22px,5vw,56px) 16px 0;text-align:center;border:3px solid var(--gold)}
+.rays h1{font-weight:800;font-size:clamp(54px,14vw,150px);line-height:.88;color:var(--cream);text-shadow:4px 4px 0 var(--ink),8px 8px 0 rgba(11,31,85,.35);letter-spacing:-.02em}
+.rays h1 span{color:var(--gold)}
+.burst{display:inline-block;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:800;padding:8px 18px;border-radius:8px;transform:rotate(-3deg);font-size:clamp(16px,3vw,26px);margin-bottom:14px;box-shadow:4px 4px 0 var(--ink)}
+.hero-sub{font-size:clamp(17px,2.4vw,24px);font-weight:700;margin:16px auto 0;max-width:34ch;color:var(--cream);text-shadow:0 2px 0 rgba(11,31,85,.5)}
+.pricebar{margin-top:22px;margin-left:-16px;margin-right:-16px;background:var(--ink);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:center;align-items:center;border-top:3px solid var(--gold)}
+.pricebar b{font-family:var(--display);font-size:clamp(26px,5vw,44px);color:var(--gold)}
+.ticker{overflow:hidden;white-space:nowrap;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:800;margin:14px -16px 0;padding:8px 0;border-block:2px solid var(--ink)}
+.ticker div{display:inline-block;padding-left:100%;animation:tick 28s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none;padding-left:16px}.meter i,.stack i{transition:none}}
+.weap{display:flex;flex-direction:column;gap:6px;text-align:left;text-decoration:none;color:var(--cream);background:var(--ink2);border:2px solid var(--gold);border-radius:18px;padding:16px;min-height:150px;position:relative}
+.weap:hover{transform:translateY(-3px);background:var(--ink3)}
+.weap .no{font-family:var(--display);font-weight:800;font-size:44px;color:var(--hot);line-height:1}
+.weap h3{font-size:24px;color:var(--gold)}
+.weap p{font-size:14px;color:var(--muted)}
+.big-n{font-family:var(--display);font-weight:800;font-size:clamp(30px,6vw,48px);color:var(--gold);line-height:1}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dh{font-size:12px;text-align:center;color:var(--muted);font-weight:700}
+.cal button{min-height:48px;border-radius:10px;border:2px solid transparent;font-family:var(--display);font-weight:800;font-size:16px;cursor:pointer;background:var(--ink3);color:var(--cream)}
+.cal button.pk{background:var(--red);color:#fff}
+.cal button.rd{background:var(--mint);color:var(--ink)}
+.cal button[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold)}
+.cal .sp{visibility:hidden}
+
+.sticker{display:inline-block;transform:rotate(-2deg);background:var(--cream);color:var(--red);font-family:var(--display);font-weight:800;padding:4px 12px;border-radius:6px}
+ul.tight{margin:6px 0 0;padding-left:20px}
+ul.tight li{margin:4px 0}
+.oklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.oklist li label{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--ink)}
+.oklist input{width:22px;height:22px;margin-top:2px;accent-color:var(--mint);flex:0 0 auto}
+.oklist li:has(input:checked) label{border-color:var(--mint);background:rgba(55,232,168,.1)}
+.pledge{background:var(--cream);color:var(--ink);border-radius:22px;padding:22px;text-align:center;border:4px solid var(--gold);outline:3px solid var(--red);outline-offset:-12px}
+.pledge .big-n{color:var(--red)}
+.pledge input{background:#fff;color:var(--ink);border-color:var(--red);max-width:220px;text-align:center;font-weight:800;font-size:20px}
+
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:15;background:rgba(11,31,85,.97);border-top:2px solid var(--gold);padding:8px 16px}
+.pager-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pager .of{font-family:var(--display);font-weight:800;color:var(--gold)}
+@media (max-width:560px){.logo{display:none}.cal button{min-height:44px;font-size:14px}}
+
+.logo{display:flex;align-items:center;gap:8px}
+.logo .lg{width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--hot)}
+.logoplate{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#fff;margin:0 auto 12px;border:4px solid var(--gold);box-shadow:0 6px 0 rgba(11,31,85,.45)}
+.logoplate img{width:100%;height:100%;display:block}
+.art{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,3vw,34px);margin-top:18px;padding:0 8px}
+.art svg{filter:drop-shadow(4px 6px 0 rgba(11,31,85,.5));flex:0 1 auto}
+.art .a1{width:clamp(70px,14vw,140px)}.art .a2{width:clamp(150px,34vw,360px)}.art .a3{width:clamp(70px,13vw,130px)}.art .a4{width:clamp(56px,10vw,100px)}
+.sticker-burst{position:absolute;right:clamp(6px,3vw,36px);top:clamp(6px,3vw,30px);width:clamp(96px,17vw,170px);aspect-ratio:1;transform:rotate(12deg)}
+.sticker-burst svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(3px 4px 0 rgba(11,31,85,.5))}
+.sticker-burst div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:var(--gold);line-height:.95;text-align:center}
+.sticker-burst b{font-size:clamp(22px,4vw,40px);color:#fff}.sticker-burst small{font-size:clamp(10px,1.6vw,15px)}
+.pgi{width:84px;height:84px;flex:0 0 auto;filter:drop-shadow(3px 4px 0 rgba(0,0,0,.3))}
+.pg-head{align-items:center}
+.pg-head>div:first-of-type{flex:1 1 280px}
+.tks{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:6px}
+.tk{position:relative;background:var(--gold);color:var(--ink);border-radius:14px;padding:16px 22px;display:flex;flex-direction:column;gap:2px;border:2px dashed var(--ink)}
+.tk::before,.tk::after{content:"";position:absolute;width:24px;height:24px;border-radius:50%;background:var(--ink);top:50%;margin-top:-12px;border:2px solid var(--cream)}
+.tk::before{left:-13px}.tk::after{right:-13px}
+.tk.r{background:var(--red);color:#fff}.tk.o{background:var(--hot);color:var(--ink)}
+.tk .v{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,46px);line-height:1}
+.tk .k{font-family:var(--display);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+.foot{margin-top:40px;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ink2);border:1.5px solid var(--line)}
+.foot img{width:46px;height:46px;border-radius:50%;background:#fff}
+.foot p{font-size:13px;color:var(--muted)}.foot b{color:var(--gold)}
+/* games */
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:10px}
+.hud .box{background:var(--ink);border:1.5px solid var(--gold);border-radius:12px;padding:6px 14px;min-width:96px}
+.hud .box small{display:block;font-size:11px;color:var(--muted);font-weight:700}
+.hud .box b{font-family:var(--display);font-size:26px;color:var(--gold);line-height:1}
+.arena{position:relative;height:380px;overflow:hidden;border-radius:16px;background:linear-gradient(180deg,#1D43A0,#0B1F55);border:2px solid var(--gold);touch-action:manipulation}
+.arena .msg{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:16px;background:rgba(11,31,85,.8);z-index:3}
+.it{position:absolute;top:-64px;width:58px;height:58px;border-radius:50%;border:3px solid var(--cream);font-family:var(--display);font-weight:800;font-size:15px;cursor:pointer;animation:fall linear forwards;box-shadow:0 4px 0 rgba(0,0,0,.35);padding:0;line-height:1}
+.it.coin{background:var(--gold);color:var(--ink)}.it.vch{background:var(--hot);color:#fff}.it.ed{background:var(--red);color:#fff;border-color:var(--gold)}
+.it.hit{animation:pop .35s forwards!important;pointer-events:none}
+@keyframes fall{to{transform:translateY(470px)}}
+@keyframes pop{from{transform:scale(1)}to{transform:scale(1.6);opacity:0}}
+.opt{display:block;width:100%;text-align:left;margin-top:8px;padding:12px 14px;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--ink);cursor:pointer;font-weight:700}
+.opt:hover{border-color:var(--gold)}
+.opt.ok{background:rgba(55,232,168,.18);border-color:var(--mint)}.opt.no{background:rgba(228,38,47,.25);border-color:var(--red)}
+.qp{display:flex;gap:6px;margin-bottom:10px}.qp i{flex:1;height:8px;border-radius:9px;background:var(--ink)}.qp i.d{background:var(--mint)}.qp i.w{background:var(--red)}.qp i.c{background:var(--gold)}
+.rk-pool{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.rk-pool button{padding:12px 14px;min-height:46px;border-radius:12px;border:2px solid var(--gold);background:var(--ink);font-weight:700;cursor:pointer}
+.rk-pool button.used{background:var(--mint);color:var(--ink);border-color:var(--mint)}
+.rk-pool button.bad{background:var(--red);border-color:var(--red);animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cfwrap{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.cfwrap i{position:absolute;top:-20px;width:10px;height:16px;border-radius:2px}
+
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mc{min-height:76px;border-radius:12px;border:2px solid var(--gold);background:var(--ink3);font-family:var(--display);font-weight:800;cursor:pointer;color:transparent;padding:4px;font-size:13px;line-height:1.1}
+.mc:not(.f):not(.m)::after{content:"?";color:var(--gold);font-size:28px}
+.mc.f{color:var(--cream);background:var(--ink2)}.mc.m{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.lampc{display:flex;gap:12px;align-items:center;background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:10px 12px}
+.lamp{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:3px solid var(--cream);box-shadow:0 0 14px currentColor}
+.lamp.g{background:var(--mint);color:var(--mint)}.lamp.y{background:var(--gold);color:var(--gold)}.lamp.r{background:var(--red);color:var(--red)}
+.route{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.route .rs{padding:10px 14px;border-radius:12px;font-family:var(--display);font-weight:800;background:var(--ink3);border:2px solid var(--line)}
+.route .rs.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}.route .rs.skip{opacity:.45;text-decoration:line-through}
+.route .ar{color:var(--hot);font-weight:800}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.bd{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:2px dashed var(--line);font-weight:700;font-size:13px;color:var(--muted)}
+.bd svg{width:22px;height:22px;opacity:.35}
+.bd.on{border:2px solid var(--gold);background:var(--gold);color:var(--ink)}.bd.on svg{opacity:1}
+.seglen{display:flex;gap:4px;margin-top:10px}.seglen i{display:block;height:14px;border-radius:9px;background:var(--ink);overflow:hidden;position:relative}.seglen i b{position:absolute;inset:0;width:0;background:linear-gradient(90deg,var(--hot),var(--gold))}
+input[type=range]{width:100%;accent-color:var(--gold);min-height:36px}
+
+@keyframes glow{0%,100%{text-shadow:4px 4px 0 var(--ink),8px 8px 0 rgba(11,31,85,.35)}50%{text-shadow:4px 4px 0 var(--ink),0 0 26px #FFC629,0 0 50px #FF5A1F}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dash{to{stroke-dashoffset:-40}}
+@keyframes cfall{from{top:-70px;transform:rotate(0)}to{top:110%;transform:rotate(360deg)}}
+@keyframes cl{to{transform:translateX(-50%)}}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.rays{isolation:isolate}
+.rays h1 span{animation:glow 2.4s ease-in-out infinite}
+.coinrain{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.coinrain svg{position:absolute;top:-70px;opacity:.7;animation:cfall linear infinite}
+.sticker-burst{animation:wob 3s ease-in-out infinite}
+.cuanline{overflow:hidden;white-space:nowrap;margin:26px 0 4px;pointer-events:none}
+.cuanline div{display:inline-block;font-family:var(--display);font-weight:800;font-size:clamp(44px,11vw,96px);line-height:1;color:transparent;-webkit-text-stroke:2px var(--gold);animation:cl 22s linear infinite;letter-spacing:.04em}
+.cuanline div b{-webkit-text-stroke:0;color:var(--hot)}
+.bob{animation:floatY 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.spark{position:absolute;width:18px;height:18px;animation:twinkle 2.2s ease-in-out infinite;pointer-events:none}
+.pgi{animation:floatY 3.2s ease-in-out infinite}
+.flowpath{stroke-dasharray:10 10;animation:dash 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.rays h1 span,.coinrain svg,.sticker-burst,.cuanline div,.bob,.pgi,.flowpath,.spark{animation:none}.coinrain{display:none}}
+.shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:10px}
+.sk{position:relative;border-radius:12px;border:2px solid var(--line);background:var(--ink);padding:10px 8px 8px;text-align:center;cursor:pointer;min-height:118px;display:flex;flex-direction:column;gap:2px;align-items:center}
+.sk svg{width:42px;height:42px}
+.sk b{font-size:13px;line-height:1.15}.sk small{color:var(--muted)}
+.sk .ch{position:absolute;top:-8px;right:-6px;background:var(--red);color:#fff;font-family:var(--display);font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;border:2px solid var(--gold)}
+.sk.sold{background:rgba(55,232,168,.16);border-color:var(--mint);cursor:default}.sk.sold .ch{background:var(--mint);color:var(--ink)}
+details.fq{background:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:0 14px;margin-top:8px}
+details.fq summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:48px;list-style:none;display:flex;gap:10px;align-items:center}
+details.fq summary::before{content:"+";font-family:var(--display);color:var(--gold);font-size:24px;width:20px}
+details.fq[open] summary::before{content:"–"}
+details.fq[open]{border-color:var(--gold)}
+details.fq p{padding:0 0 14px 30px;color:var(--cream)}
+.flip{min-height:140px;border-radius:16px;border:2px solid var(--gold);padding:14px;text-align:left;cursor:pointer;background:var(--red);color:#fff;font-weight:700;width:100%}
+.flip small{display:block;font-family:var(--display);font-weight:800;letter-spacing:.1em;margin-bottom:6px;color:var(--gold)}
+.flip[aria-pressed="true"]{background:var(--mint);color:var(--ink)}.flip[aria-pressed="true"] small{color:var(--red)}
+.skl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:6px;max-height:460px;overflow:auto;padding:2px}
+.skl div{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--ink);border:1px solid var(--line);font-size:13px}
+.skl code{font-family:var(--body);font-size:11px;color:var(--gold);flex:0 0 auto}
+.skl i{font-style:normal;flex:0 0 auto;width:10px;height:10px;border-radius:50%}
+input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--cream);width:100%}
+.rtrack{position:relative;height:96px;margin:6px 8px 0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-gift" viewBox="0 0 100 100"><rect x="14" y="44" width="72" height="48" rx="4" style="fill:var(--red)"/><rect x="8" y="32" width="84" height="18" rx="4" style="fill:var(--hot)"/><rect x="44" y="32" width="12" height="60" style="fill:var(--gold)"/><path d="M50 32C30 4 6 20 34 32Z" style="fill:var(--gold)"/><path d="M50 32C70 4 94 20 66 32Z" style="fill:var(--gold)"/></symbol>
+<symbol id="i-bag" viewBox="0 0 100 110"><path d="M33 36V26a17 17 0 0 1 34 0v10" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--cream)"/><rect x="12" y="34" width="76" height="70" rx="8" style="fill:var(--gold)"/><polygon points="50,52 56,65 70,66 59,75 63,89 50,81 37,89 41,75 30,66 44,65" style="fill:var(--red)"/></symbol>
+<symbol id="i-tag" viewBox="0 0 100 100"><g transform="rotate(-20 50 50)"><path d="M12 24H64L92 50 64 76H12Z" style="fill:var(--hot)"/><circle cx="25" cy="50" r="6" style="fill:var(--ink)"/><text x="55" y="60" font-size="30" font-weight="800" text-anchor="middle" style="fill:var(--cream);font-family:var(--display)">%</text></g></symbol>
+<symbol id="i-scooter" viewBox="0 0 200 120"><circle cx="45" cy="92" r="21" stroke-width="6" style="fill:var(--ink);stroke:var(--cream)"/><circle cx="45" cy="92" r="6" style="fill:var(--gold)"/><circle cx="160" cy="92" r="21" stroke-width="6" style="fill:var(--ink);stroke:var(--cream)"/><circle cx="160" cy="92" r="6" style="fill:var(--gold)"/><path d="M22 84Q18 52 58 50L104 50Q112 72 132 80L138 92 66 92Q40 92 22 84Z" style="fill:var(--hot)"/><path d="M52 44H104Q112 44 112 50H46Q46 44 52 44Z" style="fill:var(--ink)"/><path d="M150 92 137 38M122 36H146" fill="none" stroke-width="6" stroke-linecap="round" style="stroke:var(--cream)"/><circle cx="150" cy="46" r="6" style="fill:var(--gold)"/><rect x="58" y="58" width="38" height="16" rx="4" style="fill:var(--cream)"/><text x="77" y="70" font-size="11" font-weight="800" text-anchor="middle" style="fill:var(--ink);font-family:var(--display)">ALPRO</text></symbol>
+<symbol id="i-trophy" viewBox="0 0 100 100"><path d="M30 12H70V40a20 20 0 0 1-40 0Z" style="fill:var(--gold)"/><path d="M30 20H15a4 4 0 0 0-4 4c0 14 8 20 22 22M70 20H85a4 4 0 0 1 4 4c0 14-8 20-22 22" fill="none" stroke-width="5" style="stroke:var(--gold)"/><rect x="44" y="58" width="12" height="16" style="fill:var(--gold)"/><rect x="28" y="74" width="44" height="12" rx="3" style="fill:var(--hot)"/><polygon points="50,20 54,30 64,30 56,36 59,46 50,40 41,46 44,36 36,30 46,30" style="fill:var(--red)"/></symbol>
+<symbol id="i-pill" viewBox="0 0 100 100"><rect x="36" y="8" width="28" height="84" rx="9" style="fill:var(--cream)"/><rect x="8" y="36" width="84" height="28" rx="9" style="fill:var(--cream)"/><rect x="42" y="14" width="16" height="72" rx="5" style="fill:var(--mint)"/><rect x="14" y="42" width="72" height="16" rx="5" style="fill:var(--mint)"/></symbol>
+<symbol id="i-mega" viewBox="0 0 100 100"><path d="M10 40L62 16V84L10 60Z" style="fill:var(--hot)"/><rect x="4" y="40" width="16" height="20" rx="3" style="fill:var(--red)"/><path d="M70 34Q88 50 70 66M76 20Q104 50 76 80" fill="none" stroke-width="5" stroke-linecap="round" style="stroke:var(--gold)"/><path d="M24 62 30 86H42L38 58Z" style="fill:var(--cream)"/></symbol>
+<symbol id="i-ticket" viewBox="0 0 220 100"><path d="M10 4H210a10 10 0 0 1 10 10V34a16 16 0 0 0 0 32V86a10 10 0 0 1-10 10H10A10 10 0 0 1 0 86V66a16 16 0 0 0 0-32V14A10 10 0 0 1 10 4Z" style="fill:var(--gold)"/><path d="M150 12V88" stroke-dasharray="6 6" stroke-width="3" style="stroke:var(--ink)"/><text x="75" y="62" font-size="34" font-weight="800" text-anchor="middle" style="fill:var(--red);font-family:var(--display)">VOUCHER</text><text x="185" y="62" font-size="26" font-weight="800" text-anchor="middle" style="fill:var(--ink);font-family:var(--display)">10K</text></symbol>
+<symbol id="i-burst" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.0,9.8 69.1,3.8 72.8,15.9 85.4,14.6 84.1,27.2 96.2,30.9 90.2,42.0 100.0,50.0 90.2,58.0 96.2,69.1 84.1,72.8 85.4,85.4 72.8,84.1 69.1,96.2 58.0,90.2 50.0,100.0 42.0,90.2 30.9,96.2 27.2,84.1 14.6,85.4 15.9,72.8 3.8,69.1 9.8,58.0 0.0,50.0 9.8,42.0 3.8,30.9 15.9,27.2 14.6,14.6 27.2,15.9 30.9,3.8 42.0,9.8" style="fill:var(--red);stroke:var(--gold);stroke-width:2.5"/></symbol>
+<symbol id="i-coin" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" style="fill:#FFC629;stroke:#E8970C" stroke-width="6"/><circle cx="50" cy="50" r="33" fill="none" stroke-width="3" style="stroke:#E8970C"/><text x="50" y="62" font-size="32" font-weight="800" text-anchor="middle" style="fill:#B96A00;font-family:var(--display)">Rp</text></symbol>
+<symbol id="i-moneybag" viewBox="0 0 100 110"><path d="M34 14Q50 26 66 14L60 30H40Z" style="fill:var(--hot)"/><path d="M40 30Q6 52 10 84Q14 104 50 104Q86 104 90 84Q94 52 60 30Z" style="fill:var(--gold);stroke:#E8970C" stroke-width="3"/><rect x="38" y="28" width="24" height="7" rx="3" style="fill:var(--red)"/><text x="50" y="82" font-size="34" font-weight="800" text-anchor="middle" style="fill:var(--red);font-family:var(--display)">Rp</text></symbol>
+<symbol id="i-note" viewBox="0 0 160 80"><rect x="3" y="3" width="154" height="74" rx="8" style="fill:var(--mint);stroke:var(--ink)" stroke-width="3"/><circle cx="80" cy="40" r="22" style="fill:var(--cream);stroke:var(--ink)" stroke-width="3"/><text x="80" y="48" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink);font-family:var(--display)">Rp</text><circle cx="22" cy="40" r="9" style="fill:none;stroke:var(--ink)" stroke-width="3"/><circle cx="138" cy="40" r="9" style="fill:none;stroke:var(--ink)" stroke-width="3"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 100 100"><path d="M50 6C70 22 72 52 64 70H36C28 52 30 22 50 6Z" style="fill:var(--cream)"/><circle cx="50" cy="38" r="9" style="fill:var(--ink3);stroke:var(--red)" stroke-width="3"/><path d="M36 58L18 74 22 88 38 76ZM64 58L82 74 78 88 62 76Z" style="fill:var(--red)"/><path d="M42 72H58L50 98Z" style="fill:var(--hot)"/><path d="M45 72H55L50 88Z" style="fill:var(--gold)"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 100 100"><path d="M50 0C54 32 68 46 100 50 68 54 54 68 50 100 46 68 32 54 0 50 32 46 46 32 50 0Z" style="fill:var(--gold)"/></symbol>
+</defs></svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="logo"><img class="lg" src="logo.jpg" alt="Apotek Alpro"><span>YEAR-END CUAN</span></div>
+    <nav class="tabs" id="tabs" aria-label="Halaman briefing"></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ 1 COVER ============ -->
+<section class="pg" id="hal-1" aria-labelledby="t1">
+  <div class="rays">
+    <div class="sticker-burst" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-burst"/></svg><div><small>HIT</small><b>L1</b><small>WAJIB</small></div></div>
+    <div class="logoplate"><img src="logo.jpg" alt="Logo Apotek Alpro"></div>
+    <div class="burst">DESEMBER 2026 · 1–31 DES</div>
+    <h1 id="t1">YEAR-END<br><span>CUAN!</span></h1>
+    <p class="hero-sub">Siapa yang siap menjemput cuan bulan ini?</p>
+    <div class="art" aria-hidden="true">
+      <svg class="a1" viewBox="0 0 100 100"><use href="#i-gift"/></svg>
+      <svg class="a4" viewBox="0 0 100 100"><use href="#i-tag"/></svg>
+      <svg class="a2" viewBox="0 0 200 120"><use href="#i-scooter"/></svg>
+      <svg class="a4" viewBox="0 0 100 100"><use href="#i-trophy"/></svg>
+      <svg class="a3" viewBox="0 0 100 110"><use href="#i-bag"/></svg>
+    </div>
+    <div class="pricebar">
+      <div><small>Toko Silver hit L1, tiap orang bawa pulang</small><br><b class="num" id="cu">Rp700.000</b></div>
+      <div><small>sebelum komisi produk</small><br><span class="tag r">4 senjata · 1 payung FCS ProMax</span></div>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true"><div>YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★ VOUCHER PEAK DAY 11–20 DES ★ TOP SPENDER ★ RAK RAPI, ED HABIS ★ HIT L1 WAJIB ★ YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★</div></div>
+
+  <div class="sec">
+    <h3>Empat senjata, <span>satu shift</span></h3>
+    <div class="grid g4">
+      <a class="weap" href="#hal-4"><span class="no">1</span><h3>PILAR</h3><p>FCS ProMax, Rak + Clearance ED, GPO · MK · RR. Komisi naik jadi 8% dan ada undian motor.</p></a>
+      <a class="weap" href="#hal-7"><span class="no">2</span><h3>VOUCHER</h3><p>Normal Day dan Peak Day. Jelaskan cara dapat dan cara pakai.</p></a>
+      <a class="weap" href="#hal-7"><span class="no">3</span><h3>PROMOSI</h3><p>Flash Sale dan 30 produk fokus. Tawarkan satu yang pas.</p></a>
+      <a class="weap" href="#hal-7"><span class="no">4</span><h3>TOP SPENDER</h3><p>Etawalin Group dan Natureline. Catat ke pelanggan yang tepat.</p></a>
+    </div>
+  </div>
+  <div class="sec row" style="justify-content:space-between;align-items:center">
+    <p class="lead">Satu pesan untuk semua orang di toko: <b style="color:var(--gold)">mulai dari hari pertama, jangan tunggu minggu kedua.</b></p>
+    <span style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#hal-2">Hitung cuanku →</a><a class="btn alt" href="#hal-9">Main mini games</a><button type="button" class="btn" id="rain" style="background:var(--red);color:#fff">Hujan cuan!</button></span>
+  </div>
+</section>
+
+<!-- ============ 2 HITUNG ============ -->
+<section class="pg" id="hal-2" aria-labelledby="t2">
+  <div class="pg-head">
+    <div><div class="kicker">Langkah 1 · Hitung</div><h2 id="t2">Berapa <em>cuanmu</em>?</h2></div>
+    <p class="lead">Pilih kategori toko dan level. Angka di bawah dihitung langsung. Level dan kategori outlet mengikuti master target dari AM.</p>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <label class="f" for="cat">Kategori toko
+        <select id="cat"><option>Bronze</option><option selected>Silver</option><option>Gold</option><option>Platinum</option><option>Titanium</option></select></label>
+      <label class="f" for="lvl">Level outlet tercapai
+        <select id="lvl"><option value="0" selected>L1 · wajib</option><option value="1">L2</option><option value="2">L3</option></select></label>
+      <div class="f" style="flex:0 0 auto"><span id="roleLbl">Peran</span>
+        <div class="seg" role="group" aria-labelledby="roleLbl"><button type="button" id="rStaff" aria-pressed="true">Staf</button><button type="button" id="rBM" aria-pressed="false">BM</button></div></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label class="chk"><input type="checkbox" id="bst"> FCS outlet ≥ 32% dari total penjualan (booster)</label>
+      <label class="chk"><input type="checkbox" id="p1" checked> Pillar 1 hit</label>
+      <label class="chk"><input type="checkbox" id="p2" checked> Pillar 2 hit</label>
+      <label class="chk"><input type="checkbox" id="p3" checked> Pillar 3 hit</label>
+    </div>
+    <div class="result" style="margin-top:14px" aria-live="polite">
+      <div><small>Cuan per orang bulan ini, sebelum komisi produk</small><span class="big num" id="tot">Rp700.000</span></div>
+      <div id="brk" style="font-weight:700"></div>
+    </div>
+    <div class="stack" id="stk" aria-hidden="true"></div>
+    <div class="legend" id="lgd"></div>
+  </div>
+
+  <div class="sec">
+    <h3>Omzet WIN per orang, <span>per bulan</span></h3>
+    <div class="tw"><table id="tier"></table></div>
+    <p class="note">Contoh toko Silver, staf, sebelum komisi produk, booster FCS dan Champion Pool: L1 Rp250.000 + Rp450.000 = Rp700.000 · L2 Rp350.000 + Rp450.000 = Rp800.000 · L3 Rp600.000 + Rp450.000 = Rp1.050.000.</p>
+  </div>
+
+<div class="cuanline" aria-hidden="true"><div>CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b></div></div>
+  <div class="sec">
+    <h3>Naik tangga <span>cuan</span></h3>
+    <div class="card"><div id="stairs"></div><p class="note" aria-live="polite" id="stn2">Ketuk anak tangga untuk berpindah level. Total sudah termasuk Rp450.000 dari tiga pilar yang memenuhi syarat, sebelum komisi produk.</p></div>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <h3>Tangga cuan, <span style="color:var(--gold)">semua kategori</span></h3>
+      <div id="bars" style="margin-top:6px"></div>
+      <p class="note" id="barn" aria-live="polite">Ketuk batang untuk melihat nominalnya. Batang emas = pilihanmu di kalkulator.</p>
+    </div>
+    <div class="card red">
+      <h3 style="color:var(--gold)">Hitung Champion Pool</h3>
+      <label class="f" for="cpm" style="color:var(--cream)">Bulan outlet hit minimal L1 (Jul–Des): <b id="cpl" style="color:var(--gold)">4</b>
+        <input type="range" id="cpm" min="0" max="6" value="4"></label>
+      <label class="f" for="cpg" style="color:var(--cream);margin-top:8px">Gaji pokok (Rp, boleh dikosongkan)<input type="number" id="cpg" min="0" step="100000" placeholder="contoh 4000000"></label>
+      <div class="result" style="margin-top:12px;background:var(--ink)" aria-live="polite"><div><small style="color:var(--muted)" id="cps">—</small><span class="big num" id="cpt" style="color:var(--gold)">—</span></div></div>
+      <p class="note" style="color:var(--cream)">Dibayar 15 Januari 2027, hanya untuk yang masih aktif pada tanggal itu. Satu bulan, Desember, bisa menentukan pengali kamu.</p>
+    </div>
+  </div>
+
+  <div class="sec grid g3">
+    <div class="card gold"><h4>Tambahan BM</h4><p><b>+Rp200.000</b> tiap kali outlet mencapai salah satu level (L1, L2 atau L3), di atas Omzet WIN yang sama dengan staf.</p></div>
+    <div class="card hot"><h4 style="color:var(--ink)">Booster FCS 32%</h4><p>Porsi FCS outlet minimal 32% dari total penjualan: bonus ALPRO WIN naik <b>30% untuk staf</b> dan <b>50% untuk BM</b>. Cek persentasenya tiap hari.</p></div>
+    <div class="card red"><h4 style="color:var(--gold)">Champion Pool</h4><p>Desember adalah bulan terakhir H2 2026. Hit minimal L1 selama <b>4, 5 atau 6 bulan</b> = <b>0,5x · 0,7x · 1,0x gaji pokok</b>, dibayar <b>15 Januari 2027</b>, untuk yang masih aktif di tanggal itu.</p></div>
+  </div>
+</section>
+
+<!-- ============ 3 BRIEFING ============ -->
+<section class="pg" id="hal-3" aria-labelledby="t3">
+  <div class="pg-head">
+    <div><div class="kicker">Langkah 2–4 · Bakar, Payung, Kunci</div><h2 id="t3">Cara BM <em>membakar</em> tim</h2></div>
+    <p class="lead">Empat langkah, sekitar 7–10 menit. Ketuk tiap langkah untuk melihat kalimat yang bisa langsung diucapkan.</p>
+  </div>
+
+  <div class="flow" id="bflow" role="group" aria-label="Urutan briefing"></div>
+  <div class="card gold" id="bbox" style="margin-top:12px" aria-live="polite"></div>
+
+  <div class="sec card">
+    <h3>Pengatur waktu <span style="color:var(--gold)">briefing 9 menit</span></h3>
+    <div class="row" style="align-items:center">
+      <div class="result" style="flex:1 1 260px" aria-live="off"><div><small id="bts">Siap dimulai</small><span class="big num" id="btt">09:00</span></div></div>
+      <div class="row" style="gap:8px"><button type="button" class="btn" id="bgo">Mulai</button><button type="button" class="btn alt" id="brs">Atur ulang</button></div>
+      <label class="chk"><input type="checkbox" id="bfs"> Simulasi cepat</label>
+    </div>
+    <div class="seglen" id="bseg"></div>
+    <p class="say" id="bsay"></p>
+  </div>
+
+  <div class="sec">
+    <h3>Pesan yang <span>wajib sampai</span> ke staf</h3>
+    <div class="grid g4">
+      <div class="card"><span class="big-n">1</span><h4 style="margin-top:6px">Mulai hari pertama</h4><p>Nilai ProMax dihitung sepanjang bulan. Yang mulai terlambat harus mengejar pace harian jauh lebih tinggi di akhir bulan.</p></div>
+      <div class="card"><span class="big-n">2</span><h4 style="margin-top:6px">Jangan berhenti di 100%</h4><p>Toko yang berhenti di 100% kehilangan komisi 8%. Batasnya 110% target nilai ProMax.</p></div>
+      <div class="card"><span class="big-n">3</span><h4 style="margin-top:6px">Rak dan bukti</h4><p>Rak selesai, difoto dan di-upload pada tanggal 11–20. Satu rak yang belum di-upload membuat Pillar 2 gugur.</p></div>
+      <div class="card"><span class="big-n">4</span><h4 style="margin-top:6px">Catat dengan benar</h4><p>Short ED di Menu 4 seketika setelah transaksi. Top Spender dicatat ke pelanggan dan pool yang tepat.</p></div>
+    </div>
+  </div>
+  <div class="sec card">
+    <h3 style="margin-bottom:6px">Penutup briefing: <span style="color:var(--gold)">sebut angkamu</span></h3>
+    <p>Setiap orang menyebut angka cuannya sendiri sebelum bubar. Lanjut ke Halaman 8 untuk menulis janji tim.</p>
+    <a class="btn" style="margin-top:12px" href="#hal-8">Ke janji tim →</a>
+  </div>
+</section>
+
+<!-- ============ 4 PILAR 1 ============ -->
+<section class="pg" id="hal-4" aria-labelledby="t4">
+  <div class="pg-head">
+    <div><div class="kicker">Senjata 1 · Pillar 1</div><h2 id="t4">FCS <em>ProMax</em></h2></div>
+    <p class="lead">Dihitung by value, tanpa minimum quantity per SKU. Daftar resmi bertambah dari 66 menjadi 69 SKU. Jual dari jalur mana pun: GPO, MK, CK, greenlist, Power Life, distributor atau produk fokus.</p>
+  </div>
+
+  <div class="grid g3">
+    <div class="card"><h4>Semua jalur</h4><p>Power Life · Distributor · Greenlist · Produk baru. Satu penjualan bisa dihitung ke dua pillar.</p></div>
+    <div class="card"><h4>Insentif ganda</h4><p>Tunai <b>Rp150.000</b> per staf, plus komisi <b>6% → 8%</b> saat toko di 110% atau lebih.</p></div>
+    <div class="card red"><h4 style="color:var(--gold)">Aturan emas</h4><p>Jangan men-switch produk bernilai besar ke produk ProMax yang murah. Jangan menulis "ProMax" di rak.</p></div>
+  </div>
+
+  <div class="sec">
+    <h3>Simulator <span>tangga insentif</span></h3>
+    <div class="card">
+      <div class="row">
+        <label class="f" for="tt">Target nilai ProMax toko (Rp)<input type="number" id="tt" min="0" step="100000" value="20000000"></label>
+        <label class="f" for="ts">Jumlah staf<input type="number" id="ts" min="1" step="1" value="4"></label>
+        <label class="f" for="rt">Realisasi toko (Rp)<input type="number" id="rt" min="0" step="100000" value="23000000"></label>
+        <label class="f" for="rs">Penjualan stafmu (Rp)<input type="number" id="rs" min="0" step="100000" value="5500000"></label>
+      </div>
+      <div class="ladder" style="margin-top:14px" id="lad"></div>
+      <div class="meter" style="margin-top:14px" aria-hidden="true"><i id="mt" style="width:0"></i></div>
+      <p class="note" id="mtl"></p>
+      <div class="result" style="margin-top:12px" aria-live="polite">
+        <div><small id="p1s">—</small><span class="big num" id="p1t">—</span></div>
+        <div id="p1b" style="font-weight:700"></div>
+      </div>
+      <p class="note">Target individu = target toko ÷ jumlah staf. Angka hanya simulasi. Target resmi tiap outlet dari master AM, sekitar 20–25% di atas baseline penjualan 3 bulan terakhir.</p>
+    </div>
+  </div>
+
+<div class="cuanline" aria-hidden="true"><div>CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b></div></div>
+  <div class="sec">
+    <h3>Mesin <span>cuan</span> ProMax</h3>
+    <div class="card" style="padding:10px">
+    <svg viewBox="0 0 640 300" style="width:100%;height:auto" role="img" aria-label="Empat jalur produk masuk ke FCS ProMax lalu menghasilkan tunai Rp150.000 dan komisi 8 persen">
+      <g font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="15">
+        <g><rect x="8" y="14" width="150" height="46" rx="12" fill="#EF5B2A"/><text x="83" y="43" text-anchor="middle" fill="#0B1F55">Power Life</text></g>
+        <g><rect x="8" y="84" width="150" height="46" rx="12" fill="#FFC629"/><text x="83" y="113" text-anchor="middle" fill="#0B1F55">Distributor</text></g>
+        <g><rect x="8" y="154" width="150" height="46" rx="12" fill="#37E8A8"/><text x="83" y="183" text-anchor="middle" fill="#0B1F55">Greenlist ethical</text></g>
+        <g><rect x="8" y="224" width="150" height="46" rx="12" fill="#FFF6E0"/><text x="83" y="253" text-anchor="middle" fill="#0B1F55">Produk baru</text></g>
+      </g>
+      <g fill="none" stroke="#FFC629" stroke-width="4" stroke-linecap="round" class="flowpath"><path d="M158 37C230 37 230 140 286 148"/><path d="M158 107C220 107 230 145 286 150"/><path d="M158 177C220 177 230 155 286 152"/><path d="M158 247C230 247 230 160 286 154"/></g>
+      <circle cx="340" cy="150" r="62" fill="#E4262F" stroke="#FFC629" stroke-width="5"/>
+      <text x="340" y="142" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="20" fill="#FFF6E0">FCS</text>
+      <text x="340" y="166" text-anchor="middle" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" font-size="20" fill="#FFC629">ProMax</text>
+      <g fill="none" stroke="#FFC629" stroke-width="4" stroke-linecap="round" class="flowpath"><path d="M402 130C450 100 470 80 500 70"/><path d="M402 170C450 200 470 220 500 230"/></g>
+      <g><rect x="500" y="30" width="132" height="78" rx="14" fill="#FFC629"/><text x="566" y="58" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#0B1F55">TUNAI</text><text x="566" y="90" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="#E4262F">Rp150rb</text></g>
+      <g><rect x="500" y="192" width="132" height="78" rx="14" fill="#EF5B2A"/><text x="566" y="220" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="14" fill="#0B1F55">KOMISI</text><text x="566" y="252" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="24" fill="#FFF6E0">6% → 8%</text></g>
+      <use href="#i-coin" x="470" y="108" width="34" height="34" class="bob"/><use href="#i-sparkle" x="300" y="70" width="22" height="22" class="bob"/><use href="#i-sparkle" x="392" y="214" width="18" height="18" class="bob"/>
+    </svg>
+    <p class="note" style="padding:0 8px 6px">Semua jalur dihitung by value. Satu penjualan bisa menambah dua pillar sekaligus. Tunai Rp150.000 butuh toko 100% dan target individu hit; komisi 8% butuh toko 110% atau lebih.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Pelacak <span>pace harian</span></h3>
+    <div class="card">
+      <div class="row">
+        <label class="f" for="pc1">Target nilai ProMax toko (Rp)<input type="number" id="pc1" min="0" step="1000000" value="20000000"></label>
+        <label class="f" for="pc2">Hari ini tanggal (1–31)<input type="number" id="pc2" min="1" max="31" value="15"></label>
+        <label class="f" for="pc3">Realisasi sampai hari ini (Rp)<input type="number" id="pc3" min="0" step="100000" value="9000000"></label>
+      </div>
+      <div class="grid g4" style="margin-top:12px" id="pcr"></div>
+      <p class="note">Proyeksi memakai rata-rata harian saat ini. Pace yang dibutuhkan dihitung dari sisa hari sampai 31 Des.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Kompetisi <span>YES FCS ProMax</span></h3>
+    <div class="grid g2">
+      <div class="card gold">
+        <svg viewBox="0 0 200 120" style="width:min(240px,70%);display:block;margin:-4px auto 6px;filter:drop-shadow(3px 4px 0 rgba(11,31,85,.35))" role="img" aria-label="Hadiah utama: satu unit motor"><use href="#i-scooter"/></svg><h4>Undian satu unit motor</h4>
+        <p>Sepuluh personil dengan ACV nominal ProMax tertinggi masuk undian. Spin &amp; Win memilih satu pemenang dari total <b>55 entri</b>. Ketuk peringkat untuk melihat peluangmu.</p>
+        <div class="grid" style="grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px" id="rk"></div>
+        <p class="say" id="rkt" aria-live="polite"></p>
+      </div>
+      <div class="card">
+        <h4>Hadiah juara toko, % ACV ProMax tertinggi</h4>
+        <label class="f" for="jc">Kategori toko<select id="jc"><option value="a">Titanium / Platinum / Gold</option><option value="s">Silver</option><option value="b">Bronze</option></select></label>
+        <div id="jz" style="margin-top:10px"></div>
+        <p class="note">Best Area Manager: Rp2.000.000.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec card">
+    <h3 style="margin-bottom:6px">Checklist BM <span style="color:var(--gold)">Pillar 1</span></h3>
+    <ul class="tight">
+      <li>Seluruh staf hafal daftar FCS ProMax dan script TWHW satu kondisi per produk fokus sebelum periode berjalan.</li>
+      <li>Briefing pagi: pilih jalur yang sesuai kebutuhan pelanggan, termasuk GPO, MK dan CK.</li>
+      <li>Bagi peran antar-staf supaya semua berkontribusi ke nilai ProMax.</li>
+      <li>Pantau tiga angka tiap hari: nilai outlet, nilai tiap staf, posisi toko terhadap batas 110%.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 5 RAK + 3 IN 1 ============ -->
+<section class="pg" id="hal-5" aria-labelledby="t5">
+  <div class="pg-head">
+    <div><div class="kicker">Senjata 1 · Pillar 2 dan 3</div><h2 id="t5">Rak rapi, <em>ED habis</em></h2></div>
+    <p class="lead">Dua pillar ini masing-masing Rp150.000 per orang. Pillar 2 butuh tiga syarat sekaligus. Pillar 3 butuh rata-rata tiga angka minimal 100%.</p>
+  </div>
+
+  <div class="card">
+    <span class="tag r">Pillar 2</span>
+    <h3 style="margin-top:8px">Rack Management + ED Clearance: tiga syarat, <span style="color:var(--gold)">satu Rp150.000</span></h3>
+    <ul class="oklist" style="margin-top:10px">
+      <li><label><input type="checkbox" class="p2c" checked><span><b>Syarat A · Rak (per staf).</b> Semua rak yang jadi tugasmu tuntas, foto before/after lengkap tanggal 11–20, lolos validasi.</span></label></li>
+      <li><label><input type="checkbox" class="p2c" checked><span><b>Syarat B · Clearance (per outlet).</b> Target clearance Desember tercapai: toko existing Rp5 juta, toko baru Rp2,5 juta.</span></label></li>
+      <li><label><input type="checkbox" class="p2c" checked><span><b>Syarat C · Stock take.</b> Tidak ada ED terpajang dan temuan tidak FEFO/FIFO maksimal 10 SKU per toko.</span></label></li>
+    </ul>
+    <div class="result" style="margin-top:12px" aria-live="polite"><div><small id="p2s">Centang yang sudah terpenuhi</small><span class="big num" id="p2t">Rp150.000</span></div><div id="p2w" style="font-weight:700;max-width:34ch"></div></div>
+  </div>
+
+  <div class="sec">
+    <h3>Siklus rak <span>5 langkah</span> · tanggal 11–20</h3>
+    <div class="flow static" id="rack"></div>
+    <p class="note">Cek tiga hal sebelum difoto. Jadwal siklus dan unggah bukti mengikuti arahan AM.</p>
+  </div>
+
+  <div class="sec">
+    <h3>Short ED, <span>alur mingguan</span></h3>
+    <div class="flow static" id="sed"></div>
+    <div class="grid g3" style="margin-top:12px">
+      <div class="card red"><h4 style="color:var(--gold)">Sisa ED 0 – &lt;3 bulan</h4><span class="big-n" style="color:var(--cream)">Diskon 60%</span></div>
+      <div class="card hot"><h4 style="color:var(--ink)">Sisa ED 3 – 6 bulan</h4><span class="big-n" style="color:var(--ink)">Diskon 40%</span></div>
+      <div class="card"><h4>Sisa ED &gt; 6 bulan</h4><span class="big-n">Harga normal</span></div>
+    </div>
+    <p class="note">Produk expired tidak dijual. Nilai clearance dihitung dari harga akhir di struk setelah diskon. Input Menu 4 seketika setelah transaksi: nomor struk, SKU, qty, harga final sama dengan struk. Gunakan daftar dan cutoff short ED yang dikonfirmasi AM.</p>
+  </div>
+
+  <div class="sec card">
+    <h3>Rak <span style="color:var(--gold)">clearance</span> latihan</h3>
+    <p class="lead" style="font-size:15px">Ketuk barang short ED untuk menjualnya. Nilai dihitung dari harga akhir setelah diskon. Barang dan harga hanya ilustrasi latihan.</p>
+    <div class="hud" style="margin-top:10px"><div class="box"><small>TERJUAL</small><b class="num" id="shn">0/10</b></div><div class="box"><small>NILAI CLEARANCE</small><b class="num" id="shv">Rp0</b></div><button type="button" class="btn alt" id="shr">Isi ulang rak</button></div>
+    <div class="shelf" id="shelf"></div>
+    <p class="note" id="shn2" aria-live="polite">Ingat: input Menu 4 seketika setelah transaksi, dengan nomor struk, SKU, qty dan harga final.</p>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <h3>Pelacak <span style="color:var(--gold)">clearance ED</span></h3>
+      <div class="seg" role="group" aria-label="Jenis toko" style="margin:4px 0 10px"><button type="button" id="ceE" aria-pressed="true">Toko existing Rp5 juta</button><button type="button" id="ceN" aria-pressed="false">Toko baru Rp2,5 juta</button></div>
+      <div class="row">
+        <label class="f" for="cev">Nilai clearance sampai hari ini (Rp)<input type="number" id="cev" min="0" step="100000" value="2600000"></label>
+        <label class="f" for="ced">Hari ini tanggal<input type="number" id="ced" min="1" max="31" value="15"></label>
+      </div>
+      <div id="cer" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:12px"></div>
+    </div>
+    <div class="card hot">
+      <h3 style="color:var(--ink)">Harga short ED di kasir</h3>
+      <div class="row">
+        <label class="f" for="ep" style="color:var(--ink)">Harga normal (Rp)<input type="number" id="ep" min="0" step="1000" value="50000"></label>
+        <label class="f" for="em" style="color:var(--ink)">Sisa ED (bulan)<input type="number" id="em" min="0" step="0.5" value="2"></label>
+      </div>
+      <div class="result" style="margin-top:12px;background:var(--ink);color:var(--cream)" aria-live="polite"><div><small id="eds">—</small><span class="big num" id="edt" style="color:var(--gold)">—</span></div></div>
+      <p class="note" style="color:var(--ink)">0 – &lt;3 bulan diskon 60%. 3–6 bulan diskon 40%. Lebih dari 6 bulan harga normal. Produk expired tidak dijual.</p>
+    </div>
+  </div>
+
+  <div class="sec card">
+    <span class="tag o">Pillar 3</span>
+    <h3 style="margin-top:8px">3 in 1 Basic Excellence: GPO · MK · RR</h3>
+    <div class="row" style="margin-top:8px">
+      <label class="f" for="g1">GPO (% target)<input type="number" id="g1" min="0" max="300" value="105"></label>
+      <label class="f" for="g2">MK Paket Alpro (% target)<input type="number" id="g2" min="0" max="300" value="98"></label>
+      <label class="f" for="g3">RR / New Member (% target)<input type="number" id="g3" min="0" max="300" value="104"></label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="chk"><input type="checkbox" id="g4" checked> Outlet hit target</label>
+      <label class="chk"><input type="checkbox" id="g5" checked> Target individuku hit</label>
+    </div>
+    <div class="meter" style="margin-top:12px" aria-hidden="true"><i id="gm" style="width:0"></i></div>
+    <div class="result" style="margin-top:12px" aria-live="polite"><div><small id="p3s">—</small><span class="big num" id="p3t">—</span></div><div id="p3w" style="font-weight:700;max-width:34ch"></div></div>
+    <p class="note">Nilai Pillar 3 adalah rata-rata tiga persentase. Outlet DAN individu harus hit. MK termasuk 8 SKU CK.</p>
+  </div>
+</section>
+
+<!-- ============ 6 DUFAN ============ -->
+<section class="pg" id="hal-6" aria-labelledby="t6">
+  <div class="pg-head">
+    <div><div class="kicker">Cara jualnya</div><h2 id="t6">Alur customer <em>4 station</em></h2></div>
+    <p class="lead">Konsep Dufan: pengunjung tidak dipaksa naik semua wahana, tapi setiap wahana ditunjukkan. Roller coaster (GPO) tidak boleh di-skip. Closing adalah hasil, mendampingi adalah kewajiban.</p>
+  </div>
+  <div class="card" style="padding:10px;margin-bottom:12px"><svg viewBox="0 0 600 230" style="width:100%;height:auto" role="group" aria-label="Peta empat station. Ketuk nomor untuk membuka penjelasan">
+    <path id="dpath" d="M50 150Q125 50 200 50T380 150T550 60" fill="none" stroke="#FFC629" stroke-width="5" stroke-linecap="round" class="flowpath" opacity=".8"/>
+    <circle r="9" style="fill:var(--red);stroke:var(--cream)" stroke-width="3"><animateMotion dur="7s" repeatCount="indefinite"><mpath href="#dpath"/></animateMotion></circle>
+    <g id="dnodes" font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800"></g>
+    <text x="300" y="214" text-anchor="middle" font-size="13" style="fill:var(--muted)">Jangan fast track: dampingi customer melewati station yang relevan</text>
+  </svg></div>
+  <div class="flow" id="dflow" role="group" aria-label="Pilih station"></div>
+  <div class="card gold" id="dbox" style="margin-top:12px" aria-live="polite"></div>
+
+  <div class="sec card">
+    <h3>Simulasi <span style="color:var(--gold)">rute customer</span></h3>
+    <p class="lead" style="font-size:15px">Pilih customer yang datang. Rute station yang dibuka langsung ditampilkan.</p>
+    <div class="row" id="pers" role="group" aria-label="Pilih customer" style="gap:8px;margin-top:8px"></div>
+    <div class="route" id="rte" aria-live="polite"></div>
+    <p class="say" id="rtn"></p>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <h3>Lima aturan main</h3>
+      <ol class="tight" style="padding-left:22px">
+        <li>Satu station, satu topik.</li>
+        <li>Trigger menentukan station.</li>
+        <li><b>Wajib ditunjukkan, tidak wajib dibeli.</b> Yang dinilai BM/AM adalah apakah station ditawarkan.</li>
+        <li>Penolakan bukan akhir: lanjut ke station berikutnya.</li>
+        <li>Jangan fast track dari pintu masuk ke kasir lalu keluar.</li>
+      </ol>
+    </div>
+    <div class="card red">
+      <h3 style="color:var(--gold)">Satu penjualan, dua pillar</h3>
+      <p>ProMax masuk dari semua station. Item GPO berlabel ProMax menambah Pillar 3 dan Pillar 1 sekaligus. MK atau greenlist switching berlabel ProMax dihitung ke Pillar 1, selain Pillar 2 dan 3. Yang dihitung adalah nilai ProMax dari semua station.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Dengar kebutuhan, <span>buka produk</span></h3>
+    <p class="lead" style="margin-bottom:10px">Ketuk kebutuhan yang terdengar. Maksimal satu kondisi per produk, jangan menawarkan semua sekaligus.</p>
+    <div class="row" id="needs" role="group" aria-label="Kebutuhan pelanggan" style="gap:8px"></div>
+    <div class="card" id="nbox" style="margin-top:12px" aria-live="polite"></div>
+    <p class="note">Piroflex adalah gel obat (piroxicam 0,5%), bukan suplemen; kesesuaiannya diperiksa apoteker. Ajak customer ke Clearance Zone: "Sekarang kita lagi banyak barang diskon gila-gila, mau lihat dulu?"</p>
+  </div>
+</section>
+
+<!-- ============ 7 VOUCHER PROMO TOP SPENDER ============ -->
+<section class="pg" id="hal-7" aria-labelledby="t7">
+  <div class="pg-head">
+    <div><div class="kicker">Senjata 2 · 3 · 4</div><h2 id="t7">Voucher, promo, <em>top spender</em></h2></div>
+    <p class="lead">Ketuk tanggal untuk melihat hari itu masuk Normal Day atau Peak Day, lalu hitung voucher di bawahnya.</p>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Peta Desember</h3>
+      <div class="cal" id="cal"></div>
+      <div class="legend" style="margin-top:10px"><span style="--c:var(--ink3)">Normal Day</span><span style="--c:var(--red)">Peak Day 11–20</span><span style="--c:var(--mint)">Voucher Peak Day mulai dipakai (21+)</span></div>
+      <p class="say" id="dayt" aria-live="polite"></p>
+    </div>
+    <div class="card gold">
+      <h3>Kalkulator kasir</h3>
+      <label class="f" for="bel" style="color:var(--ink)">Belanja bersih pelanggan (Rp)<input type="number" id="bel" min="0" step="10000" value="240000"></label>
+      <div class="seg" style="margin-top:10px;border-color:var(--ink)" role="group" aria-label="Jenis hari"><button type="button" id="dN" aria-pressed="false" style="color:var(--ink)">Normal Day</button><button type="button" id="dP" aria-pressed="true">Peak Day</button></div>
+      <div class="result" style="margin-top:12px;background:var(--ink);color:var(--cream)" aria-live="polite"><div><small id="vs">—</small><span class="big num" id="vt" style="color:var(--gold)">—</span></div></div>
+      <p class="say" id="vsay"></p>
+      <p style="margin-top:10px;font-size:14px"><b>Pakai mulai 21 Des:</b> satu voucher Rp10.000 tiap belanja Rp50.000, berlaku kelipatan. Belanja Rp100.000 = 2 voucher. Voucher berlaku 30 hari sejak tanggal tercetak di struk.</p>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Tiga voucher, <span>tiga tiket</span></h3>
+    <div class="tks">
+      <div class="tk"><span class="k">Normal Day · belanja Rp500.000</span><span class="v">Rp30.000</span><span>Pakai min. belanja Rp120.000, semua periode.</span></div>
+      <div class="tk o"><span class="k">Normal Day · belanja Rp1.000.000</span><span class="v">Rp50.000 + GWP</span><span>Pakai min. belanja Rp200.000, semua periode.</span></div>
+      <div class="tk r"><span class="k">Peak Day 11–20 Des · tiap Rp120.000</span><span class="v">Rp10.000</span><span>Berlaku kelipatan. Pakai mulai 21 Des.</span></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h3>Tiga voucher <span>yang harus hafal</span></h3>
+    <div class="tw"><table>
+      <tr><th>Voucher</th><th>Cara mendapat</th><th>Cara pakai</th></tr>
+      <tr><td><b>Rp30.000</b></td><td>Normal Day (1–10 &amp; 21–31 Des). Belanja Rp500.000.</td><td>Minimum belanja Rp120.000. Bisa dipakai di semua periode.</td></tr>
+      <tr><td><b>Rp50.000 + GWP</b></td><td>Normal Day. Belanja Rp1.000.000 dapat voucher dan hadiah (GWP).</td><td>Semua periode, minimum belanja Rp200.000.</td></tr>
+      <tr><td><b>Rp10.000</b></td><td>Peak Day (11–20 Des). Satu voucher tiap Rp120.000 belanja bersih setelah diskon dan potongan voucher. Berlaku kelipatan.</td><td>Mulai 21 Des. Satu voucher tiap Rp50.000 belanja. Berlaku kelipatan.</td></tr>
+    </table></div>
+  </div>
+
+<div class="cuanline" aria-hidden="true"><div>CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b></div></div>
+  <div class="sec card">
+    <h3>Podium <span style="color:var(--gold)">Top Spender</span></h3>
+    <svg viewBox="0 0 600 250" style="width:100%;height:auto;max-width:640px;display:block;margin:0 auto" role="img" aria-label="Podium: peringkat 1 sampai 3 Grand Prize, peringkat 4 sampai 10 Exclusive Prize">
+      <g font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" text-anchor="middle">
+        <rect x="90" y="120" width="130" height="90" rx="8" fill="#1D43A0" stroke="#FFC629" stroke-width="3"/><text x="155" y="170" font-size="40" fill="#FFF6E0">2</text>
+        <rect x="235" y="85" width="130" height="125" rx="8" fill="#E4262F" stroke="#FFC629" stroke-width="3"/><text x="300" y="155" font-size="52" fill="#FFC629">1</text>
+        <rect x="380" y="150" width="130" height="60" rx="8" fill="#EF5B2A" stroke="#FFC629" stroke-width="3"/><text x="445" y="192" font-size="34" fill="#0B1F55">3</text>
+        <rect x="40" y="214" width="520" height="30" rx="15" fill="#FFF6E0"/><text x="300" y="235" font-size="15" fill="#0B1F55">Peringkat 4–10 · Exclusive Prize</text>
+        <text x="300" y="14" font-size="14" fill="#FFC629">GRAND PRIZE · peringkat 1–3 · tiap pool 10 pemenang</text>
+      </g>
+      <use href="#i-trophy" x="262" y="14" width="76" height="76" class="bob"/><use href="#i-gift" x="124" y="50" width="62" height="62" class="bob"/><use href="#i-gift" x="414" y="82" width="62" height="62" class="bob"/>
+      <use href="#i-sparkle" x="210" y="40" width="20" height="20" class="bob"/><use href="#i-sparkle" x="380" y="30" width="16" height="16" class="bob"/>
+    </svg>
+    <p class="note" style="text-align:center">Pool A Etawalin Group dan Pool B Natureline masing-masing punya podium sendiri. Hadiah detail mengikuti ketentuan resmi program.</p>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card hot">
+      <span class="tag" style="background:var(--ink);color:var(--gold)">Senjata 3 · Promosi</span>
+      <h3 style="margin-top:8px">Ratusan promo, Flash Sale, <span style="color:var(--ink);text-decoration:underline">30 produk fokus</span></h3>
+      <p><b>Sebelum toko buka:</b> BM pilih tiga produk dari 30 produk fokus yang promonya aktif dan stoknya siap. Cek display, label harga, jadwal Flash Sale dan syarat promo. Latih satu contoh penawaran.</p>
+      <p style="margin-top:8px"><b>Saat melayani:</b> gali kebutuhan, tawarkan satu produk fokus atau promo yang sesuai. Konfirmasi harga dan kombinasi voucher di POS sebelum transaksi.</p>
+      <p class="say" style="border-color:var(--ink)">"Produk ini sedang promo. Saya bisa cek harga satuan dan paketnya supaya Kakak bisa pilih sesuai kebutuhan."</p>
+    </div>
+    <div class="card">
+      <span class="tag r">Senjata 4 · Top Spender</span>
+      <h3 style="margin-top:8px">Cek pelanggan <span style="color:var(--gold)">layak pool mana</span></h3>
+      <div class="row">
+        <label class="f" for="ea">Dus Etawalin Group<input type="number" id="ea" min="0" value="3"></label>
+        <label class="f" for="nl">Botol Natureline<input type="number" id="nl" min="0" value="1"></label>
+      </div>
+      <p class="result" style="margin-top:10px;font-weight:800" id="tsr" aria-live="polite"></p>
+      <ul class="tight">
+        <li><b>Pool A · Etawalin Group:</b> minimal 3 dus (Etawalin, Etawaku atau Nutriflakes).</li>
+        <li><b>Pool B · Natureline:</b> minimal 2 botol.</li>
+        <li>Program 1–31 Des. Tiap pool 10 pemenang: peringkat 1–3 Grand Prize, 4–10 Exclusive Prize.</li>
+        <li>Pemenang diumumkan H+7, hadiah diambil di toko H+10 setelah program berakhir.</li>
+      </ul>
+      <p class="say">"Ada program Top Spender Desember. Jika belanja Bapak/Ibu memenuhi syarat, saya bantu cek cara mencatat transaksinya."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8 RITME BM ============ -->
+<section class="pg" id="hal-8" aria-labelledby="t8">
+  <div class="pg-head">
+    <div><div class="kicker">Eksekusi sampai 31 Des</div><h2 id="t8">Ritme BM, <em>setiap hari</em></h2></div>
+    <p class="lead">Review minimal pagi dan tengah hari. Tutup gap dengan PIC dan bukti.</p>
+  </div>
+
+  <div class="flow static" id="tl"></div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <h3>Keputusan tengah hari</h3>
+      <p>Nilai ProMax outlet sudah sesuai pace harian?</p>
+      <div class="seg" style="margin:10px 0" role="group" aria-label="Jawaban"><button type="button" id="mY" aria-pressed="true">Ya</button><button type="button" id="mN" aria-pressed="false">Tidak</button></div>
+      <div class="card gold" id="mbox" aria-live="polite"></div>
+      <p class="note">Catat hasil dan tindakan di scorecard harian.</p>
+    </div>
+    <div class="card">
+      <h3>Scorecard harian BM</h3>
+      <div class="tw"><table>
+        <tr><th>Waktu</th><th>Yang dilakukan</th></tr>
+        <tr><td>Pagi</td><td>Briefing 7–10 menit: target per pillar, jalur ProMax hari ini, jadwal rak (11–20), progres Pillar 3.</td></tr>
+        <tr><td>Tengah hari</td><td>Review pace omzet, nilai ProMax, rak selesai, nilai clearance. Ubah strategi bila ada pillar tertinggal.</td></tr>
+        <tr><td>2 hari sekali</td><td>Coaching 1 staf: script TWHW ProMax, teknik rak, input clearance.</td></tr>
+        <tr><td>11–20 Des</td><td>Fokus siklus rak: selesai, difoto, di-upload, sambil dorong clearance.</td></tr>
+      </table></div>
+    </div>
+  </div>
+
+  <div class="sec card">
+    <h3>Peta jalan <span style="color:var(--gold)">Desember</span></h3>
+    <label class="f" for="rd" style="margin-top:6px">Geser tanggal: <b id="rdl" style="color:var(--gold)">1 Des</b><input type="range" id="rd" min="1" max="31" value="1"></label>
+    <div class="rtrack" aria-hidden="true"><svg viewBox="0 0 620 96" style="width:100%;height:96px;overflow:visible"><rect x="10" y="62" width="600" height="14" rx="7" style="fill:var(--ink)"/><rect x="10" y="62" width="600" height="14" rx="7" fill="none" stroke="#FFC629" stroke-width="2" opacity=".5"/>
+      <rect x="210" y="62" width="200" height="14" style="fill:var(--red)"/><rect x="410" y="62" width="200" height="14" rx="0" style="fill:var(--mint)"/>
+      <g id="rdm"></g><g id="rdr" style="transition:transform .25s"><use href="#i-rocket" x="-24" y="2" width="48" height="52" class="bob"/></g></svg></div>
+    <div class="legend"><span style="--c:var(--ink3)">Normal Day</span><span style="--c:var(--red)">Peak Day 11–20</span><span style="--c:var(--mint)">Voucher Peak Day bisa dipakai</span></div>
+    <div class="card gold" id="rdt" style="margin-top:12px" aria-live="polite"></div>
+  </div>
+
+  <div class="sec card">
+    <h3>Lampu <span style="color:var(--gold)">status hari ini</span></h3>
+    <p class="lead" style="font-size:15px">Isi persentase pencapaian terhadap pace hari ini. Lampu membantu BM memutuskan di mana memusatkan tenaga.</p>
+    <div class="row" style="margin-top:8px">
+      <label class="f" for="y1">ProMax (% pace)<input type="number" id="y1" min="0" value="104"></label>
+      <label class="f" for="y2">Rak selesai (% target)<input type="number" id="y2" min="0" value="85"></label>
+      <label class="f" for="y3">Clearance (% pace)<input type="number" id="y3" min="0" value="92"></label>
+      <label class="f" for="y4">GPO·MK·RR (rata-rata %)<input type="number" id="y4" min="0" value="101"></label>
+    </div>
+    <div class="lamps" id="lmp" style="margin-top:12px"></div>
+    <div class="card gold" id="lmx" style="margin-top:12px" aria-live="polite"></div>
+    <p class="note">Hijau 100% atau lebih, kuning 90–99%, merah di bawah 90%. Ini patokan bantu untuk keputusan harian, bukan aturan insentif resmi.</p>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <h3>Kartu saku <span style="color:var(--gold)">closing</span></h3>
+      <ul class="oklist" id="cl"></ul>
+      <div class="meter" style="margin-top:12px" aria-hidden="true"><i id="clm" style="width:0"></i></div>
+      <p class="note" id="clt"></p>
+    </div>
+    <div class="pledge">
+      <div class="kicker" style="color:var(--red)">Janji tim</div>
+      <h3 style="font-size:clamp(26px,5vw,38px);margin:6px 0">KAMI HIT L1!</h3>
+      <p>Angka cuan yang saya kejar bulan ini</p>
+      <label class="f" for="pl" style="align-items:center;margin:10px auto 0;color:var(--ink)">Rp<input type="number" id="pl" min="0" step="50000" value="700000"></label>
+      <p class="big-n" id="plb" style="margin-top:12px">Rp700.000</p>
+      <button type="button" class="btn" id="cf" style="margin-top:10px;background:var(--red);color:#fff">Rayakan sekarang</button>
+      <p style="margin-top:8px;font-weight:700" id="pln">Satu orang, satu angka, satu bulan. Ayo jemput!</p>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="hal-9" aria-labelledby="t9">
+  <div class="pg-head">
+    <div><div class="kicker">Latihan sambil seru</div><h2 id="t9">Mini <em>games</em></h2></div>
+    <p class="lead">Mainkan di briefing pagi atau saat istirahat. Skor terbaik dan lencana tersimpan di perangkat ini.</p>
+  </div>
+  <div class="badges" id="bdg" aria-label="Lencana pencapaian"></div>
+
+  <div class="card">
+    <span class="tag o">Game 1</span><h3 style="margin-top:8px">Tap Cuan</h3>
+    <p class="lead" style="font-size:15px">Tangkap koin dan voucher sebelum jatuh. Jangan sentuh item ED: barang short ED harus lewat rak dan Menu 4, bukan dipajang.</p>
+    <div class="hud" style="margin-top:10px"><div class="box"><small>SKOR</small><b class="num" id="tsc">0</b></div><div class="box"><small>WAKTU</small><b class="num" id="ttm">20</b></div><div class="box"><small>REKOR</small><b class="num" id="tbs">0</b></div>
+      <span class="legend" style="margin:0"><span style="--c:var(--gold)">Koin +10</span><span style="--c:var(--hot)">Voucher +25</span><span style="--c:var(--red)">ED −15</span></span></div>
+    <div class="arena" id="arena"><div class="msg" id="tmsg"><b style="font-family:var(--display);font-size:28px">Siap menjemput cuan?</b><p>20 detik. Ketuk secepat mungkin.</p><button type="button" class="btn" id="tgo">Mulai</button></div></div>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <span class="tag r">Game 2</span><h3 style="margin-top:8px">Kasir Kilat</h3>
+      <div class="qp" id="qp"></div>
+      <div id="qz"></div>
+    </div>
+    <div class="card">
+      <span class="tag m">Game 3</span><h3 style="margin-top:8px">Susun Siklus Rak</h3>
+      <p class="lead" style="font-size:15px">Ketuk lima langkah rak sesuai urutan yang benar, secepat mungkin.</p>
+      <div class="rk-pool" id="rkp"></div>
+      <ol class="tight" id="rko" style="padding-left:22px;min-height:80px"></ol>
+      <div class="result" style="margin-top:10px" aria-live="polite"><div><small id="rks">Mulai dengan langkah pertama</small><span class="big num" id="rkt2">0.0 dtk</span></div><button type="button" class="btn" style="background:var(--ink);color:var(--gold)" id="rkr">Acak ulang</button></div>
+    </div>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <span class="tag o">Game 4</span><h3 style="margin-top:8px">Hitung Cepat Voucher</h3>
+      <div class="hud"><div class="box"><small>SKOR</small><b class="num" id="hsc">0</b></div><div class="box"><small>WAKTU</small><b class="num" id="htm">30</b></div><div class="box"><small>REKOR</small><b class="num" id="hbs">0</b></div></div>
+      <div id="hq" style="min-height:230px"><p class="lead" style="font-size:15px">30 detik, hitung voucher di kepala. Benar +10, beruntun dapat bonus.</p><button type="button" class="btn" id="hgo" style="margin-top:10px">Mulai</button></div>
+    </div>
+    <div class="card">
+      <span class="tag r">Game 5</span><h3 style="margin-top:8px">Station Cepat</h3>
+      <div class="qp" id="sqp"></div>
+      <div id="sq"></div>
+    </div>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card">
+      <span class="tag m">Game 6</span><h3 style="margin-top:8px">Pasangkan Kartu</h3>
+      <p class="lead" style="font-size:15px">Cocokkan istilah dengan artinya. Gerakan lebih sedikit, skor lebih tinggi.</p>
+      <div class="hud" style="margin-top:8px"><div class="box"><small>GERAKAN</small><b class="num" id="mmv">0</b></div><div class="box"><small>PASANG</small><b class="num" id="mmp">0/6</b></div><button type="button" class="btn alt" id="mmr">Acak ulang</button></div>
+      <div class="cards" id="mmc"></div>
+    </div>
+    <div class="card">
+      <span class="tag">Game 7</span><h3 style="margin-top:8px">Mitos atau Fakta</h3>
+      <div class="qp" id="mqp"></div>
+      <div id="mq"></div>
+    </div>
+  </div>
+</section>
+
+<section class="pg" id="hal-10" aria-labelledby="t10">
+  <div class="pg-head">
+    <div><div class="kicker">Jawaban cepat</div><h2 id="t10">FAQ &amp; <em>katalog</em></h2></div>
+    <p class="lead">Pertanyaan yang sering muncul dari staf, kalimat yang perlu diganti, dan daftar resmi 69 SKU FCS ProMax Desember.</p>
+  </div>
+
+  <div class="card">
+    <h3>Tanya <span style="color:var(--gold)">jawab</span> staf</h3>
+    <label class="f" for="fqs" style="margin:6px 0">Cari pertanyaan<input type="search" id="fqs" placeholder="contoh: 8%, rak, ibu hamil"></label>
+    <p class="note" id="fqn"></p>
+    <div id="fql"></div>
+  </div>
+
+  <div class="sec">
+    <h3>Ucapkan ini, <span>jangan itu</span></h3>
+    <p class="lead" style="font-size:15px;margin-bottom:10px">Ketuk kartu merah untuk melihat kalimat penggantinya.</p>
+    <div class="grid g3" id="flp"></div>
+  </div>
+  <div class="cuanline" aria-hidden="true"><div>CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b> CUAN <b>★</b></div></div>
+  <div class="sec card">
+    <h3>Katalog <span style="color:var(--gold)">69 SKU</span> FCS ProMax</h3>
+    <div class="row" style="margin-top:6px;align-items:end">
+      <div class="seg" id="kseg" role="group" aria-label="Filter jalur" style="flex:0 0 auto"></div>
+      <label class="f" for="ks" style="min-width:200px">Cari nama atau kode<input type="search" id="ks" placeholder="contoh: tenswell, 1000"></label>
+    </div>
+    <p class="note" id="kn"></p>
+    <div class="skl" id="skl"></div>
+    <p class="note">Target per outlet tidak ada di daftar ini; target dibagikan AM ke tiap outlet. Daftar bertambah dari 66 menjadi 69 SKU di Desember.</p>
+  </div>
+
+  <div class="sec grid g2">
+    <div class="card gold"><h4>Validasi data kompetisi</h4><p>Dipakai transaksi valid POS/dashboard Desember untuk SKU resmi. BM mengecek atribusi staf dan outlet, serta koreksi retur atau void sebelum skor dikunci. AM memvalidasi ringkasan dan OSM menyiapkan peringkat final.</p><p class="say">Tenggat koreksi dan jadwal pengumuman disampaikan BM setelah menerima informasi resmi dari AM.</p></div>
+    <div class="card"><h4>Bundling yang boleh</h4><p>Menawarkan dua produk fokus ProMax ke satu customer (misalnya Zentrim + Kenko) boleh dan disarankan bila relevan dengan kebutuhannya. Setiap produk tetap dicatat sebagai transaksi terpisah di POS.</p></div>
+  </div>
+</section>
+
+<div class="foot"><img src="logo.jpg" alt=""><p><b>Apotek Alpro Indonesia</b> · Year-End Cuan Desember 2026<br>Hit L1, jemput cuan, tutup tahun dengan kepala tegak.</p></div>
+</main>
+
+<div class="pager"><div class="pager-in">
+  <a class="btn alt" id="prev" href="#hal-1">← Sebelumnya</a>
+  <span class="of" id="of">1 / 8</span>
+  <a class="btn" id="next" href="#hal-2">Berikutnya →</a>
+</div></div>
+
+<script>
+(function(){
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var rp=function(n){return 'Rp'+Math.round(n).toLocaleString('id-ID')};
+var titles=['Cover','Hitung','Briefing','Pilar 1','Rak + 3in1','4 Station','Voucher & Promo','Ritme BM','Mini Games','FAQ & Katalog'];
+var N=10;
+
+/* ---- nav ---- */
+var ICO=[['tag','0 0 100 100'],['mega','0 0 100 100'],['scooter','0 0 200 120'],['pill','0 0 100 100'],['bag','0 0 100 110'],['ticket','0 0 220 100'],['trophy','0 0 100 100'],['burst','0 0 100 100'],['moneybag','0 0 100 110']];
+$$('.pg-head').forEach(function(h,i){var c=ICO[i];if(!c)return;var w=c[0]==='scooter'||c[0]==='ticket'?(c[0]==='ticket'?'130px':'120px'):'84px';var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','pgi');sv.setAttribute('viewBox',c[1]);sv.setAttribute('aria-hidden','true');sv.style.width=w;sv.innerHTML='<use href="#i-'+c[0]+'"/>';h.insertBefore(sv,h.firstChild)});
+var CFC=['#FFC629','#EF5B2A','#E4262F','#FFF6E0','#37E8A8'];
+function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var w=document.createElement('div');w.className='cfwrap';document.body.appendChild(w);for(var i=0;i<(n||60);i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=CFC[i%5];w.appendChild(e);if(e.animate)e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translate('+(Math.random()*120-60)+'px,'+(innerHeight+40)+'px) rotate('+(360+Math.random()*540)+'deg)',opacity:.9}],{duration:1600+Math.random()*1800,delay:Math.random()*300,easing:'ease-in',fill:'forwards'})}setTimeout(function(){w.remove()},3800)}
+var tabs=$('#tabs');
+titles.forEach(function(t,i){var a=document.createElement('a');a.href='#hal-'+(i+1);a.innerHTML='<b>'+(i+1)+'</b>'+t;tabs.appendChild(a)});
+function cur(){var m=/^#hal-(\d{1,2})$/.exec(location.hash);var n=m?+m[1]:1;return n>=1&&n<=N?n:1}
+function show(){
+  var n=cur();
+  $$('.pg').forEach(function(p,i){p.classList.toggle('on',i+1===n)});
+  $$('#tabs a').forEach(function(a,i){if(i+1===n)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  var on=$('#tabs a[aria-current]');if(on&&on.scrollIntoView)try{on.scrollIntoView({inline:'center',block:'nearest'})}catch(e){}
+  $('#of').textContent=n+' / '+N;if(n===1&&typeof countUp==='function')countUp();
+  $('#prev').href='#hal-'+Math.max(1,n-1);$('#next').href='#hal-'+Math.min(N,n+1);
+  $('#prev').style.visibility=n===1?'hidden':'visible';$('#next').style.visibility=n===N?'hidden':'visible';
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);
+document.addEventListener('keydown',function(e){
+  var t=e.target&&e.target.tagName;if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA')return;
+  if(e.key==='ArrowRight'&&cur()<N)location.hash='hal-'+(cur()+1);
+  if(e.key==='ArrowLeft'&&cur()>1)location.hash='hal-'+(cur()-1);
+});
+
+/* ---- helpers ---- */
+function seg(a,b,fn){[a,b].forEach(function(btn){btn.addEventListener('click',function(){a.setAttribute('aria-pressed',btn===a);b.setAttribute('aria-pressed',btn===b);fn(btn===a)})})}
+function flow(el,items,click){
+  el.innerHTML='';
+  items.forEach(function(it,i){
+    var b=document.createElement(click?'button':'div');if(click){b.type='button';b.setAttribute('aria-pressed',i===0?'true':'false')}
+    b.className='st';b.innerHTML='<div class="n">'+(it.n||i+1)+'</div><div class="t">'+it.t+'</div><div class="d">'+it.d+'</div>';
+    if(click)b.addEventListener('click',function(){$$('.st',el).forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');click(i)});
+    el.appendChild(b);
+    if(i<items.length-1){var a=document.createElement('div');a.className='ar';a.setAttribute('aria-hidden','true');a.textContent='▶';el.appendChild(a)}
+  });
+}
+
+/* ---- 2 hitung ---- */
+var T={Bronze:[200,300,500],Silver:[250,350,600],Gold:[300,450,750],Platinum:[400,600,950],Titanium:[500,750,1200]};
+var role='staff';
+function drawTier(){
+  var c=$('#cat').value,l=+$('#lvl').value,h='<tr><th>Kategori toko</th>';
+  ['L1','L2','L3'].forEach(function(x,i){h+='<th'+(i===l?' class="hl"':'')+'>'+x+'</th>'});h+='</tr>';
+  Object.keys(T).forEach(function(k){h+='<tr'+(k===c?' class="hlr"':'')+'><td>'+k+'</td>';T[k].forEach(function(v,i){h+='<td class="num'+(k===c&&i===l?' hl':'')+'">'+rp(v*1000)+'</td>'});h+='</tr>'});
+  $('#tier').innerHTML=h;if(typeof drawBars==='function')drawBars();
+}
+function calc(){
+  var c=$('#cat').value,l=+$('#lvl').value,base=T[c][l]*1000,bm=role==='bm';
+  var boost=$('#bst').checked?base*(bm?.5:.3):0,add=bm?200000:0;
+  var p=['p1','p2','p3'].filter(function(i){return $('#'+i).checked}).length*150000;
+  var tot=base+boost+add+p;
+  $('#tot').textContent=rp(tot);
+  var parts=[['Omzet WIN',base,'var(--gold)'],['Booster FCS',boost,'var(--hot)'],['Tambahan BM',add,'var(--mint)'],['3 Pillars',p,'var(--red)']].filter(function(x){return x[1]>0});
+  $('#stk').innerHTML=parts.map(function(x){return '<i style="width:'+(x[1]/tot*100)+'%;background:'+x[2]+'"></i>'}).join('');
+  $('#lgd').innerHTML=parts.map(function(x){return '<span style="--c:'+x[2]+'">'+x[0]+' '+rp(x[1])+'</span>'}).join('');
+  $('#brk').textContent=(bm?'BM':'Staf')+' · '+c+' · L'+(l+1);
+  drawTier();
+}
+['cat','lvl','bst','p1','p2','p3'].forEach(function(i){$('#'+i).addEventListener('change',calc)});
+seg($('#rStaff'),$('#rBM'),function(s){role=s?'staff':'bm';calc()});
+
+/* ---- 3 briefing ---- */
+var B=[
+ {t:'Hitung',d:'Uang yang dibawa pulang tiap level',s:'"Tim, siapa yang siap menjemput cuan Desember ini? Kita mulai dari hitungan cuan personil kalau toko hit L1. Toko Silver hit L1: Rp250.000 Omzet WIN ditambah Rp450.000 dari tiga pilar, jadi Rp700.000 sebelum komisi produk."'},
+ {t:'Bakar',d:'Bulan terakhir, kita sudah dekat',s:'"Ini bulan terakhir H2 2026 dan kita sudah dekat. Sepuluh personil dengan ACV ProMax tertinggi masuk undian motor, dan juara toko tiap kategori dapat hadiah uang. Siapa yang mau jadi nomor satu di toko ini?"'},
+ {t:'Payung',d:'FCS ProMax dan empat senjata',s:'"Payungnya FCS ProMax. Di bawahnya ada empat senjata: Pilar, Voucher, Promosi, Top Spender. Peluang mana yang bisa kita kerjakan mulai shift hari ini?"'},
+ {t:'Kunci',d:'Wajib hit L1, tiap orang sebut angka',s:'"L1 adalah angka minimum yang wajib kita capai. Sebelum bubar, setiap orang sebut angka cuannya sendiri. Mulai hari pertama, jangan tunggu minggu kedua."'}];
+flow($('#bflow'),B,function(i){setB(i)});
+function setB(i){$('#bbox').innerHTML='<h4>Ucapkan: '+B[i].t+'</h4><p style="font-size:18px;font-weight:700">'+B[i].s+'</p>'}
+setB(0);
+
+/* ---- 4 pilar 1 ---- */
+function p1(){
+  var tt=+$('#tt').value||0,ts=Math.max(1,+$('#ts').value||1),rt=+$('#rt').value||0,rs=+$('#rs').value||0;
+  var ind=tt/ts,pct=tt?rt/tt*100:0,hit=rs>=ind&&ind>0;
+  var lvl=pct>=110?2:pct>=100?1:0,ok=hit&&lvl>0,rate=ok&&lvl===2?.08:.06;if(ok&&lvl===2&&!p1._c){p1._c=1;confetti(80)}if(!(ok&&lvl===2))p1._c=0;
+  var steps=[['<100%','Belum ada insentif pillar. Komisi reguler.'],['100%','Rp150.000 per staf + komisi 6%. Syarat: toko 100% dan target individu hit.'],['110%+','Rp150.000 + komisi naik ke 8% untuk SEMUA item ProMax yang kamu jual.']];
+  $('#lad').innerHTML=steps.map(function(s,i){var on=(i===0&&lvl===0)||(i===1&&lvl===1)||(i===2&&lvl===2);return '<div class="step'+(on?' on':'')+'"><span class="pc">'+s[0]+'</span><span>'+s[1]+'</span></div>'}).join('');
+  $('#mt').style.width=Math.min(100,pct/120*100)+'%';
+  $('#mtl').textContent='Toko di '+pct.toFixed(1)+'% target. Target individu '+rp(ind)+'. Batas 110% = '+rp(tt*1.1)+'. '+(pct>=100&&pct<110?'Kurang '+rp(tt*1.1-rt)+' lagi untuk komisi 8%.':'');
+  var bonus=ok?150000:0,kom=(ok?rate:0)*rs;
+  $('#p1s').textContent=ok?('Bonus Rp150.000 + komisi '+(rate*100)+'% atas '+rp(rs)):(pct<100?'Toko belum 100% target':'Penjualanmu belum mencapai target individu');
+  $('#p1t').textContent=ok?rp(bonus+kom):'Rp0';
+  $('#p1b').textContent=ok?('Bonus '+rp(bonus)+' · komisi '+rp(kom)+(rate===.08?' · tambahan dari upgrade 8%: '+rp(rs*.02):'')):'';
+}
+p1._c=1;['tt','ts','rt','rs'].forEach(function(i){$('#'+i).addEventListener('input',p1)});p1();
+
+var rkEl=$('#rk');
+for(var r=1;r<=10;r++){(function(r){var b=document.createElement('button');b.type='button';b.className='btn alt';b.style.cssText='flex-direction:column;gap:0;padding:8px 4px;border-radius:12px;color:var(--ink);border-color:var(--ink);background:transparent';b.innerHTML='<small>#'+r+'</small><b style="font-size:22px">'+(11-r)+'</b>';b.addEventListener('click',function(){
+  $$('button',rkEl).forEach(function(x){x.style.background='transparent'});b.style.background='var(--ink)';b.style.color='var(--gold)';
+  var e=11-r;$('#rkt').textContent='Peringkat '+r+' mendapat '+e+' entri dari 55. Peluang kira-kira '+(e/55*100).toFixed(1)+'%.'});rkEl.appendChild(b)})(r)}
+$('#rkt').textContent='Peringkat 1 mendapat 10 entri, peringkat 10 mendapat 1 entri. Total 55 entri.';
+var J={a:[['Juara 1','Rp3.000.000'],['Juara 2','Rp1.500.000']],s:[['Juara 1','Rp3.000.000'],['Juara 2','Rp1.500.000'],['Juara 3','Rp500.000'],['Juara 4','Rp300.000']],b:[['Juara 1','Rp3.000.000'],['Juara 2','Rp1.500.000'],['Juara 3','Rp500.000']]};
+function jz(){$('#jz').innerHTML='<div class="tw"><table>'+J[$('#jc').value].map(function(x){return '<tr><td><b>'+x[0]+'</b></td><td class="num">'+x[1]+'</td></tr>'}).join('')+'</table></div>'}
+$('#jc').addEventListener('change',jz);jz();
+
+/* ---- 5 rak ---- */
+$$('.p2c').forEach(function(c){c.addEventListener('change',p2)});
+function p2(){
+  var v=$$('.p2c').map(function(c){return c.checked}),all=v.every(Boolean);
+  $('#p2t').textContent=all?'Rp150.000':'Rp0';
+  $('#p2s').textContent=all?'Pillar 2 cair per staf':'Pillar 2 belum cair';
+  var miss=['A · rak','B · clearance','C · stock take'].filter(function(x,i){return !v[i]});
+  $('#p2w').textContent=all?'Ketiga syarat terpenuhi.':'Belum: '+miss.join(', ')+'. Satu syarat tidak terpenuhi sudah menggugurkan Rp150.000, walau yang lain tercapai.';
+}p2();
+flow($('#rack'),[{t:'Turunkan barang',d:'Semua barang dari rak'},{t:'Bersihkan rak',d:'Rak bersih sebelum disusun'},{t:'Susun VM & FEFO/FIFO',d:'Visual merchandising dan urutan ED'},{t:'Cek 3 hal',d:'Sebelum difoto'},{t:'Foto & upload',d:'Tanggal 11–20, before/after'}]);
+flow($('#sed'),[{t:'Senin · Audit rak',d:'Returnable kembali ke gudang atau PBF'},{t:'Klasifikasi',d:'A ethical kronis · B OTC & suplemen · C symptomatic & botol besar'},{t:'Eksekusi',d:'A: recall H-3 atau eskalasi AM 48 jam. B: GPO Kasir atau Clearance Zone. C: Dispensing Packet. Maksimal H+1'},{t:'Input & validasi',d:'Menu 4 seketika; cek nomor struk, SKU, qty, harga final'}]);
+function p3(){
+  var a=[+$('#g1').value||0,+$('#g2').value||0,+$('#g3').value||0],avg=a.reduce(function(x,y){return x+y},0)/3;
+  var ok=avg>=100&&$('#g4').checked&&$('#g5').checked;
+  $('#gm').style.width=Math.min(100,avg/120*100)+'%';
+  $('#p3s').textContent='Rata-rata '+avg.toFixed(1)+'% (minimal 100%)';
+  $('#p3t').textContent=ok?'Rp150.000':'Rp0';
+  $('#p3w').textContent=ok?'Pillar 3 cair untukmu.':(avg<100?'Rata-rata masih kurang '+(100-avg).toFixed(1)+' poin. Tutup yang paling rendah dulu.':'Outlet dan individu sama-sama harus hit.');
+}
+['g1','g2','g3','g4','g5'].forEach(function(i){$('#'+i).addEventListener('input',p3);$('#'+i).addEventListener('change',p3)});p3();
+
+/* ---- 6 dufan ---- */
+var S=[
+ {t:'GPO',d:'Roller coaster · wajib',w:'Semua customer, kecuali yang jelas terburu-buru',h:['Dudukkan customer, cek tensi: "Sambil menunggu, mari saya cek tensinya dulu, gratis dan sebentar."','Tawarkan cek lengkap: gula darah, kolesterol, asam urat.','Jelaskan hasil dibanding nilai normal dengan bahasa aman, lalu rekomendasikan produk GPO dalam 30 detik sampai 1 menit.'],p:'Pillar 3 (GPO) + item GPO berlabel ProMax = Pillar 1',x:'Tensi tinggi → Tenswell · gula darah → D-Betix · kolesterol → Lipomed, Squal-3, Blackmores Ultimate Omega atau Qevita-Z · asam urat → Blackmores Joint Comfort. Hasil normal tetap bernilai: puji, lanjut station berikutnya.'},
+ {t:'Penyakit ringan',d:'Wahana kedua di kasir',w:'Batuk, pilek, demam, pusing, maag, diare, gatal, nyeri ringan',h:['Gali keluhan: sejak kapan, gejala apa, untuk siapa, ada alergi atau obat rutin?','Cek daftar short ED di kasir dulu. Ada yang sesuai: tawarkan (B lewat GPO Kasir, C lewat Dispensing Packet 3–5 hari).','Tidak ada: jalankan MK Paket Alpro. Input short ED di Menu 4 seketika.'],p:'Clearance Pillar 2 · MK Pillar 3 · MK/greenlist ProMax Pillar 1',x:'Jual durasi solusi, bukan tanggal. Jangan ucapkan "expired", "ED", "kedaluwarsa" atau "rusak". "Untuk batuk pilek Ibu, ada paket untuk tiga hari pemakaian, lebih hemat karena sedang ada program."'},
+ {t:'ProMax & Clearance',d:'Wahana pilihan',w:'Customer menunggu, atau ada kebutuhan sendi, berat badan, BAB, hati, stamina, fokus',h:['Dengarkan kebutuhan yang muncul selama menunggu.','Cocokkan dengan jalur ProMax: Power Life, distributor (Thomson, Dr. Wound) atau greenlist.','Satu kalimat pembuka (T dari TWHW), satu kondisi per produk. Lalu ajak ke Clearance Zone.'],p:'FCS ProMax Pillar 1 (Rp150.000 + komisi 6%→8%) · Clearance Pillar 2',x:'Pilih kebutuhan di bagian bawah halaman ini untuk melihat produk dan kalimat pembukanya.'},
+ {t:'Member / VIP',d:'Pintu keluar',w:'Customer belum terdaftar sebagai member',h:['Sebelum customer pergi, cek status member.','Cek nomor HP, daftarkan, aktifkan WhatsApp toko.','Setelah terdaftar, tawarkan produk ProMax yang sesuai kebutuhan.'],p:'Recruitment RR / New Member Pillar 3 · tawarkan ProMax ke member',x:'Pintu keluar yang mengunci customer: jangan lepas pelanggan tanpa melewati station ini.'}];
+flow($('#dflow'),S.map(function(s){return {t:s.t,d:s.d}}),function(i){setS(i)});
+function setS(i){var s=S[i];$('#dbox').innerHTML='<h4>Station '+(i+1)+' · '+s.t+'</h4><p><b>Kapan dibuka:</b> '+s.w+'</p><ol class="tight" style="padding-left:22px">'+s.h.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ol><p style="margin-top:8px"><b>Pillar &amp; insentif:</b> '+s.p+'</p><p class="say">'+s.x+'</p>'}
+setS(0);
+var NEEDS=[
+ ['Sendi kurang kuat','Flexify','"Bapak/Ibu ingin menjaga kesehatan tulang rawan dan kenyamanan sendi saat beraktivitas?"'],
+ ['Nyeri sendi / peradangan','Piroflex (gel)','"Bapak/Ibu mengalami nyeri sendi? Sejak kapan, di bagian mana dan sudah memakai obat apa?"'],
+ ['Kontrol berat badan','Zentrim','"Bapak/Ibu ingin tahu pilihan carb blocker berbahan White Kidney Bean? Saya bantu tanyakan kebutuhan dan pola makannya."'],
+ ['Perut buncit, suka manis','Kenko Bubuk Murbei','"Pak/Bu, akhir-akhir ini perut terasa buncit padahal makan tidak banyak?"'],
+ ['BAB tidak lancar, kembung','Faibatox','"Pak/Bu, sering merasa kembung, BAB tidak lancar, atau sulit mengontrol berat badan?"'],
+ ['Mudah lelah, begadang','Hepawell','"Bapak/Ibu sering merasa lelah, nafsu makan berkurang, perut kembung, atau mudah begadang?"'],
+ ['Stamina pria turun','Zedox','"Pak, sering merasa cepat lelah, stamina cepat turun, atau tenaga kurang maksimal untuk aktivitas padat?"'],
+ ['Sulit fokus, kesemutan','Thomson Ginkgo','"Pak/Bu sering merasa cepat lelah, sulit fokus, lupa, atau tangan/kaki sering kesemutan?"']];
+var nd=$('#needs');
+NEEDS.forEach(function(n,i){var b=document.createElement('button');b.type='button';b.className='btn alt';b.style.fontSize='14px';b.textContent=n[0];b.setAttribute('aria-pressed',i===0);b.addEventListener('click',function(){$$('button',nd).forEach(function(x){x.style.background='transparent';x.style.color='var(--gold)'});b.style.background='var(--gold)';b.style.color='var(--ink)';setN(i)});nd.appendChild(b)});
+function setN(i){$('#nbox').innerHTML='<span class="tag">Produk ProMax</span> <h3 style="margin:8px 0 4px;color:var(--gold)">'+NEEDS[i][1]+'</h3><p class="say">'+NEEDS[i][2]+'</p>'}
+nd.firstChild.click();
+
+/* ---- 7 voucher ---- */
+var day=15,type='P';
+var cal=$('#cal'),dow=['Sen','Sel','Rab','Kam','Jum','Sab','Min'];
+dow.forEach(function(d){var e=document.createElement('div');e.className='dh';e.textContent=d;cal.appendChild(e)});
+/* 1 Des 2026 jatuh pada hari Selasa */
+for(var k=0;k<1;k++){var sp=document.createElement('div');sp.className='sp';cal.appendChild(sp)}
+for(var d=1;d<=31;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;b.className=d>=11&&d<=20?'pk':d>=21?'rd':'';b.setAttribute('aria-pressed',d===day);
+ b.setAttribute('aria-label','Desember '+d);
+ b.addEventListener('click',function(){day=d;$$('button',cal).forEach(function(x){x.setAttribute('aria-pressed',+x.textContent===d)});setType(d>=11&&d<=20?'P':'N');dayT()});cal.appendChild(b)})(d)}
+function dayT(){
+  var t=day>=11&&day<=20?'Peak Day. Tiap Rp120.000 belanja bersih = voucher Rp10.000. Siklus rak berjalan (11–20). Voucher belum bisa dipakai sampai 21 Des.':day>=21?'Normal Day. Voucher Rp30.000 (belanja Rp500.000) dan Rp50.000 + GWP (belanja Rp1.000.000) berlaku. Voucher Rp10.000 dari Peak Day sudah bisa dipakai mulai hari ini.':'Normal Day. Voucher Rp30.000 (belanja Rp500.000) dan Rp50.000 + GWP (belanja Rp1.000.000).';
+  $('#dayt').textContent=day+' Desember · '+t;
+}
+function setType(t){type=t;$('#dP').setAttribute('aria-pressed',t==='P');$('#dN').setAttribute('aria-pressed',t==='N');v()}
+function v(){
+  var b=+$('#bel').value||0,out,sub,say;
+  if(type==='P'){var n=Math.floor(b/120000);out=rp(n*10000);sub=n+' voucher Rp10.000 (pakai mulai 21 Des)';say='"Belanja bersih Kakak hari ini '+rp(b)+', jadi Kakak dapat '+n+' voucher Rp10.000. Voucher ini mulai bisa dipakai 21 Desember."'}
+  else if(b>=1000000){out='Rp50.000 + GWP';sub='Voucher dan hadiah (GWP) · pakai min. belanja Rp200.000';say='"Belanja Kakak sudah Rp1 juta, jadi dapat voucher Rp50.000 dan hadiah. Voucher bisa dipakai di semua periode dengan minimum belanja Rp200.000."'}
+  else if(b>=500000){out='Rp30.000';sub='Voucher · pakai min. belanja Rp120.000';say='"Belanja Kakak sudah Rp500 ribu, jadi dapat voucher Rp30.000. Bisa dipakai di semua periode dengan minimum belanja Rp120.000."'}
+  else{out='Rp0';sub='Kurang '+rp(500000-b)+' lagi untuk voucher Rp30.000';say='"Tambah '+rp(500000-b)+' lagi, Kakak dapat voucher Rp30.000."'}
+  $('#vt').textContent=out;$('#vs').textContent=sub;$('#vsay').textContent=say;
+}
+$('#bel').addEventListener('input',v);seg($('#dN'),$('#dP'),function(n){type=n?'N':'P';v()});
+dayT();v();
+function ts(){
+  var a=+$('#ea').value||0,n=+$('#nl').value||0,A=a>=3,B2=n>=2,t;
+  if(A&&B2)t='Layak dua pool. Dinilai di satu pool sesuai perolehan tertinggi.';
+  else if(A)t='Layak Pool A · Etawalin Group.';else if(B2)t='Layak Pool B · Natureline.';
+  else t='Belum layak. Pool A kurang '+(3-a)+' dus atau Pool B kurang '+(2-n)+' botol.';
+  $('#tsr').textContent=t;
+}
+$('#ea').addEventListener('input',ts);$('#nl').addEventListener('input',ts);ts();
+
+/* ---- 8 ritme ---- */
+flow($('#tl'),[{n:'1',t:'Sebelum 1 Des',d:'Briefing tim selesai'},{n:'2',t:'1 Des',d:'Mulai periode'},{n:'3',t:'Minggu ke-2',d:'Refresh produk baru dari Procurement'},{n:'4',t:'Sesuai jadwal AM',d:'Siklus rak dan input clearance'},{n:'5',t:'Selama periode',d:'Pantau stok dan pencatatan CK'},{n:'6',t:'31 Des',d:'Closing dan submit bukti'}]);
+function mid(y){$('#mbox').innerHTML=y?'<h4>✔ YA</h4><p><b>Pertahankan ritme.</b> Bantu staf yang belum hit target individu.</p>':'<h4>✖ TIDAK</h4><p><b>Briefing ulang:</b> pilih 1–2 jalur ProMax, tunjuk PIC, laporkan stok kosong ke AM.</p>'}
+seg($('#mY'),$('#mN'),mid);mid(true);
+var CL=['Briefing pagi dilakukan dan ada bukti (foto atau log WA)','Nilai ProMax outlet dan individu dicek, posisi terhadap 110% diketahui','Rak yang selesai hari ini sudah difoto dan di-upload (periode 11–20)','Short ED hari ini sudah diinput di Menu 4 dan cocok dengan struk','Progres GPO, MK dan recruitment dicatat','Transaksi Top Spender tercatat ke pelanggan dan pool yang tepat','Tindakan tengah hari dicatat di scorecard'];
+var cl=$('#cl');
+CL.forEach(function(t,i){var li=document.createElement('li');li.innerHTML='<label><input type="checkbox"><span>'+t+'</span></label>';li.querySelector('input').addEventListener('change',clp);cl.appendChild(li)});
+function clp(){var c=$$('input',cl).filter(function(x){return x.checked}).length;$('#clm').style.width=c/CL.length*100+'%';$('#clt').textContent=c+' dari '+CL.length+' selesai'+(c===CL.length?'. Closing lengkap, mantap!':'.')}clp();
+function pl(){var n=+$('#pl').value||0;$('#plb').textContent=rp(n);$('#pln').textContent=n>=700000?'Satu orang, satu angka, satu bulan. Ayo jemput!':'Angka ini bisa dinaikkan. Cek lagi tangga L1 sampai L3 di Halaman 2.'}
+$('#pl').addEventListener('input',pl);pl();$('#cf').addEventListener('click',function(){confetti(120)});
+
+/* ---- 9 games ---- */
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var G={run:false,score:0,t:20,best:+store('yec_best')||0};
+var arena=$('#arena');$('#tbs').textContent=G.best;
+function hud(){$('#tsc').textContent=G.score;$('#ttm').textContent=G.t}
+function spawn(){
+  var r=Math.random(),k=r<.6?'coin':r<.82?'vch':'ed',b=document.createElement('button');
+  b.type='button';b.className='it '+k;b.textContent=k==='coin'?'Rp':k==='vch'?'VCR':'ED';
+  b.setAttribute('aria-label',k==='coin'?'Koin tambah 10':k==='vch'?'Voucher tambah 25':'Barang ED kurang 15');
+  b.style.left=Math.max(0,Math.random()*(arena.clientWidth-62))+'px';b.style.animationDuration=(2.1+Math.random()*1.4)+'s';
+  b.addEventListener('click',function(){if(!G.run)return;var p=k==='coin'?10:k==='vch'?25:-15;G.score=Math.max(0,G.score+p);b.textContent=(p>0?'+':'')+p;b.classList.add('hit');setTimeout(function(){b.remove()},360);hud()});
+  b.addEventListener('animationend',function(e){if(e.animationName==='fall')b.remove()});
+  arena.appendChild(b);
+}
+function endTap(){
+  clearInterval(G.sp);clearInterval(G.tm);G.run=false;
+  $$('.it',arena).forEach(function(x){x.remove()});
+  var s=G.score,lab=s>=250?'Juara Cuan!':s>=150?'Mantap, hampir juara!':'Latihan lagi, pasti naik.';
+  if(s>G.best){G.best=s;store('yec_best',s);$('#tbs').textContent=s;lab+=' Rekor baru.'}
+  if(s>=250)confetti(90);
+  $('#tmsg').innerHTML='<b style="font-family:var(--display);font-size:30px">Skor '+s+'</b><p>'+lab+'</p>';
+  var bt=document.createElement('button');bt.type='button';bt.className='btn';bt.textContent='Main lagi';bt.addEventListener('click',startTap);$('#tmsg').appendChild(bt);$('#tmsg').style.display='flex';
+}
+function startTap(){
+  if(G.run)return;G.run=true;G.score=0;G.t=20;hud();$('#tmsg').style.display='none';
+  G.sp=setInterval(spawn,520);G.tm=setInterval(function(){G.t--;hud();if(G.t<=0)endTap()},1000);
+}
+$('#tgo').addEventListener('click',startTap);
+document.addEventListener('visibilitychange',function(){if(document.hidden&&G.run)endTap()});
+window.addEventListener('hashchange',function(){if(G.run&&cur()!==9)endTap()});
+
+var Q=[
+ ['Peak Day, belanja bersih pelanggan Rp360.000. Berapa voucher Rp10.000?',['2 voucher','3 voucher','4 voucher'],1,'Satu voucher tiap Rp120.000: 360.000 ÷ 120.000 = 3. Pakai mulai 21 Des.'],
+ ['Toko di 100% target ProMax dan staf hit target individu. Apa yang didapat?',['Rp150.000 + komisi 6%','Rp150.000 + komisi 8%','Belum ada insentif'],0,'Komisi naik ke 8% baru di 110% atau lebih.'],
+ ['Batas outlet agar komisi ProMax naik dari 6% ke 8%?',['100%','105%','110%'],2,'110% dari target nilai ProMax toko, plus target individu staf hit.'],
+ ['Produk dengan sisa ED 4 bulan saat transaksi dapat diskon berapa?',['60%','40%','Harga normal'],1,'0 – <3 bulan: 60%. 3–6 bulan: 40%. Lebih dari 6 bulan: harga normal.'],
+ ['Pelanggan beli 2 dus Etawalin Group dan 2 botol Natureline. Layak pool mana?',['Pool A','Pool B','Dua-duanya belum layak'],1,'Pool A butuh minimal 3 dus. Pool B butuh minimal 2 botol.'],
+ ['Voucher Rp30.000 bisa dipakai dengan minimum belanja berapa?',['Rp120.000','Rp200.000','Rp500.000'],0,'Rp30.000: min. Rp120.000. Rp50.000 + GWP: min. Rp200.000.'],
+ ['Rak tuntas, clearance tercapai, tapi stock take ada 12 SKU tidak FEFO/FIFO. Pillar 2?',['Cair Rp150.000','Tidak cair','Cair separuh'],1,'Syarat C maksimal 10 SKU per toko. Satu syarat gagal, Pillar 2 gugur.'],
+ ['Station pertama di alur Dufan dan wajib untuk hampir semua customer?',['Member / VIP','Penyakit ringan','GPO, cek tensi'],2,'GPO adalah roller coaster: tidak boleh di-skip.'],
+ ['Kata mana yang tidak diucapkan ke customer saat menawarkan short ED?',['Paket hemat','"Expired" / "ED"','Durasi pemakaian'],1,'Jual durasi solusi, bukan tanggal.']
+];
+var qi=0,qs=0;
+function qRender(){
+  var qp=$('#qp');qp.innerHTML=Q.map(function(_,i){return '<i class="'+(i<qi?(qRes[i]?'d':'w'):i===qi?'c':'')+'"></i>'}).join('');
+  var el=$('#qz');
+  if(qi>=Q.length){var g=qs>=8?'Kasir bintang lima!':qs>=6?'Mantap, tinggal sedikit lagi.':'Ulangi dan baca lagi playbook-nya.';if(qs>=8)confetti(90);
+    el.innerHTML='<div class="result"><div><small>Skor akhir</small><span class="big num">'+qs+' / '+Q.length+'</span></div><div style="font-weight:700">'+g+'</div></div>';
+    var b=document.createElement('button');b.type='button';b.className='btn';b.style.marginTop='12px';b.textContent='Main lagi';b.addEventListener('click',function(){qi=0;qs=0;qRes=[];qRender()});el.appendChild(b);return}
+  var q=Q[qi];el.innerHTML='<p style="font-weight:700;font-size:17px">'+(qi+1)+'. '+q[0]+'</p>';
+  q[1].forEach(function(o,i){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.addEventListener('click',function(){
+    $$('.opt',el).forEach(function(x,j){x.disabled=true;if(j===q[2])x.classList.add('ok')});
+    var okk=i===q[2];if(!okk)b.classList.add('no');qRes[qi]=okk;if(okk)qs++;
+    var ex=document.createElement('p');ex.className='say';ex.textContent=(okk?'Benar. ':'Belum tepat. ')+q[3];el.appendChild(ex);
+    var nx=document.createElement('button');nx.type='button';nx.className='btn';nx.style.marginTop='10px';nx.textContent=qi===Q.length-1?'Lihat skor':'Berikutnya';nx.addEventListener('click',function(){qi++;qRender()});el.appendChild(nx);nx.focus();
+    var qp2=$('#qp');qp2.children[qi].className=okk?'d':'w'});el.appendChild(b)});
+}
+var qRes=[];qRender();
+
+var RS=['Turunkan barang dari rak','Bersihkan rak','Susun VM dan FEFO/FIFO','Cek 3 hal sebelum difoto','Foto dan upload tanggal 11–20'],rn=0,rt0=0,rtm=null,rmis=0;
+function rkInit(){
+  clearInterval(rtm);rn=0;rt0=0;rmis=0;$('#rko').innerHTML='';$('#rkt2').textContent='0.0 dtk';$('#rks').textContent='Mulai dengan langkah pertama';
+  var arr=RS.map(function(t,i){return [t,i]}).sort(function(){return Math.random()-.5});
+  var pool=$('#rkp');pool.innerHTML='';
+  arr.forEach(function(a){var b=document.createElement('button');b.type='button';b.textContent=a[0];b.addEventListener('click',function(){
+    if(rn>=RS.length||b.classList.contains('used'))return;
+    if(!rt0){rt0=Date.now();rtm=setInterval(function(){$('#rkt2').textContent=((Date.now()-rt0)/1000).toFixed(1)+' dtk'},100)}
+    if(a[1]===rn){b.classList.add('used');rn++;var li=document.createElement('li');li.textContent=a[0];$('#rko').appendChild(li);
+      if(rn===RS.length){clearInterval(rtm);var t=(Date.now()-rt0)/1000;$('#rkt2').textContent=t.toFixed(1)+' dtk';$('#rks').textContent=rmis===0?'Sempurna, tanpa salah!':'Selesai dengan '+rmis+' salah urut';if(rmis===0)confetti(60)}}
+    else{rmis++;b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},320);$('#rks').textContent='Salah urut: '+rmis+'. Coba lagi.'}});pool.appendChild(b)});
+}
+$('#rkr').addEventListener('click',rkInit);rkInit();
+
+/* ===== extra interactive blocks ===== */
+function ring(pct,col,lab){var c=Math.min(100,Math.max(0,pct)),d=314*c/100;return '<svg viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="'+lab+'"><circle cx="60" cy="60" r="50" fill="none" stroke-width="14" style="stroke:var(--ink)"/><circle cx="60" cy="60" r="50" fill="none" stroke-width="14" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="'+d+' 314" style="stroke:'+col+'"/><text x="60" y="68" text-anchor="middle" font-size="24" font-weight="800" style="fill:var(--cream);font-family:var(--display)">'+Math.round(pct)+'%</text></svg>'}
+function lampCls(v){return v>=100?'g':v>=90?'y':'r'}
+
+/* bars */
+function drawBars(){drawStairs();
+  var c=$('#cat').value,l=+$('#lvl').value,cats=Object.keys(T),W=600,H=250,base=215,max=1200,svg='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Omzet WIN per kategori dan level">';
+  [0,300,600,900,1200].forEach(function(g){var y=base-g/max*190;svg+='<line x1="40" x2="'+W+'" y1="'+y+'" y2="'+y+'" style="stroke:var(--line)"/><text x="34" y="'+(y+4)+'" text-anchor="end" font-size="10" style="fill:var(--muted)">'+(g?g+'rb':'0')+'</text>'});
+  cats.forEach(function(k,ci){T[k].forEach(function(v,li){
+    var x=52+ci*108+li*30,h=v/max*190,sel=k===c&&li===l,col=sel?'var(--gold)':li===0?'var(--hot)':li===1?'#7FA2FF':'var(--cream)';
+    svg+='<rect data-k="'+k+'" data-l="'+li+'" x="'+x+'" y="'+(base-h)+'" width="26" height="'+h+'" rx="4" style="fill:'+col+';cursor:pointer"'+(sel?' stroke="#fff" stroke-width="2"':'')+'><title>'+k+' L'+(li+1)+' '+rp(v*1000)+'</title></rect>'});
+    svg+='<text x="'+(52+ci*108+43)+'" y="236" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--cream)">'+k+'</text>'});
+  svg+='</svg><div class="legend"><span style="--c:var(--hot)">L1</span><span style="--c:#7FA2FF">L2</span><span style="--c:var(--cream)">L3</span></div>';
+  $('#bars').innerHTML=svg;
+  $$('#bars rect').forEach(function(r){r.addEventListener('click',function(){var k=r.getAttribute('data-k'),li=+r.getAttribute('data-l');$('#barn').textContent=k+' · L'+(li+1)+' = '+rp(T[k][li]*1000)+' per orang per bulan. Selisih dari L1: '+rp((T[k][li]-T[k][0])*1000)+'.'})});
+}
+function cp(){var m=+$('#cpm').value,g=+$('#cpg').value||0,mul=m>=6?1:m===5?.7:m===4?.5:0;$('#cpl').textContent=m;
+  $('#cps').textContent=mul?('Pengali '+String(mul).replace('.',',')+'x gaji pokok'):'Belum masuk Champion Pool (minimal 4 bulan)';
+  $('#cpt').textContent=mul?(g?rp(g*mul):String(mul).replace('.',',')+'x'):'Rp0'}
+$('#cpm').addEventListener('input',cp);$('#cpg').addEventListener('input',cp);cp();
+
+/* briefing timer */
+var BS=[['Hitung',120,'Tunjukkan angka: berapa uang yang dibawa pulang tiap level.'],['Bakar',120,'Bulan terakhir, motor dan lomba toko. Bangun semangat.'],['Payung',180,'FCS ProMax dan empat senjata. Pilih peluang shift hari ini.'],['Kunci',120,'L1 wajib. Setiap orang sebut angka cuannya.']];
+var bt=0,btm=null,btot=540;
+$('#bseg').innerHTML=BS.map(function(b){return '<i style="flex:'+b[1]+'"><b></b></i>'}).join('');
+function bdraw(){
+  var left=Math.max(0,btot-bt),mm=('0'+Math.floor(left/60)).slice(-2),ss=('0'+left%60).slice(-2);$('#btt').textContent=mm+':'+ss;
+  var acc=0,cur=-1;BS.forEach(function(b,i){var p=Math.min(1,Math.max(0,(bt-acc)/b[1]));$$('#bseg i b')[i].style.width=p*100+'%';if(bt>=acc&&bt<acc+b[1])cur=i;acc+=b[1]});
+  if(bt>=btot){$('#bts').textContent='Selesai. Sekarang sebut angka cuan masing-masing.';$('#bsay').textContent='';}
+  else if(cur>=0&&bt>0){$('#bts').textContent='Langkah '+(cur+1)+' · '+BS[cur][0];$('#bsay').textContent=BS[cur][2]}
+  else{$('#bts').textContent='Siap dimulai';$('#bsay').textContent=BS[0][2]}
+}
+function bstop(){clearInterval(btm);btm=null;$('#bgo').textContent=bt>0&&bt<btot?'Lanjut':'Mulai'}
+$('#bgo').addEventListener('click',function(){if(btm){bstop();return}if(bt>=btot)bt=0;$('#bgo').textContent='Jeda';btm=setInterval(function(){bt+=$('#bfs').checked?20:1;if(bt>=btot){bt=btot;bstop();confetti(50)}bdraw()},1000);bdraw()});
+$('#brs').addEventListener('click',function(){bstop();bt=0;$('#bgo').textContent='Mulai';bdraw()});bdraw();
+
+/* pace */
+function pace(){
+  var t=+$('#pc1').value||0,d=Math.min(31,Math.max(1,+$('#pc2').value||1)),r=+$('#pc3').value||0,left=31-d;
+  var avg=r/d,proj=avg*31,pp=t?proj/t*100:0;
+  var need=function(g){return left>0?Math.max(0,(g-r)/left):0};
+  var col=pp>=110?'var(--mint)':pp>=100?'var(--gold)':'var(--red)';
+  $('#pcr').innerHTML='<div class="card" style="text-align:center">'+ring(t?r/t*100:0,'var(--gold)','Realisasi terhadap target')+'<p class="note">Realisasi vs target</p></div>'+
+   '<div class="card"><h4>Proyeksi akhir bulan</h4><span class="big-n" style="color:'+col+'">'+pp.toFixed(0)+'%</span><p class="note">'+rp(proj)+' pada pace saat ini</p></div>'+
+   '<div class="card"><h4>Pace untuk 100%</h4><span class="big-n">'+rp(need(t))+'</span><p class="note">per hari, '+left+' hari tersisa. Rata-rata sekarang '+rp(avg)+'.</p></div>'+
+   '<div class="card"><h4>Pace untuk 110%</h4><span class="big-n" style="color:var(--hot)">'+rp(need(t*1.1))+'</span><p class="note">per hari, untuk komisi 8%.</p></div>';
+}
+['pc1','pc2','pc3'].forEach(function(i){$('#'+i).addEventListener('input',pace)});pace();
+
+/* clearance + ED price */
+var ceT=5000000;
+function ce(){
+  var v=+$('#cev').value||0,d=Math.min(31,Math.max(1,+$('#ced').value||1)),pc=ceT?v/ceT*100:0,left=31-d,rem=Math.max(0,ceT-v);
+  $('#cer').innerHTML=ring(pc,pc>=100?'var(--mint)':'var(--gold)','Progres clearance')+'<div><p style="font-weight:700">Target '+rp(ceT)+'</p><p>Sisa <b>'+rp(rem)+'</b></p><p class="note">'+(rem?(left>0?'Butuh '+rp(rem/left)+' per hari selama '+left+' hari lagi.':'Hari terakhir, kejar sisanya hari ini.'):'Target tercapai. Pastikan rak dan stock take juga aman.')+'</p></div>';
+}
+seg($('#ceE'),$('#ceN'),function(e){ceT=e?5000000:2500000;ce()});
+['cev','ced'].forEach(function(i){$('#'+i).addEventListener('input',ce)});ce();
+function ed(){
+  var p=+$('#ep').value||0,m=+$('#em').value;
+  if(m<=0){$('#eds').textContent='Produk expired tidak dijual';$('#edt').textContent='Tarik dari rak';return}
+  var dsc=m<3?.6:m<=6?.4:0;
+  $('#eds').textContent=dsc?'Diskon '+dsc*100+'% · hemat '+rp(p*dsc):'Sisa ED lebih dari 6 bulan, harga normal';
+  $('#edt').textContent=rp(p*(1-dsc));
+}
+['ep','em'].forEach(function(i){$('#'+i).addEventListener('input',ed)});ed();
+
+/* persona route */
+var P=[
+ ['Bu Ani · tensi tinggi, menunggu obat',[1,3,4],'Cek tensi dulu, tawarkan cek lengkap, rekomendasikan GPO (misal Tenswell) dalam 30 detik. Sambil menunggu, ajak ke Clearance Zone lalu cek status member.'],
+ ['Pak Budi · batuk pilek 2 hari',[1,2,4],'Tensi dulu. Lalu cek daftar short ED yang sesuai; kalau tidak ada, jalankan MK Paket Alpro. Jual durasi pemakaian, jangan sebut "expired".'],
+ ['Mbak Sari · terburu-buru, belum member',[4],'Karena benar-benar terburu-buru, station 1 boleh dilewati. Daftarkan member cepat: cek nomor HP, daftar, aktifkan WhatsApp toko.'],
+ ['Pak Dedi · lutut pegal, menunggu',[1,3,4],'Station 1 tetap dibuka. Untuk keluhan sendi, Flexify dan Piroflex titik awal, satu kondisi per produk. Lanjut ke Clearance Zone dan member.'],
+ ['Bu Rina · maag ringan',[1,2,4],'Cek tensi, lalu station 2: short ED yang sesuai indikasi dulu (kategori B lewat GPO Kasir), baru MK. Terakhir member.']];
+var SN=['GPO','Penyakit ringan','ProMax & Clearance','Member / VIP'];
+var pers=$('#pers');
+P.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.className='btn alt';b.style.fontSize='14px';b.textContent=x[0];b.addEventListener('click',function(){$$('button',pers).forEach(function(y){y.style.background='transparent';y.style.color='var(--gold)'});b.style.background='var(--gold)';b.style.color='var(--ink)';route(i)});pers.appendChild(b)});
+function route(i){var u=P[i][1];$('#rte').innerHTML=SN.map(function(n,k){return '<span class="rs '+(u.indexOf(k+1)>=0?'on':'skip')+'">'+(k+1)+' · '+n+'</span>'+(k<3?'<span class="ar" aria-hidden="true">▶</span>':'')}).join('');$('#rtn').textContent=P[i][2]}
+pers.firstChild.click();
+
+/* lamps */
+function lm(){
+  var L=[['ProMax','y1',['Pertahankan ritme, bantu staf yang belum hit target individu.','Pilih 1–2 jalur ProMax, tunjuk PIC.']],['Rak','y2',['Rak on track, pastikan foto dan upload tanggal 11–20.','Tambah PIC dan waktu khusus untuk rak.']],['Clearance','y3',['Clearance sesuai pace, input Menu 4 tetap rapi.','Dorong Clearance Zone di setiap station 3.']],['GPO·MK·RR','y4',['Pillar 3 aman, jaga rata-rata di atas 100%.','Tutup angka paling rendah dulu.']]],red=[],yel=[];
+  $('#lmp').innerHTML=L.map(function(x){var v=+$('#'+x[1]).value||0,c=lampCls(v);if(c==='r')red.push(x[0]);if(c==='y')yel.push(x[0]);return '<div class="lampc"><span class="lamp '+c+'" role="img" aria-label="'+x[0]+' '+(c==='g'?'hijau':c==='y'?'kuning':'merah')+'"></span><div><b>'+x[0]+'</b><br><small style="color:var(--muted)">'+v+'% · '+x[2][c==='g'?0:1]+'</small></div></div>'}).join('');
+  $('#lmx').innerHTML=red.length?'<h4>Fokus sekarang: '+red.join(', ')+'</h4><p>Gap paling besar ada di sini. Tunjuk PIC, tetapkan target jam berikutnya, dan catat di scorecard.</p>':yel.length?'<h4>Hampir semua hijau</h4><p>Dorong '+yel.join(', ')+' sampai 100% sebelum tutup hari.</p>':'<h4>Semua hijau!</h4><p>Pertahankan ritme dan bantu rekan yang masih tertinggal.</p>';
+}
+['y1','y2','y3','y4'].forEach(function(i){$('#'+i).addEventListener('input',lm)});lm();
+
+/* ===== badges ===== */
+var BD=[['tap','Juara Tap Cuan'],['kasir','Kasir Bintang'],['rak','Rak Sempurna'],['hit','Kilat Voucher'],['stn','Master Station'],['mem','Ingatan Emas'],['mit','Pemburu Hoax']];
+var got={};try{got=JSON.parse(store('yec_bd')||'{}')}catch(e){got={}}
+function bdraw2(){$('#bdg').innerHTML=BD.map(function(b){return '<span class="bd'+(got[b[0]]?' on':'')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-trophy"/></svg>'+b[1]+(got[b[0]]?'':' (terkunci)')+'</span>'}).join('')}
+function award(k){if(got[k])return;got[k]=1;store('yec_bd',JSON.stringify(got));bdraw2();confetti(70)}
+bdraw2();
+/* hook existing games */
+var _endTap=endTap;endTap=function(){_endTap();if(G.score>=250)award('tap')};
+var _qR=qRender;qRender=function(){_qR();if(qi>=Q.length&&qs>=8)award('kasir')};
+var _rk=$('#rkr');
+new MutationObserver(function(){if(rn===RS.length&&rmis===0)award('rak')}).observe($('#rks'),{childList:true,characterData:true,subtree:true});
+
+/* ===== rounds helper ===== */
+function rounds(el,qpEl,items,doneFn,tpl){
+  var i=0,sc=0,res=[];
+  function draw(){
+    qpEl.innerHTML=items.map(function(_,k){return '<i class="'+(k<i?(res[k]?'d':'w'):k===i?'c':'')+'"></i>'}).join('');
+    if(i>=items.length){var b=doneFn(sc);el.innerHTML='<div class="result"><div><small>Skor akhir</small><span class="big num">'+sc+' / '+items.length+'</span></div><div style="font-weight:700">'+b+'</div></div>';var bt=document.createElement('button');bt.type='button';bt.className='btn';bt.style.marginTop='12px';bt.textContent='Main lagi';bt.addEventListener('click',function(){i=0;sc=0;res=[];draw()});el.appendChild(bt);return}
+    var it=items[i];el.innerHTML='<p style="font-weight:700;font-size:17px">'+(i+1)+'. '+it[0]+'</p>';
+    it[1].forEach(function(o,k){var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=o;b.addEventListener('click',function(){
+      $$('.opt',el).forEach(function(x,j){x.disabled=true;if(j===it[2])x.classList.add('ok')});var ok=k===it[2];if(!ok)b.classList.add('no');res[i]=ok;if(ok)sc++;
+      var ex=document.createElement('p');ex.className='say';ex.textContent=(ok?'Benar. ':'Belum tepat. ')+it[3];el.appendChild(ex);
+      var nx=document.createElement('button');nx.type='button';nx.className='btn';nx.style.marginTop='10px';nx.textContent=i===items.length-1?'Lihat skor':'Berikutnya';nx.addEventListener('click',function(){i++;draw()});el.appendChild(nx);nx.focus();qpEl.children[i].className=ok?'d':'w'});el.appendChild(b)});
+  }
+  draw();
+}
+function shuf(a){return a.slice().sort(function(){return Math.random()-.5})}
+
+/* game 5 station */
+var SC=[['Customer duduk menunggu obat dan belum dicek tensi.',0],['Customer batuk pilek sejak 2 hari.',1],['Customer menunggu dan bilang lututnya kurang kuat.',2],['Customer mau bayar di kasir dan belum terdaftar member.',3],['Hasil tensi customer tinggi, perlu rekomendasi.',0],['Customer maag ringan dan ada short ED yang sesuai.',1],['Customer menunggu dan ingin kontrol berat badan.',2],['Nomor HP customer belum ada di sistem.',3]];
+var SX=['Station 1 membuka cek tensi dan GPO.','Station 2: short ED dulu, lalu MK.','Station 3 membuka produk ProMax sesuai kebutuhan dan Clearance Zone.','Station 4 mendaftarkan member sebelum customer pergi.'];
+rounds($('#sq'),$('#sqp'),shuf(SC).map(function(x){return [x[0]+' Station mana?',SN,x[1],SX[x[1]]]}),function(s){if(s===8)award('stn');return s>=7?'Alur Dufan sudah di kepala!':'Ulangi, perhatikan trigger tiap station.'});
+
+/* game 7 mitos */
+var MF=[['Toko 100% target ProMax otomatis dapat komisi 8%.',1,'Komisi 8% butuh 110% dan target individu hit.'],['Nilai ProMax dihitung by value, tanpa minimum quantity per SKU.',0,'Yang dihitung adalah nilai.'],['Menulis "ProMax" di rak membantu staf menemukan produk.',1,'Jangan menulis "ProMax" di rak.'],['Voucher Rp10.000 Peak Day bisa dipakai mulai 21 Desember.',0,'Peak Day 11–20, pemakaian mulai 21 Des.'],['Satu rak belum di-upload tidak masalah asal clearance tercapai.',1,'Syarat A gagal, Pillar 2 gugur.'],['Short ED diinput di Menu 4 seketika setelah transaksi.',0,'Lengkap dengan nomor struk, SKU, qty, harga final.'],['Customer menolak di satu station berarti berhenti menawarkan.',1,'Penolakan bukan akhir, lanjut ke station berikutnya.'],['Pemenang Top Spender diumumkan H+7 setelah program berakhir.',0,'Hadiah diambil di toko H+10.'],['Kata "expired" boleh diucapkan ke customer agar jujur.',1,'Jual durasi solusi, bukan tanggal.']];
+rounds($('#mq'),$('#mqp'),shuf(MF).map(function(x){return [x[0],['Fakta','Mitos'],x[1],x[2]]}),function(s){if(s>=8)award('mit');return s>=8?'Pemburu hoax sejati!':'Baca lagi bagian yang meleset.'});
+
+/* game 4 hitung cepat */
+var H={run:false,sc:0,t:30,st:0,best:+store('yec_hit')||0};$('#hbs').textContent=H.best;
+function hq(){
+  var b=(Math.floor(Math.random()*8)+2)*60000+Math.floor(Math.random()*6)*10000;b=Math.round(b/10000)*10000;
+  var peak=Math.random()<.5,ans=Math.floor(b/(peak?120000:50000)),set={};set[ans]=1;var o=[ans];
+  [1,-1,2,-2,3].forEach(function(d){var v=ans+d;if(v>=0&&!set[v]&&o.length<4){set[v]=1;o.push(v)}});o=shuf(o);
+  $('#hq').innerHTML='<p style="font-weight:700;font-size:18px">'+(peak?'Peak Day: belanja bersih '+rp(b)+'. Dapat berapa voucher Rp10.000?':'Mulai 21 Des: belanja '+rp(b)+'. Bisa pakai berapa voucher Rp10.000?')+'</p><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px">'+o.map(function(v){return '<button type="button" class="opt" data-v="'+v+'" style="margin:0;text-align:center;font-size:22px">'+v+'</button>'}).join('')+'</div>';
+  $$('#hq .opt').forEach(function(x){x.addEventListener('click',function(){if(!H.run)return;if(+x.getAttribute('data-v')===ans){H.st++;H.sc+=10+(H.st>=3?5:0);}else{H.st=0}$('#hsc').textContent=H.sc;hq()})});
+}
+function hend(){
+  clearInterval(H.tm);H.run=false;var lab=H.sc>=80?'Kilat!':H.sc>=50?'Mantap.':'Terus latihan.';
+  if(H.sc>H.best){H.best=H.sc;store('yec_hit',H.sc);$('#hbs').textContent=H.sc;lab+=' Rekor baru.'}if(H.sc>=80)award('hit');
+  $('#hq').innerHTML='<div class="result"><div><small>Skor</small><span class="big num">'+H.sc+'</span></div><div style="font-weight:700">'+lab+'</div></div><button type="button" class="btn" id="hgo2" style="margin-top:12px">Main lagi</button>';$('#hgo2').addEventListener('click',hstart);
+}
+function hstart(){if(H.run)return;H.run=true;H.sc=0;H.t=30;H.st=0;$('#hsc').textContent=0;$('#htm').textContent=30;hq();H.tm=setInterval(function(){H.t--;$('#htm').textContent=H.t;if(H.t<=0)hend()},1000)}
+$('#hgo').addEventListener('click',hstart);
+window.addEventListener('hashchange',function(){if(H.run&&cur()!==9)hend()});
+
+/* game 6 memory */
+var MP=[['Pillar 1','FCS ProMax'],['Pillar 2','Rak + Clearance ED'],['Pillar 3','GPO · MK · RR'],['110%','Komisi jadi 8%'],['Peak Day','11–20 Des'],['L1','Level wajib']];
+var mm={first:null,lock:false,moves:0,pairs:0};
+function mmInit(){
+  mm={first:null,lock:false,moves:0,pairs:0};$('#mmv').textContent=0;$('#mmp').textContent='0/6';
+  var cards=[];MP.forEach(function(x,i){cards.push([x[0],i]);cards.push([x[1],i])});cards=shuf(cards);
+  var g=$('#mmc');g.innerHTML='';
+  cards.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='mc';b.textContent=c[0];b.setAttribute('aria-label','Kartu tertutup');
+    b.addEventListener('click',function(){
+      if(mm.lock||b.classList.contains('f')||b.classList.contains('m'))return;
+      b.classList.add('f');b.setAttribute('aria-label',c[0]);
+      if(!mm.first){mm.first=[b,c];return}
+      mm.moves++;$('#mmv').textContent=mm.moves;var a=mm.first;mm.first=null;
+      if(a[1][1]===c[1]){a[0].className='mc m';b.className='mc m';mm.pairs++;$('#mmp').textContent=mm.pairs+'/6';
+        if(mm.pairs===6){confetti(70);if(mm.moves<=16)award('mem')}}
+      else{mm.lock=true;setTimeout(function(){a[0].className='mc';b.className='mc';a[0].setAttribute('aria-label','Kartu tertutup');b.setAttribute('aria-label','Kartu tertutup');mm.lock=false},800)}});
+    g.appendChild(b)});
+}
+$('#mmr').addEventListener('click',mmInit);mmInit();
+
+/* ===== effects ===== */
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+var NS='http://www.w3.org/2000/svg';
+(function(){var cr=document.createElement('div');cr.className='coinrain';cr.setAttribute('aria-hidden','true');
+ for(var i=0;i<16;i++){var e=document.createElementNS(NS,'svg');e.setAttribute('viewBox','0 0 100 100');var z=24+Math.random()*30;e.style.cssText='left:'+(Math.random()*96)+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(6+Math.random()*7)+'s;animation-delay:-'+(Math.random()*12)+'s';e.innerHTML='<use href="#i-coin"/>';cr.appendChild(e)}
+ $('.rays').insertBefore(cr,$('.rays').firstChild);
+ var pos=[[8,22],[88,60],[14,70],[92,18]];$$('.rays').forEach(function(r){pos.forEach(function(q,i){var e=document.createElementNS(NS,'svg');e.setAttribute('viewBox','0 0 100 100');e.setAttribute('class','spark');e.style.cssText='left:'+q[0]+'%;top:'+q[1]+'%;animation-delay:'+(i*.5)+'s';e.innerHTML='<use href="#i-sparkle"/>';r.appendChild(e)})})})();
+function coinRain(n){if(RM)return;var w=document.createElement('div');w.className='cfwrap';document.body.appendChild(w);
+ for(var i=0;i<n;i++){var e=document.createElementNS(NS,'svg');e.setAttribute('viewBox','0 0 100 100');var z=22+Math.random()*30;e.style.cssText='position:absolute;top:-60px;left:'+(Math.random()*96)+'%;width:'+z+'px;height:'+z+'px';e.innerHTML='<use href="#i-coin"/>';w.appendChild(e);
+  if(e.animate)e.animate([{transform:'translateY(0) rotate(0)'},{transform:'translateY('+(innerHeight+90)+'px) rotate('+(Math.random()>.5?'':'-')+(360+Math.random()*360)+'deg)'}],{duration:1800+Math.random()*2200,delay:Math.random()*900,easing:'cubic-bezier(.3,.1,.7,1)',fill:'forwards'})}
+ setTimeout(function(){w.remove()},5200)}
+var _cf=confetti;confetti=function(n){_cf(n);coinRain(Math.round((n||60)/4))};
+$('#rain').addEventListener('click',function(){coinRain(46)});
+document.addEventListener('click',function(e){if(RM)return;var t=e.target.closest&&e.target.closest('.btn,.weap,.opt,.mc,.tabs a,.seg button,.it,.sk,.flip');if(!t)return;
+ var w=document.createElement('div');w.className='cfwrap';w.style.zIndex=70;document.body.appendChild(w);
+ for(var i=0;i<7;i++){var c=document.createElement('span');c.textContent=i%2?'Rp':'★';c.style.cssText='position:absolute;left:'+e.clientX+'px;top:'+e.clientY+'px;font:800 13px var(--display);color:#FFC629;text-shadow:0 1px 0 #0B1F55';w.appendChild(c);
+  var a=Math.PI*2*i/7+Math.random()*.6,d=34+Math.random()*34;if(c.animate)c.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:'translate('+(Math.cos(a)*d-8)+'px,'+(Math.sin(a)*d-18)+'px) scale(1.5)',opacity:0}],{duration:620,easing:'ease-out',fill:'forwards'})}
+ setTimeout(function(){w.remove()},700)});
+function countUp(){var el=$('#cu');if(!el||RM)return;var t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900),v=Math.round(700000*(1-Math.pow(1-k,3)));el.textContent=rp(v);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+countUp();
+
+/* ===== stairs ===== */
+function drawStairs(){
+  var c=$('#cat').value,l=+$('#lvl').value,H=[80,140,200],base=262,svg='<svg viewBox="0 0 600 300" style="width:100%;height:auto" role="group" aria-label="Tangga cuan level L1 sampai L3 untuk toko '+c+'"><g font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" text-anchor="middle">';
+  T[c].forEach(function(v,i){var x=22+i*192,h=H[i],sel=i===l,tot=v*1000+450000,fill=['#1D43A0','#2A58CC','#3F73EA'][i];
+    svg+='<g class="stp" data-l="'+i+'" tabindex="0" role="button" aria-label="Pilih L'+(i+1)+', total '+rp(tot)+'" style="cursor:pointer"><rect x="'+x+'" y="'+(base-h)+'" width="184" height="'+h+'" rx="10" fill="'+fill+'" stroke="'+(sel?'#FFC629':'rgba(255,246,224,.3)')+'" stroke-width="'+(sel?5:2)+'"/>'+
+     '<text x="'+(x+92)+'" y="'+(base-h+34)+'" font-size="26" fill="#FFC629">L'+(i+1)+(i===0?' · WAJIB':'')+'</text>'+
+     '<text x="'+(x+92)+'" y="'+(base-h+60)+'" font-size="20" fill="#FFF6E0">'+rp(tot)+'</text>'+
+     '<text x="'+(x+92)+'" y="'+(base-h+80)+'" font-size="11" fill="#BCCBF2" font-weight="700">'+rp(v*1000)+' + Rp450.000</text></g>';
+    var n=i+1;for(var k=0;k<n;k++)svg+='<use href="#i-moneybag" x="'+(x+22+k*44)+'" y="'+(base-h-44)+'" width="40" height="44"/>';
+    if(sel)svg+='<use href="#i-rocket" x="'+(x+130)+'" y="'+(base-h-82)+'" width="52" height="52" class="bob"/>';
+  });
+  svg+='<rect x="10" y="'+base+'" width="580" height="8" rx="4" fill="#FFC629"/></g></svg>';
+  $('#stairs').innerHTML=svg;
+  $$('#stairs .stp').forEach(function(g){var go=function(){$('#lvl').value=g.getAttribute('data-l');calc();$('#stn2').textContent='Level '+(+g.getAttribute('data-l')+1)+' dipilih. Kalkulator di atas ikut berubah.'};g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
+}
+
+/* ===== shelf ===== */
+var SKI=[['Obat batuk sirup',32000],['Vitamin C 30s',58000],['Salep kulit',24000],['Minyak angin',19000],['Suplemen sendi',85000],['Antasida tab',16000],['Obat pilek',21000],['Madu kemasan',47000],['Krim wajah',69000],['Multivitamin anak',54000]];
+var shS=0,shV=0;
+function shelf(){
+  shS=0;shV=0;var el=$('#shelf');el.innerHTML='';
+  SKI.forEach(function(it){var d=Math.random()<.5?.6:.4,fin=it[1]*(1-d),b=document.createElement('button');b.type='button';b.className='sk';
+    b.innerHTML='<span class="ch">-'+d*100+'%</span><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-gift"/></svg><b>'+it[0]+'</b><small>'+rp(it[1])+'</small><small class="fp">Harga akhir '+rp(fin)+'</small>';
+    b.addEventListener('click',function(){if(b.classList.contains('sold'))return;b.classList.add('sold');b.querySelector('.ch').textContent='TERJUAL';shS++;shV+=fin;$('#shn').textContent=shS+'/10';$('#shv').textContent=rp(shV);if(shS===10){confetti(60);$('#shn2').textContent='Rak bersih! Nilai clearance dihitung dari harga akhir di struk setelah diskon.'}});
+    el.appendChild(b)});
+  $('#shn').textContent='0/10';$('#shv').textContent='Rp0';
+}
+$('#shr').addEventListener('click',shelf);shelf();
+
+/* ===== dufan map ===== */
+(function(){var N2=[[50,150,'GPO'],[200,50,'Ringan'],[380,150,'ProMax'],[550,60,'Member']],g=$('#dnodes');
+ N2.forEach(function(n,i){var a=document.createElementNS(NS,'g');a.setAttribute('tabindex','0');a.setAttribute('role','button');a.setAttribute('aria-label','Station '+(i+1)+' '+n[2]);a.style.cursor='pointer';
+  a.innerHTML='<circle cx="'+n[0]+'" cy="'+n[1]+'" r="26" fill="#E4262F" stroke="#FFC629" stroke-width="4"/><text x="'+n[0]+'" y="'+(n[1]+9)+'" text-anchor="middle" font-size="26" fill="#FFF6E0">'+(i+1)+'</text><text x="'+n[0]+'" y="'+(n[1]+(i%2?-36:48))+'" text-anchor="middle" font-size="15" fill="#FFC629">'+n[2]+'</text>';
+  var go=function(){var b=$$('#dflow .st')[i];if(b)b.click()};a.addEventListener('click',go);a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});g.appendChild(a)})})();
+
+/* ===== rocket road ===== */
+var RE=[[1,'Mulai periode','FCS ProMax dari hari pertama. Jangan menunggu minggu kedua.'],[11,'Peak Day dimulai','Voucher Rp10.000 tiap Rp120.000. Siklus rak 11–20: selesai, foto, upload.'],[21,'Voucher Peak Day bisa dipakai','Satu voucher Rp10.000 tiap belanja Rp50.000. Normal Day kembali.'],[31,'Closing','Submit bukti. Program Top Spender berakhir.']];
+(function(){var g=$('#rdm');RE.forEach(function(e){var x=10+(e[0]-1)/30*600;g.innerHTML+='<circle cx="'+x+'" cy="69" r="6" fill="#FFF6E0" stroke="#0B1F55" stroke-width="2"/><text x="'+x+'" y="94" text-anchor="middle" font-size="11" font-weight="700" fill="#BCCBF2">'+e[0]+'</text>'})})();
+function rdraw(){var d=+$('#rd').value,x=10+(d-1)/30*600;$('#rdr').setAttribute('transform','translate('+x+',0)');$('#rdl').textContent=d+' Des';
+  var ph=d>=11&&d<=20?'Peak Day':d>=21?'Normal Day · voucher Peak Day bisa dipakai':'Normal Day',ev=RE.filter(function(e){return e[0]<=d}).pop(),nx=RE.filter(function(e){return e[0]>d})[0];
+  $('#rdt').innerHTML='<h4>'+d+' Desember · '+ph+'</h4><p><b>'+ev[1]+'.</b> '+ev[2]+'</p><p style="margin-top:6px">'+(31-d?'Sisa '+(31-d)+' hari menuju closing.':'Hari terakhir. Tutup dengan bukti lengkap.')+(nx?' Berikutnya: '+nx[1]+' (tgl '+nx[0]+').':'')+'</p><p class="note" style="color:var(--ink)">Setelah program: pengumuman Top Spender H+7, hadiah diambil H+10, Champion Pool dibayar 15 Januari 2027.</p>'}
+$('#rd').addEventListener('input',rdraw);
+(function(){var n=new Date(),m=n.getMonth(),dd=n.getDate();if(m===11)$('#rd').value=dd;rdraw()})();
+
+/* ===== FAQ ===== */
+var FQ=[
+['Saya harus hafal semua manfaat produk ProMax?','Tidak perlu semua manfaat. Hafal daftar item ProMax dan satu kondisi atau keluhan spesifik per produk (TWHW).'],
+['Kalau saya cuma jual satu produk saja, saya masih bisa dapat insentif?','Bisa. Staf bebas fokus pada satu jalur dominan (misalnya GPO) sesuai profil toko, asal capai target individu dan toko capai target nilai ProMax.'],
+['Komisi 8% berlaku untuk penjualan saya saja atau semua orang di toko?','Berlaku bagi staf yang target individunya hit, bila outlet berada di 110% atau lebih dari target nilai ProMax. Staf yang belum hit target individu tidak otomatis mendapat upgrade meski outlet sudah hit.'],
+['Target clearance toko tercapai tapi rak PIC belum valid. Apakah dapat Rp150.000?','Tidak. Kedua syarat Pillar 2 wajib terpenuhi bersamaan: rak lengkap DAN toko capai target.'],
+['Apa yang dilakukan setelah target clearance outlet tercapai?','Lanjutkan clearance untuk stok yang memenuhi ketentuan. Catat transaksi dan cocokkan dengan POS.'],
+['Apakah rata-rata Pillar 3 minimal 100% cukup jika satu komponen belum hit?','Cukup. Yang dinilai rata-rata pencapaian GPO, MK dan recruitment. Rp150.000 juga memerlukan target individu hit. Tetap kejar ketiganya agar aman.'],
+['Boleh menawarkan dua produk fokus ProMax ke satu customer?','Boleh, dan disarankan bila relevan dengan kebutuhan customer (misalnya Zentrim + Kenko). Setiap produk dicatat sebagai transaksi terpisah di POS.'],
+['Customer tanya apakah produk aman untuk ibu hamil atau menyusui?','Minta apoteker memeriksa kesesuaian produk, kondisi customer dan label. Jangan menjamin keamanan tanpa penilaian profesional. Piroflex adalah gel obat, produk suplemen mengikuti labelnya.'],
+['Zedox cocok ditawarkan ke customer wanita?','Zedox diposisikan untuk pria sesuai label dan arahan apoteker. Untuk customer lain, pilih produk yang sesuai kebutuhannya. Spirulux dan produk Anshin Vita lain juga termasuk ProMax dan dihitung by value.'],
+['Customer sudah pernah beli produk kompetitor sejenis?','Gunakan TWHW untuk fokus ke keluhan spesifiknya, bukan membandingkan merek. Tekankan keunggulan yang relevan, misalnya Thomson lebih hemat per tablet dibanding Natureline Ginkgo Biloba.'],
+['Apakah item greenlist atau ethical ikut dihitung 8%?','Ya, bila toko berada di 110% atau lebih dan staf hit target individu. Item ethical ikut terakumulasi ke 8%.'],
+['Boleh menulis "ProMax" di rak?','Untuk saat ini jangan. Di sistem tampil sebagai FCS Plus; tanda khusus rak sedang dikoordinasikan dengan tim VM/PM.'],
+['Customer cari produk bernilai besar, saya mau switch ke ProMax yang murah. Boleh?','Jangan. Tawarkan produk ProMax lain sebagai pendamping supaya nilai transaksi tidak turun.']];
+function fq(){var q=($('#fqs').value||'').toLowerCase().trim(),n=0,h='';
+  FQ.forEach(function(x){if(q&&(x[0]+' '+x[1]).toLowerCase().indexOf(q)<0)return;n++;h+='<details class="fq"><summary>'+x[0]+'</summary><p>'+x[1]+'</p></details>'});
+  $('#fql').innerHTML=h||'<p class="note">Tidak ada yang cocok. Coba kata lain, atau tanya AM.</p>';$('#fqn').textContent=n+' dari '+FQ.length+' pertanyaan';}
+$('#fqs').addEventListener('input',fq);fq();
+var AV=[['"Yang penting toko capai target clearance, rak belakangan saja."','"Dua-duanya jalan bareng: rak selesai sekaligus dorong clearance, supaya insentifnya dapat."'],['"Produk ProMax ini ribet dijelasin, banyak khasiatnya."','"Saya cukup jelaskan satu kondisi yang paling relevan buat customer ini."'],['"Sudah capai target clearance, stop aja jual ED."','"Terus jalan, makin banyak dibersihkan makin baik untuk toko."'],['"Rata-rata Pillar 3 sudah 100%, komponen lain dibiarkan saja."','"Yang dinilai rata-rata tiga komponen, tapi jangan mengandalkan satu. Jaga ketiganya bergerak bersama."'],['"Ini pasti sembuh kalau minum produk ini."','"Ini suplemen pendamping untuk mendukung [kondisi terkait], bukan pengganti obat dokter."'],['"Produk kami lebih bagus dari merek sebelah."','"Produk ini fokus membantu [satu kondisi spesifik], cocok untuk kebutuhan Bapak/Ibu tadi."']];
+$('#flp').innerHTML='';AV.forEach(function(a){var b=document.createElement('button');b.type='button';b.className='flip';b.setAttribute('aria-pressed','false');b.innerHTML='<small>HINDARI</small>'+a[0];b.addEventListener('click',function(){var on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.innerHTML=on?'<small>GANTI DENGAN</small>'+a[1]:'<small>HINDARI</small>'+a[0]});$('#flp').appendChild(b)});
+
+/* ===== katalog ===== */
+var SKU={"g": [["100011881", "XELICA 200MG CAP 3X10S"], ["100008945", "AZITRAN 500MG 1X6S"], ["100007731", "POVIRAL 400MG"], ["100005842", "VIRLESS 5% KRIM 5G"], ["100012111", "DOSIVEC 30MG 2X10S"], ["100012343", "TAXIME 200MG 3X10S"], ["100011790", "DERMOSOL KRIM 0.05% 15G"], ["100011832", "MELOMET KRIM 0.1% 10G"], ["100011857", "PURILOX 100MG 5X10S"], ["100011865", "PURILOX 300MG 5X10S"], ["100012137", "BIMASTAN 500MG 10X10S"], ["100007939", "MUPICOR CREAM 2% 5GR"], ["100010289", "HEXAVASK 10MG 10X10S"], ["100010297", "HEXAVASK 5MG 10X10S"], ["100007533", "SVT 10MG"], ["100007541", "SVT 20MG"], ["100010081", "IPRAMID 2MG 5X10S"], ["100010057", "CAMASTIL 100MG 1X4S"], ["100010040", "CAMASTIL 50MG 1X4S"], ["100008218", "TAVORA 10MG 3X10S"], ["100011774", "TAVORA 20MG 3X10S"], ["100010958", "PREDILON 4MG 10X10S"], ["100010966", "PREDILON 8MG 10X10S"]], "p": [["100010974", "ANSHIN VITA QEVITA-Z 30S"], ["100011105", "ANSHIN VITA SQUAL-3 CAPS 30S"], ["100001825", "ANSHIN VITA D-KWELL 30'S"], ["100012186", "ANSHIN VITA LOZENTA TAB 2X10S"], ["100011055", "ANSHIN VITA IMMUNIB 5MLX10S"], ["100008739", "ANSHIN VITA TENSWELL 30S"], ["100007509", "ANSHIN VITA D-BETIX 30S"], ["100008820", "ANSHIN VITA LIPOMED 30S"], ["100012335", "YUMEI ZENTRIM 4GR X 30S"], ["100001866", "ANSHIN VITA FLEXIFY 60'S"], ["100006659", "PIROFLEX GEL 10GR"], ["100008176", "ANSHIN VITA KENKO BUBUK MURBEI KLASIK 30S"], ["100008101", "ANSHIN VITA HEPAWELL 30S"], ["100008721", "ANSHIN VITA ZEDOX 30S"], ["100010610", "YUMEI FAIBATOX BOX 1X15S"], ["100007871", "ANSHIN VITA SPIRULUX 30S"], ["100001858", "NAGOMI VITFEMME 30'S"], ["100001817", "NAGOMI JUNFOLI 30'S"], ["100001809", "YUMEI C-COLLA SEIDO 30S"], ["100008374", "ANSHIN VITA D3 SURE 30S"], ["100005909", "ALLERMINE TAB 4MG 10X10S"], ["100003987", "ANSHIN VITA D-VITAL 4000 IU 30'S (NEW)"], ["100011840", "ANSHIN VITA YUMEAZE TABLET 10S"], ["100008325", "CETRIZYNE 10MG 5X10S"], ["100008754", "YUMEI KORAJERI COLLAGEN JELLY 10S"], ["100010172", "PARANOX TAB 10X10S"], ["100007749", "YUMEI GLUTA-C 60S"], ["100002567", "ANSHIN VITA GABUKIYO 30S"], ["100008796", "MANJAMII HEAD TO TOE WASH POUCH 400ML"], ["100008911", "MANJAMII HEAD TO TOE WASH BOTOL 200ML"], ["100006402", "RELIVO SYR 60ML"], ["100011113", "ENERLYS SIRUP 60ML"], ["100007947", "NAGOMI BONASI 30S"], ["100001833", "ANSHIN VITA VITAFEM 30'S"], ["100012913", "MANJAMII KIDS 2 IN 1 SMOOTH & SHINE BOTTLE 200 ML"], ["100012921", "MANJAMII KIDS 2 IN 1 SMOOTH & SHINE POUCH 400ML"], ["100012863", "MANJAMII KIDS GENTLE PROTECT WASH BOTTLE 200 ML"], ["100012897", "MANJAMII KIDS GENTLE PROTECT WASH POUCH 400ML"], ["100012905", "MANJAMII KIDS ACTIVE PROTECT WASH BOTTLE 200 ML"], ["100012939", "MANJAMII KIDS ACTIVE PROTECT WASH POUCH 400ML"], ["100013234", "ANSHIN VITA FERROMAX TAB 10S"], ["100013226", "POWERLIFE KIDS SUN-D DROPS 15ML"], ["100012772", "MOMETIX CREAM 0.1% 10G"]], "f": [["100005412", "DR WOUND BIO HEAL GEL 20ML"], ["100005420", "DR WOUND NANO SILVER SPRAY 50ML"], ["100010669", "THOMSON ACTV GINKGO EXTRACT 40MG 30S"]]};
+var kf='all',KL=[['all','Semua 69'],['g','Greenlist 23'],['p','Power Life 43'],['f','FCS+ 3']],KC={g:'var(--mint)',p:'var(--hot)',f:'var(--gold)'},KN={g:'Greenlist',p:'Power Life',f:'FCS+'};
+function kcat(){var q=($('#ks').value||'').toLowerCase().trim(),n=0,h='';
+  ['g','p','f'].forEach(function(k){if(kf!=='all'&&kf!==k)return;SKU[k].forEach(function(r){if(q&&(r[0]+' '+r[1]).toLowerCase().indexOf(q)<0)return;n++;h+='<div><i style="background:'+KC[k]+'" title="'+KN[k]+'"></i><span>'+r[1]+'</span><code>'+r[0]+'</code></div>'})});
+  $('#skl').innerHTML=h||'<p class="note">Tidak ada SKU yang cocok.</p>';$('#kn').textContent=n+' SKU ditampilkan'+(kf==='all'?'':' · '+KN[kf]);}
+var ks=$('#kseg');KL.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.setAttribute('aria-pressed',x[0]==='all');b.addEventListener('click',function(){kf=x[0];$$('button',ks).forEach(function(y){y.setAttribute('aria-pressed',y===b)});kcat()});ks.appendChild(b)});
+$('#ks').addEventListener('input',kcat);kcat();
+
+calc();show();
+})();
+</script>
+</body>
+</html>

@@ -37,7 +37,7 @@ button,select,input{font:inherit;color:inherit}
 .tabs a[aria-current="page"]{background:var(--gold);color:var(--ink);border-color:var(--gold)}
 .tabs a[aria-current="page"] b{color:var(--red)}
 
-main{max-width:1100px;margin:0 auto;padding:20px 16px 90px}
+main{max-width:1100px;margin:0 auto;padding:46px 16px 110px}
 .pg{display:none}
 .pg.on{display:block}
 .pg-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:end;justify-content:space-between;margin-bottom:18px}
@@ -464,6 +464,12 @@ body{overflow-x:clip}
  .bar-in .logo span{font-size:13px}
  .bar-in .tabs{order:3;flex:1 1 100%;width:100%}
  .xpchip,.snd{padding:4px 10px;font-size:11px}
+}
+
+@media (max-width:520px){
+ .pager{padding:6px 10px}.pager-in{gap:6px}
+ .pager .of{font-size:14px;white-space:nowrap}
+ .pager-in a{white-space:nowrap;font-size:14px!important;padding:9px 14px!important;min-height:40px!important}
 }
 </style>
 </head>

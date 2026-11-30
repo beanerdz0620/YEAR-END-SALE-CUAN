@@ -418,6 +418,43 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 .prof .motl{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:14px;color:var(--cream);font-weight:700;cursor:pointer}
 .prof .motl input{display:inline-block;min-width:0;width:20px;height:20px;margin:0;padding:0}
 @media (prefers-reduced-motion:reduce){.motb svg{animation:none}.motb{transition:opacity .2s}}
+
+/* ===== papan skor, WA, roleplay ===== */
+.sb .add{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.sb input{background:var(--ink);border:2px solid var(--gold);color:var(--cream);border-radius:12px;padding:10px 12px;font:inherit;font-weight:700;min-width:0;flex:1 1 160px}
+.sb .pr{display:grid;grid-template-columns:34px 1fr auto;gap:6px 10px;align-items:center;background:var(--ink);border:2px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:8px}
+.sb .pr .rk{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink2);font-family:var(--display);font-weight:800;color:var(--muted)}
+.sb .pr.r1{border-color:var(--gold)}.sb .pr.r1 .rk{background:var(--gold);color:var(--ink)}.sb .pr.r2 .rk{background:#C9D3EC;color:var(--ink)}.sb .pr.r3 .rk{background:var(--hot);color:#fff}
+.sb .pr b{font-family:var(--display);font-size:18px;color:var(--cream);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb .pr .pts{font-family:var(--display);font-weight:800;color:var(--gold);font-size:20px;white-space:nowrap}
+.sb .pr .bs{grid-column:2/4;display:flex;flex-wrap:wrap;gap:6px}
+.sb .pr .bs button{background:var(--ink2);border:2px solid var(--gold);color:var(--cream);border-radius:99px;padding:6px 12px;font-weight:800;font-size:13px;cursor:pointer;min-height:38px}
+.sb .pr .bs button:active{background:var(--gold);color:var(--ink)}.sb .pr .bs button i{font-style:normal;color:var(--gold);margin-left:4px}
+.sb .pr .rm{grid-column:1;background:none;border:0;color:var(--muted);cursor:pointer;font-size:18px;font-weight:800}
+.rp .cb{background:var(--cream);color:var(--ink);border-radius:18px 18px 18px 4px;padding:14px 16px;font-weight:800;font-size:clamp(16px,2.6vw,20px);margin:12px 0;border:3px solid var(--gold)}
+.rp .ops{display:grid;gap:10px}
+.rp .ops button{text-align:left;background:var(--ink2);border:2px solid var(--line);color:var(--cream);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;cursor:pointer;min-height:48px}
+.rp .ops button.ok{background:#0e5a3f;border-color:var(--mint)}.rp .ops button.no{background:#7a1a20;border-color:var(--red)}
+.rp .fb{margin-top:10px;font-weight:700}
+
+/* ===== pesan dari Pak B ===== */
+.pb{position:relative;margin:0 0 16px;border:3px solid var(--cream);border-radius:20px;background:radial-gradient(ellipse at 80% 0,#1FA35B 0,#0E6B3A 60%,#0a4d2a 100%);overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.pb:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:repeating-linear-gradient(135deg,#E4262F 0 12px,#fff 12px 24px)}
+.pb:after{content:"";position:absolute;right:-18px;bottom:-18px;width:120px;height:120px;background:radial-gradient(circle,rgba(255,255,255,.22) 0 30%,transparent 31%),radial-gradient(circle at 70% 30%,rgba(255,255,255,.18) 0 14%,transparent 15%);pointer-events:none}
+.pb>button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;color:var(--cream);font:inherit;padding:24px 16px 14px;cursor:pointer;position:relative;z-index:1}
+.pb .env{flex:0 0 52px;width:52px;height:40px;animation:wob 2s ease-in-out infinite}
+.pb>button b{display:block;font-family:var(--display);font-size:clamp(18px,3.2vw,24px);color:#fff;text-shadow:2px 2px 0 #9B1219;line-height:1.1}
+.pb>button small{color:var(--cream);font-weight:700}
+.pb .msg{display:none;padding:26px 18px 18px;position:relative;z-index:1}
+.pb.open .msg{display:block;animation:pbin .5s ease}
+.pb.open>button{display:none}
+.pb .who{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.pb .avw{position:relative;flex:0 0 58px;width:58px;height:58px;margin-top:10px}.pb .av{width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:22px;border:3px solid var(--cream);position:absolute;left:5px;bottom:0}.pb .avw svg{position:absolute;left:-2px;top:-12px;width:50px;height:50px;transform:rotate(-8deg);z-index:2;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.35))}
+.pb .who b{font-family:var(--display);color:#fff;text-shadow:2px 2px 0 #9B1219;font-size:20px}.pb .who small{display:block;color:var(--cream);font-weight:700}
+.pb blockquote{margin:0;font-size:clamp(16px,2.6vw,19px);line-height:1.5;font-weight:600;color:var(--cream)}
+.pb .sg{margin-top:10px;font-family:var(--display);font-weight:800;color:var(--gold);font-size:18px}.pb .hoho{display:inline-block;background:#E4262F;color:#fff;font-family:var(--display);font-weight:800;border-radius:99px;padding:4px 14px;margin-bottom:8px;border:2px solid var(--cream);transform:rotate(-2deg)}
+@keyframes pbin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pb .env{animation:none}.pb.open .msg{animation:none}}
 </style>
 </head>
 <body>
@@ -1074,6 +1111,14 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
       <p style="margin-top:8px;font-weight:700" id="pln">Satu orang, satu angka, satu bulan. Ayo jemput!</p>
     </div>
   </div>
+  <div class="sec card sb" id="sb">
+    <h3>Papan skor <span style="color:var(--gold)">shift</span></h3>
+    <p class="lead" style="font-size:15px">Lomba seru di toko. Tambah nama tim, lalu ketuk tombol setiap kali ada aksi. Tensi +1 poin, Member +2, ProMax +3. Ini poin permainan, bukan insentif.</p>
+    <div class="add"><input id="sbn" maxlength="14" placeholder="Nama rekan" aria-label="Nama rekan"><button type="button" class="btn" id="sba">Tambah</button></div>
+    <div id="sbl" aria-live="polite"></div>
+    <div class="row" style="margin-top:12px"><button type="button" class="btn" id="sbr" style="background:var(--ink2);color:var(--gold);border:2px solid var(--gold)">Reset skor shift</button><span class="note" id="sbm" style="margin:0"></span></div>
+    <p class="note">Tersimpan di perangkat ini saja (cocok dipakai di tablet atau HP BM).</p>
+  </div>
 </section>
 
 <section class="pg" id="hal-9" aria-labelledby="t9">
@@ -1138,6 +1183,13 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
     <div class="wheelw"><div class="wptr" aria-hidden="true"></div><svg id="wsv" viewBox="-124 -124 248 248" role="img" aria-label="Roda tantangan dengan delapan pilihan"><g id="wg"></g><circle r="22" fill="#FFC629" stroke="#0B1F55" stroke-width="4"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" fill="#E4262F" font-family="Bricolage Grotesque,Arial Black,sans-serif">CUAN</text></svg></div>
     <div style="text-align:center"><button type="button" class="btn" id="wgo">PUTAR RODA!</button></div>
     <div class="card gold" id="wres" aria-live="polite" style="margin-top:12px"><b style="font-family:var(--display)">Belum diputar.</b> Ketuk PUTAR RODA dan terima tantanganmu.</div>
+  </div>
+  <div class="card rp" id="rp">
+    <span class="tag o">Game 9</span><h3 style="margin-top:8px">Roleplay Kasir</h3>
+    <p class="lead" style="font-size:15px">Empat situasi customer sungguhan. Pilih jawaban terbaikmu. Skor 3 ke atas membuka lencana Bintang Roleplay.</p>
+    <div class="hud"><div class="box"><small>SITUASI</small><b class="num" id="rpn">1/4</b></div><div class="box"><small>SKOR</small><b class="num" id="rps">0</b></div></div>
+    <div class="cb" id="rpc"></div><div class="ops" id="rpo"></div><div class="fb" id="rpf" aria-live="polite"></div>
+    <div style="margin-top:10px"><button type="button" class="btn" id="rpx" hidden>Lanjut</button></div>
   </div>
 </section>
 
@@ -1860,6 +1912,69 @@ function next(){setTimeout(tick,42000+Math.random()*48000)}
 setTimeout(function(){quote();next()},20000);
 window.addEventListener('hashchange',function(){if(Math.random()<.28&&Date.now()-last>25000)setTimeout(quote,1400)});
 window.__mot={quote:quote,coin:goldCoin};
+})();
+
+/* ===== papan skor, WA, roleplay ===== */
+(function(){
+/* papan skor */
+var PL=[];try{PL=JSON.parse(store('yec_board')||'[]')}catch(e){PL=[]}
+function pt(p){return p.t+p.m*2+p.x*3}
+function sv(){store('yec_board',JSON.stringify(PL))}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function sd(){var o=PL.map(function(p,i){return {p:p,i:i}}).sort(function(a,b){return pt(b.p)-pt(a.p)});
+ $('#sbl').innerHTML=o.length?o.map(function(x,r){var p=x.p;return '<div class="pr r'+(r+1)+'"><span class="rk">'+(r+1)+'</span><b>'+esc(p.n)+'</b><span class="pts">'+pt(p)+' poin</span><div class="bs"><button type="button" data-i="'+x.i+'" data-k="t">Cek tensi<i>'+p.t+'</i></button><button type="button" data-i="'+x.i+'" data-k="m">Member baru<i>'+p.m+'</i></button><button type="button" data-i="'+x.i+'" data-k="x">ProMax<i>'+p.x+'</i></button></div><button type="button" class="rm" data-i="'+x.i+'" data-k="del" aria-label="Hapus '+esc(p.n)+'">×</button></div>'}).join(''):'<p class="note">Belum ada nama. Tambahkan rekan shift hari ini.</p>'}
+function add(){var v=$('#sbn').value.trim();if(!v||PL.length>=12)return;PL.push({n:v,t:0,m:0,x:0});$('#sbn').value='';sv();sd()}
+$('#sba').addEventListener('click',add);$('#sbn').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();add()}});
+$('#sbl').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.getAttribute('data-i'),k=b.getAttribute('data-k'),p=PL[i];if(!p)return;
+ if(k==='del'){PL.splice(i,1)}else{var before=pt(p);p[k]++;if(Math.floor(pt(p)/10)>Math.floor(before/10)){confetti(50);if(window.addXP)addXP(0+3,p.n+' tembus '+Math.floor(pt(p)/10)*10+' poin!')}}
+ sv();sd()});
+var rt=0;$('#sbr').addEventListener('click',function(){var m=$('#sbm');if(!rt){rt=setTimeout(function(){rt=0;m.textContent=''},3000);m.textContent='Yakin? Ketuk sekali lagi untuk reset semua skor.';return}clearTimeout(rt);rt=0;PL.forEach(function(p){p.t=p.m=p.x=0});sv();sd();m.textContent='Skor direset. Shift baru, semangat baru!'});
+sd();
+/* roleplay */
+var SC=[
+ {c:'"Mbak, saya mau beli obat batuk saja, buru-buru ya."',o:[['"Baik Bu, ini obat batuknya. Ada lagi?"',0,'Terlalu pasif: kebutuhan customer belum digali.'],['"Baik Bu, batuknya sejak kapan dan untuk siapa? Sebentar, saya cek ada paket hemat untuk 3 hari pemakaian."',1,'Tepat! Gali keluhan, cek short ED di kasir, jual durasi solusi.'],['"Ibu ambil yang ini saja, ini barang ED jadi murah."',0,'Jangan sebut "ED" atau "expired" ke customer. Jual durasi solusi, bukan tanggal.']]},
+ {c:'Seorang bapak duduk menunggu pesanannya disiapkan, tampak santai.',o:[['"Nanti saja Pak, kalau sudah selesai belanja."',0,'Peluang GPO terlewat. Menunggu adalah waktu terbaik.'],['"Sambil menunggu, mari saya cek tensinya dulu Pak, gratis dan sebentar."',1,'Tepat! Dudukkan, cek tensi, lanjut tawarkan cek lengkap.'],['"Bapak mau beli vitamin?"',0,'Langsung menawarkan produk tanpa membangun kebutuhan dulu.']]},
+ {c:'Hasil tensi bapak tadi 150/95, dan ia bertanya, "Gimana Mbak, bahaya nggak?"',o:[['"Wah bahaya sekali Pak, harus minum obat ini sekarang!"',0,'Jangan menakut-nakuti. Pakai bahasa aman.'],['"Tensi Bapak agak di atas normal. Bisa dibantu dengan Tenswell, dan sebaiknya tetap periksa ke dokter ya Pak."',1,'Tepat! Jelaskan tenang, rekomendasikan produk GPO, anjurkan ke dokter.'],['"Normal kok Pak, tidak apa-apa."',0,'Menyepelekan hasil bisa merugikan customer.']]},
+ {c:'Customer siap membayar dan belum menjadi member.',o:[['"Ini struknya Bu, terima kasih."',0,'Pintu keluar terlewat: customer pergi tanpa didaftarkan.'],['"Sebelum pulang, boleh saya cek nomor HP Ibu? Saya daftarkan member supaya dapat info promo dan voucher."',1,'Tepat! Cek, daftarkan, aktifkan WhatsApp toko.'],['"Ibu wajib daftar member ya, harus."',0,'Memaksa membuat customer tidak nyaman. Tawarkan manfaatnya.']]}];
+var ri=0,rs=0,lock=false;
+function rr(){var sc=SC[ri];lock=false;$('#rpn').textContent=(ri+1)+'/'+SC.length;$('#rps').textContent=rs;$('#rpc').textContent=sc.c;$('#rpf').textContent='';$('#rpx').hidden=true;
+ var o=$('#rpo');o.innerHTML='';shuf(sc.o).forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.addEventListener('click',function(){if(lock)return;lock=true;
+  Array.prototype.forEach.call(o.children,function(c,k){});if(x[1]){rs++;b.className='ok';$('#rps').textContent=rs}else{b.className='no'}
+  $('#rpf').textContent=(x[1]?'Benar! ':'Kurang tepat. ')+x[2];$('#rpx').hidden=false;$('#rpx').textContent=ri===SC.length-1?'Lihat hasil':'Lanjut'});o.appendChild(b)})}
+var fin=false;
+$('#rpx').addEventListener('click',function(){
+ if(fin){fin=false;ri=0;rs=0;rr();return}
+ if(ri<SC.length-1){ri++;rr();return}
+ fin=true;$('#rpn').textContent='Selesai';$('#rpc').textContent='Skor akhir '+rs+' dari '+SC.length+'.';$('#rpo').innerHTML='';
+ $('#rpf').textContent=rs>=3?'Luar biasa, kamu siap melayani customer Desember!':'Ulangi sekali lagi, perhatikan jawaban yang menggali kebutuhan dengan bahasa aman.';
+ if(rs>=3&&typeof award==='function')award('rp');this.textContent='Main lagi'});
+BD.push(['rp','Bintang Roleplay']);if(typeof bdraw2==='function')bdraw2();
+rr();
+})();
+
+/* ===== pesan dari Pak B ===== */
+(function(){
+var PB=[
+ 'Tim Alpro, Desember ini bukan bulan biasa. Ini bulan terakhir 2026 dan kita sudah dekat. Saya percaya setiap toko bisa hit L1, bukan karena targetnya mudah, tapi karena kalian mau kompak. Buka halaman ini satu per satu, mainkan gamenya, lalu bawa semangatnya ke kasir. Talk is cheap. Let\'s implement.',
+ 'Angka di halaman ini bukan untuk dilihat, tapi untuk dikejar. Hitung cuanmu hari ini, sebut ke rekan shift, lalu tulis di tempat yang kamu lihat tiap pagi. Orang yang tahu angkanya bergerak lebih cepat.',
+ 'Briefing pagi itu singkat tapi menentukan. Lima menit yang jelas lebih berharga dari satu jam yang berantakan. BM, mulai dari angka, lalu aksi, lalu semangat. Pastikan semua tim pulang briefing dengan satu tindakan yang jelas.',
+ 'FCS ProMax bukan soal menjual lebih banyak. Ini soal menolong customer menemukan solusi yang tepat, dan rezeki kita ikut naik karenanya. Dengarkan kebutuhannya dulu, baru tawarkan.',
+ 'Rak yang rapi dan short ED yang berjalan adalah tanda toko yang disiplin. Tidak glamor, tapi dari sinilah cuan kecil menumpuk jadi besar. Foto, upload, selesai. Jangan ditunda.',
+ 'Customer datang bukan untuk dipaksa, tapi untuk didampingi. Seperti di Dufan, setiap wahana ditunjukkan. Roller coaster GPO jangan dilewatkan, dan dampingi sampai pintu keluar.',
+ 'Voucher adalah alasan pelanggan untuk kembali. Pastikan setiap customer tahu dan merasakan manfaatnya, jangan ada yang pulang tanpa tahu. Jelaskan dengan jujur dan jelas.',
+ 'BM, tim melihat cara kamu memimpin shift. Jaga ritmenya: pagi semangatkan, siang cek lampu merah kuning hijau, malam tutup dengan rapi. Pemimpin yang hadir membuat tim berani.',
+ 'Boleh seru-seruan, tapi latihan ini untuk kasir sungguhan. Mainkan bareng rekan shift, tertawa dulu, lalu praktikkan satu hal di customer berikutnya.',
+ 'Ragu itu wajar, karena itu halaman ini ada. Baca dulu, kalau masih bingung tanya BM atau AM kalian. Lebih baik bertanya hari ini daripada menyesal di hari terakhir.'];
+var op={};try{op=JSON.parse(store('yec_pb')||'{}')}catch(e){op={}}
+function esc2(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+$$('.pg').forEach(function(pg,i){var m=PB[i];if(!m)return;
+ var d=document.createElement('div');d.className='pb'+(op[i+1]?' open':'');
+ d.innerHTML='<button type="button" aria-expanded="'+(op[i+1]?'true':'false')+'"><svg class="env" viewBox="0 0 52 40" aria-hidden="true"><rect x="2" y="4" width="48" height="32" rx="5" fill="#E4262F" stroke="#FFF6E0" stroke-width="3"/><path d="M3 6 L26 24 L49 6" fill="none" stroke="#FFF6E0" stroke-width="3" stroke-linejoin="round"/><circle cx="26" cy="24" r="6" fill="#FFC629" stroke="#FFF6E0" stroke-width="2"/></svg><span><b>Ho ho ho! Hadiah dari Santa Pak B</b><small>Ketuk untuk membuka kadonya</small></span></button>'+
+  '<div class="msg"><div class="who"><span class="avw" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-santa"/></svg><span class="av">B</span></span><div><b>Santa Pak B</b><small>COO Apotek Alpro Indonesia</small></div></div><span class="hoho">Ho ho ho!</span><blockquote>'+esc2(m)+'</blockquote><div class="sg">Salam cuan dan Selamat Natal, Pak B</div></div>';
+ d.querySelector('button').addEventListener('click',function(){if(d.classList.contains('open'))return;d.classList.add('open');this.setAttribute('aria-expanded','true');
+  if(!op[i+1]){op[i+1]=1;store('yec_pb',JSON.stringify(op));if(window.addXP)addXP(5,'kado dari Santa Pak B');confetti(24)}});
+ var h=pg.querySelector('.pg-head'),t=pg.querySelector('.ticker');
+ if(h)h.parentNode.insertBefore(d,h.nextSibling);else if(t)t.parentNode.insertBefore(d,t.nextSibling);else pg.insertBefore(d,pg.firstChild)});
 })();
 calc();show();
 })();

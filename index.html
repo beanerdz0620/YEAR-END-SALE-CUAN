@@ -327,6 +327,35 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 .ipanel .kv div{background:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
 .ipanel .kv small{display:block;color:var(--muted);font-size:12px;font-weight:700}
 .ipanel .kv b{font-family:var(--display);font-size:22px;color:var(--gold);line-height:1.1}
+
+/* ===== NATAL ===== */
+.lights{position:absolute;left:0;right:0;top:100%;height:34px;pointer-events:none;display:flex;justify-content:space-between;padding:0 6px;overflow:hidden;z-index:2}
+.lights:before{content:"";position:absolute;left:0;right:0;top:3px;height:2px;background:#0a1640;opacity:.8}
+.lights i{position:relative;display:block;width:9px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:twk 1.6s ease-in-out infinite alternate}
+.lights i:before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;background:#0a1640;border-radius:1px}
+@keyframes twk{from{opacity:.45;transform:scale(.88)}to{opacity:1;transform:scale(1.08)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:15;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.85;filter:blur(.4px);animation:snowf linear infinite}
+@keyframes snowf{0%{transform:translate(0,-10px)}50%{transform:translate(18px,52vh)}100%{transform:translate(-12px,108vh)}}
+.lpw{position:relative;width:104px;margin:0 auto 12px}.lpw .logoplate{margin:0}
+.lpw .hat{position:absolute;width:80px;height:80px;top:-38px;left:-16px;transform:rotate(-12deg);filter:drop-shadow(2px 3px 0 rgba(11,31,85,.4));z-index:2}
+.rays .orn{position:absolute;top:0;transform-origin:50% 0;animation:wob 3.6s ease-in-out infinite;width:clamp(26px,5vw,44px);z-index:1;pointer-events:none}
+.rays .orn:before{content:"";position:absolute;left:50%;bottom:100%;width:2px;height:var(--l);background:rgba(255,246,224,.7)}
+.art .a5{width:clamp(60px,12vw,120px)}.art .a6{width:clamp(34px,6vw,64px)}
+.natal{position:relative;border-radius:24px;border:4px solid var(--cream);padding:clamp(18px,3.4vw,30px) clamp(14px,3vw,28px) 22px;margin:0 0 18px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,#1FA35B 0,#0E6B3A 55%,#0a4d2a 100%);box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.natal:before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(135deg,#E4262F 0 14px,#fff 14px 28px)}
+.natal h3{font-family:var(--display);font-weight:800;font-size:clamp(28px,6.4vw,60px);line-height:1;color:#fff;text-align:center;margin:12px 0 4px;text-shadow:3px 3px 0 #9B1219}
+.natal h3 span{color:var(--gold)}
+.natal>p{text-align:center;color:var(--cream);font-weight:600;margin:0 auto 14px;max-width:60ch}
+.natal .nt{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.natal .nt div{background:rgba(11,31,85,.85);border:2px solid var(--gold);border-radius:16px;padding:12px 14px;text-align:center}
+.natal .nt small{display:block;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+.natal .nt b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(34px,7vw,56px);line-height:1;color:var(--gold)}
+.natal .nt em{font-style:normal;font-weight:700;color:var(--cream);font-size:13px}
+.natal .dec{position:absolute;width:clamp(44px,8vw,86px);top:20px;pointer-events:none;animation:floatY 3.4s ease-in-out infinite}
+.natal .dec.l{left:1.5%}.natal .dec.r{right:1.5%;animation-delay:-1.4s}
+.foot .xm{display:flex;gap:6px;margin-left:auto;align-items:flex-end}.foot .xm svg{width:34px;height:40px}
+@media (prefers-reduced-motion:reduce){.lights i,.rays .orn,.natal .dec{animation:none}}
 </style>
 </head>
 <body>
@@ -341,6 +370,11 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 <symbol id="i-ticket" viewBox="0 0 220 100"><path d="M10 4H210a10 10 0 0 1 10 10V34a16 16 0 0 0 0 32V86a10 10 0 0 1-10 10H10A10 10 0 0 1 0 86V66a16 16 0 0 0 0-32V14A10 10 0 0 1 10 4Z" style="fill:var(--gold)"/><path d="M150 12V88" stroke-dasharray="6 6" stroke-width="3" style="stroke:var(--ink)"/><text x="75" y="62" font-size="34" font-weight="800" text-anchor="middle" style="fill:var(--red);font-family:var(--display)">VOUCHER</text><text x="185" y="62" font-size="26" font-weight="800" text-anchor="middle" style="fill:var(--ink);font-family:var(--display)">10K</text></symbol>
 <symbol id="i-burst" viewBox="0 0 100 100"><polygon points="50.0,0.0 58.0,9.8 69.1,3.8 72.8,15.9 85.4,14.6 84.1,27.2 96.2,30.9 90.2,42.0 100.0,50.0 90.2,58.0 96.2,69.1 84.1,72.8 85.4,85.4 72.8,84.1 69.1,96.2 58.0,90.2 50.0,100.0 42.0,90.2 30.9,96.2 27.2,84.1 14.6,85.4 15.9,72.8 3.8,69.1 9.8,58.0 0.0,50.0 9.8,42.0 3.8,30.9 15.9,27.2 14.6,14.6 27.2,15.9 30.9,3.8 42.0,9.8" style="fill:var(--red);stroke:var(--gold);stroke-width:2.5"/></symbol>
 <symbol id="i-coin" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" style="fill:#FFC629;stroke:#E8970C" stroke-width="6"/><circle cx="50" cy="50" r="33" fill="none" stroke-width="3" style="stroke:#E8970C"/><text x="50" y="62" font-size="32" font-weight="800" text-anchor="middle" style="fill:#B96A00;font-family:var(--display)">Rp</text></symbol>
+<symbol id="i-tree" viewBox="0 0 100 124"><rect x="42" y="100" width="16" height="20" rx="3" style="fill:#7A4A21"/><path d="M50 22 L82 60 H66 L90 90 H10 L34 60 H18Z" style="fill:#1FA35B;stroke:#0E6B3A" stroke-width="3" stroke-linejoin="round"/><path d="M50 40 L70 66 H30Z M50 70 L76 96 H24Z" style="fill:#2CC774;opacity:.55"/><circle cx="38" cy="78" r="5" style="fill:#E4262F"/><circle cx="62" cy="72" r="5" style="fill:#FFC629"/><circle cx="50" cy="90" r="5" style="fill:#fff"/><circle cx="44" cy="52" r="4" style="fill:#FFC629"/><circle cx="57" cy="56" r="4" style="fill:#E4262F"/><path d="M50 2 L56 15 L70 16 L59 25 L63 39 L50 31 L37 39 L41 25 L30 16 L44 15Z" style="fill:#FFC629;stroke:#EF5B2A" stroke-width="2" stroke-linejoin="round"/></symbol>
+<symbol id="i-santa" viewBox="0 0 100 100"><path d="M10 70 C12 36 40 12 72 20 C86 24 92 40 90 70Z" style="fill:#E4262F;stroke:#9B1219" stroke-width="3"/><rect x="5" y="64" width="90" height="20" rx="10" style="fill:#FFF6E0;stroke:#E2D3AE" stroke-width="2"/><circle cx="82" cy="17" r="11" style="fill:#fff;stroke:#E2D3AE" stroke-width="2"/></symbol>
+<symbol id="i-candy" viewBox="0 0 100 100"><path d="M34 96 V40 A20 20 0 0 1 74 40" fill="none" stroke-width="14" stroke-linecap="round" style="stroke:#fff"/><path d="M34 96 V40 A20 20 0 0 1 74 40" fill="none" stroke-width="14" stroke-dasharray="9 9" style="stroke:#E4262F"/></symbol>
+<symbol id="i-orn" viewBox="0 0 60 84"><rect x="25" y="0" width="10" height="4" style="fill:#FFC629"/><rect x="24" y="4" width="12" height="9" rx="2" style="fill:#FFC629;stroke:#B98A00" stroke-width="1.5"/><circle cx="30" cy="48" r="26" style="fill:#E4262F;stroke:#9B1219" stroke-width="3"/><path d="M12 44 Q30 36 48 44" fill="none" stroke-width="4" style="stroke:#FFC629"/><ellipse cx="21" cy="36" rx="5" ry="8" transform="rotate(30 21 36)" style="fill:#fff;opacity:.55"/></symbol>
+<symbol id="i-xstar" viewBox="0 0 100 100"><path d="M50 4 L62 36 L96 38 L69 59 L79 92 L50 73 L21 92 L31 59 L4 38 L38 36Z" style="fill:#FFC629;stroke:#EF5B2A" stroke-width="4" stroke-linejoin="round"/></symbol>
 <symbol id="i-moneybag" viewBox="0 0 100 110"><path d="M34 14Q50 26 66 14L60 30H40Z" style="fill:var(--hot)"/><path d="M40 30Q6 52 10 84Q14 104 50 104Q86 104 90 84Q94 52 60 30Z" style="fill:var(--gold);stroke:#E8970C" stroke-width="3"/><rect x="38" y="28" width="24" height="7" rx="3" style="fill:var(--red)"/><text x="50" y="82" font-size="34" font-weight="800" text-anchor="middle" style="fill:var(--red);font-family:var(--display)">Rp</text></symbol>
 <symbol id="i-note" viewBox="0 0 160 80"><rect x="3" y="3" width="154" height="74" rx="8" style="fill:var(--mint);stroke:var(--ink)" stroke-width="3"/><circle cx="80" cy="40" r="22" style="fill:var(--cream);stroke:var(--ink)" stroke-width="3"/><text x="80" y="48" font-size="22" font-weight="800" text-anchor="middle" style="fill:var(--ink);font-family:var(--display)">Rp</text><circle cx="22" cy="40" r="9" style="fill:none;stroke:var(--ink)" stroke-width="3"/><circle cx="138" cy="40" r="9" style="fill:none;stroke:var(--ink)" stroke-width="3"/></symbol>
 <symbol id="i-rocket" viewBox="0 0 100 100"><path d="M50 6C70 22 72 52 64 70H36C28 52 30 22 50 6Z" style="fill:var(--cream)"/><circle cx="50" cy="38" r="9" style="fill:var(--ink3);stroke:var(--red)" stroke-width="3"/><path d="M36 58L18 74 22 88 38 76ZM64 58L82 74 78 88 62 76Z" style="fill:var(--red)"/><path d="M42 72H58L50 98Z" style="fill:var(--hot)"/><path d="M45 72H55L50 88Z" style="fill:var(--gold)"/></symbol>
@@ -352,32 +386,54 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
     <div class="logo"><img class="lg" src="logo.jpg" alt="Apotek Alpro"><span>YEAR-END CUAN</span></div>
     <nav class="tabs" id="tabs" aria-label="Halaman briefing"></nav>
   </div>
+  <div class="lights" id="lights" aria-hidden="true"></div>
 </header>
+<div id="snow" aria-hidden="true"></div>
 
 <main id="main">
 
 <!-- ============ 1 COVER ============ -->
 <section class="pg" id="hal-1" aria-labelledby="t1">
   <div class="rays">
+    <div class="orn" style="left:5%;--l:26px;animation-delay:-.4s;margin-top:26px" aria-hidden="true"><svg viewBox="0 0 60 84" style="display:block;width:100%"><use href="#i-orn"/></svg></div>
+    <div class="orn" style="left:15%;--l:54px;animation-delay:-1.6s;margin-top:54px" aria-hidden="true"><svg viewBox="0 0 60 84" style="display:block;width:100%"><use href="#i-orn"/></svg></div>
+    <div class="orn" style="right:15%;--l:40px;animation-delay:-2.2s;margin-top:40px" aria-hidden="true"><svg viewBox="0 0 60 84" style="display:block;width:100%"><use href="#i-orn"/></svg></div>
+    <div class="orn" style="right:5%;--l:66px;animation-delay:-.9s;margin-top:66px" aria-hidden="true"><svg viewBox="0 0 60 84" style="display:block;width:100%"><use href="#i-orn"/></svg></div>
     <div class="sticker-burst" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#i-burst"/></svg><div><small>HIT</small><b>L1</b><small>WAJIB</small></div></div>
-    <div class="logoplate"><img src="logo.jpg" alt="Logo Apotek Alpro"></div>
+    <div class="lpw"><div class="logoplate"><img src="logo.jpg" alt="Logo Apotek Alpro"></div><svg class="hat" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-santa"/></svg></div>
     <div class="burst">DESEMBER 2026 · 1–31 DES</div>
     <h1 id="t1">YEAR-END<br><span>CUAN!</span></h1>
     <p class="hero-sub">Siapa yang siap menjemput cuan bulan ini?</p>
     <div class="art" aria-hidden="true">
+      <svg class="a5" viewBox="0 0 100 124"><use href="#i-tree"/></svg>
       <svg class="a1" viewBox="0 0 100 100"><use href="#i-gift"/></svg>
       <svg class="a4" viewBox="0 0 100 100"><use href="#i-tag"/></svg>
       <svg class="a2" viewBox="0 0 200 120"><use href="#i-scooter"/></svg>
       <svg class="a4" viewBox="0 0 100 100"><use href="#i-trophy"/></svg>
       <svg class="a3" viewBox="0 0 100 110"><use href="#i-bag"/></svg>
+      <svg class="a6" viewBox="0 0 100 100"><use href="#i-candy"/></svg>
+      <svg class="a5" viewBox="0 0 100 124"><use href="#i-tree"/></svg>
     </div>
     <div class="pricebar">
       <div class="pb-main"><small>Potensi cuan Desember untuk KAMU</small><br><b class="num" id="cu">Rp20 Juta+</b><br><span class="pb-sub">lebih dari Rp20 juta, <u>termasuk 1 motor gratis!</u></span></div>
       <div class="pb-side"><span class="tag r">4 senjata · 1 payung FCS ProMax</span></div>
     </div>
   </div>
-  <div class="ticker" aria-hidden="true"><div>YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★ VOUCHER PEAK DAY 11–20 DES ★ TOP SPENDER ★ RAK RAPI, ED HABIS ★ HIT L1 WAJIB ★ YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★</div></div>
+  <div class="ticker" aria-hidden="true"><div>HO HO HO ★ NATAL CUAN ★ YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★ VOUCHER PEAK DAY 11–20 DES ★ TOP SPENDER ★ RAK RAPI, ED HABIS ★ HIT L1 WAJIB ★ YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★</div></div>
 
+  <div class="sec">
+    <div class="natal" id="natal">
+      <svg class="dec l" viewBox="0 0 100 124" aria-hidden="true"><use href="#i-tree"/></svg>
+      <svg class="dec r" viewBox="0 0 100 124" aria-hidden="true"><use href="#i-tree"/></svg>
+      <h3>HO HO HO! <span>Cuan Natal</span></h3>
+      <p>Desember itu musim belanja untuk keluarga. Sapa hangat, tawarkan lengkap, dan buat setiap pelanggan pulang dengan senyum.</p>
+      <div class="nt">
+        <div><small>Menuju Natal 25 Des</small><b id="dN">-</b><em id="dNs"></em></div>
+        <div><small>Menuju tutup tahun 31 Des</small><b id="dY">-</b><em id="dYs"></em></div>
+        <div><small>Voucher Peak Day</small><b id="dP">-</b><em id="dPs"></em></div>
+      </div>
+    </div>
+  </div>
   <div class="sec">
     <div class="mega cash" id="mcash">
       <svg class="fc" style="left:3%;top:14%" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-coin"/></svg>
@@ -1022,7 +1078,7 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
   </div>
 </section>
 
-<div class="foot"><img src="logo.jpg" alt=""><p><b>Apotek Alpro Indonesia</b> · Year-End Cuan Desember 2026<br>Hit L1, jemput cuan, tutup tahun dengan kepala tegak.</p></div>
+<div class="foot"><img src="logo.jpg" alt=""><p><b>Apotek Alpro Indonesia</b> · Year-End Cuan Desember 2026<br>Hit L1, jemput cuan, tutup tahun dengan kepala tegak. Selamat Natal dan Tahun Baru!</p><div class="xm" aria-hidden="true"><svg viewBox="0 0 100 124"><use href="#i-tree"/></svg><svg viewBox="0 0 100 100"><use href="#i-candy"/></svg><svg viewBox="0 0 100 100"><use href="#i-xstar"/></svg></div></div>
 </main>
 
 <div class="pager"><div class="pager-in">
@@ -1042,8 +1098,8 @@ var N=10;
 /* ---- nav ---- */
 var ICO=[['tag','0 0 100 100'],['mega','0 0 100 100'],['scooter','0 0 200 120'],['pill','0 0 100 100'],['bag','0 0 100 110'],['ticket','0 0 220 100'],['trophy','0 0 100 100'],['burst','0 0 100 100'],['moneybag','0 0 100 110']];
 $$('.pg-head').forEach(function(h,i){var c=ICO[i];if(!c)return;var w=c[0]==='scooter'||c[0]==='ticket'?(c[0]==='ticket'?'130px':'120px'):'84px';var sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.setAttribute('class','pgi');sv.setAttribute('viewBox',c[1]);sv.setAttribute('aria-hidden','true');sv.style.width=w;sv.innerHTML='<use href="#i-'+c[0]+'"/>';h.insertBefore(sv,h.firstChild)});
-var CFC=['#FFC629','#EF5B2A','#E4262F','#FFF6E0','#37E8A8'];
-function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var w=document.createElement('div');w.className='cfwrap';document.body.appendChild(w);for(var i=0;i<(n||60);i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=CFC[i%5];w.appendChild(e);if(e.animate)e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translate('+(Math.random()*120-60)+'px,'+(innerHeight+40)+'px) rotate('+(360+Math.random()*540)+'deg)',opacity:.9}],{duration:1600+Math.random()*1800,delay:Math.random()*300,easing:'ease-in',fill:'forwards'})}setTimeout(function(){w.remove()},3800)}
+var CFC=['#FFC629','#EF5B2A','#E4262F','#FFF6E0','#37E8A8','#1FA35B','#fff'];
+function confetti(n){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var w=document.createElement('div');w.className='cfwrap';document.body.appendChild(w);for(var i=0;i<(n||60);i++){var e=document.createElement('i');e.style.left=Math.random()*100+'%';e.style.background=CFC[i%CFC.length];w.appendChild(e);if(e.animate)e.animate([{transform:'translateY(0) rotate(0)',opacity:1},{transform:'translate('+(Math.random()*120-60)+'px,'+(innerHeight+40)+'px) rotate('+(360+Math.random()*540)+'deg)',opacity:.9}],{duration:1600+Math.random()*1800,delay:Math.random()*300,easing:'ease-in',fill:'forwards'})}setTimeout(function(){w.remove()},3800)}
 var tabs=$('#tabs');
 titles.forEach(function(t,i){var a=document.createElement('a');a.href='#hal-'+(i+1);a.innerHTML='<b>'+(i+1)+'</b>'+t;tabs.appendChild(a)});
 function cur(){var m=/^#hal-(\d{1,2})$/.exec(location.hash);var n=m?+m[1]:1;return n>=1&&n<=N?n:1}
@@ -1578,6 +1634,16 @@ var IM=[
  pan(0)})();
 
 (function(){var m=document.getElementById('mprize');if(!m)return;function go(){try{confetti()}catch(e){}}m.addEventListener('click',go);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})();
+(function(){
+var RMx=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var L=document.getElementById('lights');if(L){var cs=['#E4262F','#FFC629','#37E8A8','#4D8DFF','#EF5B2A'];var n=Math.max(14,Math.round(innerWidth/38));for(var i=0;i<n;i++){var b=document.createElement('i');b.style.setProperty('--c',cs[i%cs.length]);b.style.marginTop=(4+Math.abs(Math.sin(i/n*Math.PI*6))*8)+'px';b.style.animationDelay=(-(i%5)*.32)+'s';L.appendChild(b)}}
+var S=document.getElementById('snow');if(S&&!RMx){for(var j=0;j<34;j++){var f=document.createElement('i'),z=2+Math.random()*4;f.style.left=Math.random()*100+'%';f.style.width=f.style.height=z+'px';f.style.animationDuration=(9+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*16)+'s';f.style.opacity=.45+Math.random()*.45;S.appendChild(f)}}
+function dd(m,d){var t=new Date(),a=new Date(t.getFullYear(),t.getMonth(),t.getDate()),b=new Date(2026,m,d);return Math.round((b-a)/864e5)}
+function put(id,v,ok,gone,now){var e=document.getElementById(id),s=document.getElementById(id+'s');if(!e)return;if(v>0){e.textContent=v+' hari';s.textContent=ok}else if(v===0){e.textContent='HARI INI!';s.textContent=now}else{e.textContent='Sudah lewat';s.textContent=gone}}
+put('dN',dd(11,25),'Siapkan toko, rak, dan senyum','Selamat Natal!','Semoga laris');
+put('dY',dd(11,31),'Kejar L1 sebelum tutup buku','Hari terakhir, gas!','Tutup tahun');
+var pk=dd(11,11),pe=dd(11,20);var e1=document.getElementById('dP'),e2=document.getElementById('dPs');if(e1){if(pk>0){e1.textContent=pk+' hari';e2.textContent='Peak Day 11–20 Des mulai'}else if(pe>=0){e1.textContent='AKTIF!';e2.textContent='Sampai 20 Des, voucher Rp10.000 per Rp120.000'}else{e1.textContent='Selesai';e2.textContent='Pakai voucher mulai 21 Des'}}
+})();
 calc();show();
 })();
 </script>

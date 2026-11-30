@@ -1482,17 +1482,18 @@ countUp();
 
 /* ===== stairs ===== */
 function drawStairs(){
-  var c=$('#cat').value,l=+$('#lvl').value,H=[80,140,200],base=262,svg='<svg viewBox="0 0 600 300" style="width:100%;height:auto" role="group" aria-label="Tangga cuan level L1 sampai L3 untuk toko '+c+'"><g font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" text-anchor="middle">';
-  T[c].forEach(function(v,i){var x=22+i*192,h=H[i],sel=i===l,tot=v*1000+450000,fill=['#1D43A0','#2A58CC','#3F73EA'][i];
+  var c=$('#cat').value,l=+$('#lvl').value,H=[112,162,212],base=292,bm=role==='bm',nb=['p1','p2','p3'].filter(function(i){return $('#'+i).checked}).length*150000,bo=$('#bst').checked,svg='<svg viewBox="0 0 600 320" style="width:100%;height:auto" role="group" aria-label="Tangga cuan level L1 sampai L3 untuk toko '+c+'"><g font-family="Bricolage Grotesque,Arial Black,sans-serif" font-weight="800" text-anchor="middle">';
+  T[c].forEach(function(v,i){var x=22+i*192,h=H[i],sel=i===l,b0=v*1000,bst=bo?b0*(bm?.5:.3):0,ex=bst+(bm?200000:0)+nb,tot=b0+ex,fill=['#1D43A0','#2A58CC','#3F73EA'][i];
     svg+='<g class="stp" data-l="'+i+'" tabindex="0" role="button" aria-label="Pilih L'+(i+1)+', total '+rp(tot)+'" style="cursor:pointer"><rect x="'+x+'" y="'+(base-h)+'" width="184" height="'+h+'" rx="10" fill="'+fill+'" stroke="'+(sel?'#FFC629':'rgba(255,246,224,.3)')+'" stroke-width="'+(sel?5:2)+'"/>'+
      '<text x="'+(x+92)+'" y="'+(base-h+34)+'" font-size="26" fill="#FFC629">L'+(i+1)+(i===0?' · WAJIB':'')+'</text>'+
      '<text x="'+(x+92)+'" y="'+(base-h+60)+'" font-size="20" fill="#FFF6E0">'+rp(tot)+'</text>'+
-     '<text x="'+(x+92)+'" y="'+(base-h+80)+'" font-size="11" fill="#BCCBF2" font-weight="700">'+rp(v*1000)+' + Rp450.000</text></g>';
+     '<text x="'+(x+92)+'" y="'+(base-h+80)+'" font-size="11" fill="#BCCBF2" font-weight="700">'+rp(b0)+(ex?' + '+rp(ex):'')+'</text></g>';
     var n=i+1;for(var k=0;k<n;k++)svg+='<use href="#i-moneybag" x="'+(x+22+k*44)+'" y="'+(base-h-44)+'" width="40" height="44"/>';
     if(sel)svg+='<use href="#i-rocket" x="'+(x+130)+'" y="'+(base-h-82)+'" width="52" height="52" class="bob"/>';
   });
   svg+='<rect x="10" y="'+base+'" width="580" height="8" rx="4" fill="#FFC629"/></g></svg>';
   $('#stairs').innerHTML=svg;
+  var sn=$('#stn2');if(sn)sn.textContent='Angka ikut pilihan di kalkulator: '+(bm?'BM':'Staf')+', toko '+c+(bo?', booster FCS aktif':', tanpa booster')+', '+(nb/150000)+' dari 3 pilar hit. Ketuk anak tangga untuk berpindah level. Sebelum komisi produk.';
   $$('#stairs .stp').forEach(function(g){var go=function(){$('#lvl').value=g.getAttribute('data-l');calc();$('#stn2').textContent='Level '+(+g.getAttribute('data-l')+1)+' dipilih. Kalkulator di atas ikut berubah.'};g.addEventListener('click',go);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})});
 }
 

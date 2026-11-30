@@ -287,6 +287,20 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 .lbx.on{display:flex}
 .lbx img{max-width:100%;max-height:100%;border-radius:14px;border:3px solid var(--gold)}
 .lbx button{position:absolute;top:12px;right:12px}
+
+.imap{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.imap button{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--ink2);cursor:pointer;min-height:120px}
+.imap button .no{font-family:var(--display);font-weight:800;font-size:30px;color:var(--hot);line-height:1}
+.imap button b{font-family:var(--display);font-size:17px;color:var(--cream);line-height:1.1}
+.imap button small{color:var(--muted);font-size:12px}
+.imap button[aria-pressed="true"]{background:var(--gold);border-color:var(--gold)}
+.imap button[aria-pressed="true"] .no{color:var(--red)}.imap button[aria-pressed="true"] b,.imap button[aria-pressed="true"] small{color:var(--ink)}
+.ipanel{margin-top:12px;border-radius:18px;padding:18px;background:var(--ink2);border:2px solid var(--gold)}
+.ipanel h4{font-size:24px;color:var(--gold);margin-bottom:8px}
+.ipanel .kv{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin:10px 0}
+.ipanel .kv div{background:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.ipanel .kv small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.ipanel .kv b{font-family:var(--display);font-size:22px;color:var(--gold);line-height:1.1}
 </style>
 </head>
 <body>
@@ -358,6 +372,12 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
   </div>
   <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Poster resmi diperbesar"><button type="button" class="btn" id="lbc">Tutup</button><img src="poster.jpg" alt="Poster resmi Year-End Cuan 2026, ukuran penuh"></div>
 
+  <div class="sec">
+    <h3>Semua sumber <span>insentif</span> Desember</h3>
+    <p class="lead" style="font-size:15px;margin-bottom:10px">Cuan Desember datang dari lima sumber. Ketuk tiap kartu untuk melihat rincian dan angkanya.</p>
+    <div class="imap" id="imap" role="group" aria-label="Sumber insentif"></div>
+    <div class="ipanel" id="ipan" aria-live="polite"></div>
+  </div>
   <div class="sec">
     <h3>Empat senjata, <span>satu shift</span></h3>
     <div class="grid g4">
@@ -1498,6 +1518,19 @@ $('#ks').addEventListener('input',kcat);kcat();
 function statUp(){if(RM)return;$$('[data-cu]').forEach(function(el){var n=+el.getAttribute('data-cu'),t=el.getAttribute('data-t'),t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100),e=1-Math.pow(1-k,3),v=n*e;el.textContent=t==='m'?'Rp'+v.toFixed(1).replace('.',',')+' Milyar':rp(Math.round(v));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
 statUp();
 var _cu=countUp;countUp=function(){_cu();statUp()};
+
+/* incentive map */
+var IM=[
+ {t:'Target Incentive',s:'Omzet WIN',h:'Bonus per orang saat outlet mencapai level target omzet.',p:'Tiga level target omzet outlet: L1, L2, L3. Begitu outlet mencapai satu level, setiap personil mendapat Omzet WIN sesuai kategori toko. L1 adalah angka minimum yang wajib dicapai bulan ini.',kv:[['Contoh Silver L1 / L2 / L3','Rp250.000 / Rp350.000 / Rp600.000'],['Bronze L1 sampai Titanium L3','Rp200.000 sampai Rp1.200.000'],['Dibayar','Per orang per bulan']],go:2,gl:'Hitung cuanku di Halaman 2'},
+ {t:'Product Incentive',s:'Komisi produk',h:'Komisi dari penjualan produk, naik saat outlet 110%.',p:'Komisi ProMax naik dari 6% ke 8% untuk semua item ProMax yang kamu jual, bila outlet mencapai minimal 110% target nilai ProMax dan target individumu hit. Jalur boleh dari GPO, MK, CK, greenlist, Power Life, distributor atau produk fokus.',kv:[['Komisi dasar','6%'],['Upgrade (≥110% + target individu hit)','8%'],['Daftar resmi','69 SKU']],go:4,gl:'Simulator di Halaman 4'},
+ {t:'Pillar Incentive',s:'3 Pilar',h:'Tiga pilar, tiap pilar Rp150.000 per orang.',p:'Pillar 1 FCS ProMax (nilai outlet dan individu), Pillar 2 Rack Management + Clearance ED + validasi stock take, Pillar 3 GPO + MK (termasuk CK) + RR/New Member. Tiap pilar dinilai sendiri: yang tercapai tetap cair walau pilar lain belum.',kv:[['Pillar 1 · FCS ProMax','Rp150.000'],['Pillar 2 · Rak + Clearance','Rp150.000'],['Pillar 3 · GPO, MK, RR','Rp150.000'],['Maksimal','Rp450.000 / orang']],go:5,gl:'Syarat Pillar 2 dan 3 di Halaman 5'},
+ {t:'Competition Incentive',s:'ProMax, Outlet, AM',h:'Undian motor, juara toko, dan Best Area Manager.',p:'Sepuluh personil dengan ACV nominal ProMax tertinggi masuk undian satu unit motor (peringkat 1 mendapat 10 entri sampai peringkat 10 mendapat 1 entri). Juara toko ditentukan oleh % ACV ProMax tertinggi di tiap kategori toko.',kv:[['Grand Prize','1 unit motor'],['Juara toko, total payout','Rp14.800.000'],['Juara 1 / Juara 2 toko','Rp3.000.000 / Rp1.500.000'],['Best Area Manager','Rp2.000.000']],go:4,gl:'Kompetisi lengkap di Halaman 4'},
+ {t:'Incentive Lainnya',s:'BM, booster, Champion Pool',h:'Tambahan untuk BM, booster FCS, dan bonus akhir semester.',p:'Branch Manager mendapat tambahan setiap kali outlet mencapai level. Bila porsi FCS outlet minimal 32% dari total penjualan bulan itu, bonus ALPRO WIN naik. Champion Pool untuk outlet yang konsisten hit L1 selama H2 2026.',kv:[['Tambahan BM','+Rp200.000 per level'],['Booster FCS ≥ 32%','+30% staf · +50% BM'],['Champion Pool (4 / 5 / 6 bulan hit L1)','0,5x · 0,7x · 1,0x gaji pokok'],['Champion Pool dibayar','15 Januari 2027']],go:2,gl:'Kalkulator di Halaman 2'}];
+(function(){var m=$('#imap');
+ IM.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.setAttribute('aria-pressed',i===0);b.innerHTML='<span class="no">'+(i+1)+'</span><b>'+x.t+'</b><small>'+x.s+'</small>';
+  b.addEventListener('click',function(){$$('button',m).forEach(function(y){y.setAttribute('aria-pressed',y===b)});pan(i)});m.appendChild(b)});
+ function pan(i){var x=IM[i];$('#ipan').innerHTML='<h4>'+x.t+'</h4><p style="font-weight:700">'+x.h+'</p><p style="margin-top:6px">'+x.p+'</p><div class="kv">'+x.kv.map(function(k){return '<div><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join('')+'</div><a class="btn" href="#hal-'+x.go+'">'+x.gl+' →</a><p class="note">Nominal dan level mengikuti master target yang dibagikan AM. Syarat dan ketentuan program berlaku.</p>'}
+ pan(0)})();
 
 calc();show();
 })();

@@ -166,7 +166,7 @@ ul.tight li{margin:4px 0}
 .pager .of{font-family:var(--display);font-weight:800;color:var(--gold)}
 @media (max-width:560px){.logo{display:none}.cal button{min-height:44px;font-size:14px}}
 
-.logo{display:flex;align-items:center;gap:8px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;cursor:pointer;transition:transform .15s}.logo:hover{transform:scale(1.04)}.logo:active{transform:scale(.96)}.logo:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 .logo .lg{width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid var(--hot)}
 .logoplate{width:104px;height:104px;border-radius:50%;overflow:hidden;background:#fff;margin:0 auto 12px;border:4px solid var(--gold);box-shadow:0 6px 0 rgba(11,31,85,.45)}
 .logoplate img{width:100%;height:100%;display:block}
@@ -482,7 +482,7 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 
 <header class="bar">
   <div class="bar-in">
-    <div class="logo"><img class="lg" src="logo.jpg" alt="Apotek Alpro"><span>YEAR-END CUAN</span></div>
+    <a class="logo" id="home" href="#hal-1" aria-label="Kembali ke halaman utama Year-End Cuan"><img class="lg" src="logo.jpg" alt="" ><span>YEAR-END CUAN</span></a>
     <nav class="tabs" id="tabs" aria-label="Halaman briefing"></nav>
     <button class="xpchip" id="xpchip" type="button" aria-label="Level dan XP kamu. Ketuk untuk membuka profil"><span id="xpt">Lv1 · 0 XP</span><i id="xpi"></i></button>
     <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Efek suara">Suara off</button>
@@ -1870,7 +1870,7 @@ sb.addEventListener('click',function(){snd=!snd;store('yec_snd',snd?'1':'0');sb.
 $('#xpchip').addEventListener('click',function(){location.hash='#hal-1';setTimeout(function(){var e=$('#prof');if(e&&e.scrollIntoView)try{e.scrollIntoView({behavior:'smooth',block:'start'})}catch(x){}},60)});
 window.addEventListener('hashchange',visit);
 /* easter egg: ketuk logo 5x */
-var lc=0,lt=0,lg=document.querySelector('.bar .logo');if(lg)lg.addEventListener('click',function(){var t=Date.now();lc=t-lt>1800?1:lc+1;lt=t;if(lc>=5){lc=0;confetti(140);if(window.coinRain){coinRain(60)}toast('MODE CUAN AKTIF!');if(!seen.egg){seen.egg=1;store('yec_seen',JSON.stringify(seen));addXP(20,'rahasia ditemukan')}}});
+var lc=0,lt=0,lg=document.querySelector('.bar .logo');if(lg)lg.addEventListener('click',function(){if(cur()===1){try{window.scrollTo(0,0)}catch(x){}}var t=Date.now();lc=t-lt>1800?1:lc+1;lt=t;if(lc>=5){lc=0;confetti(140);if(window.coinRain){coinRain(60)}toast('MODE CUAN AKTIF!');if(!seen.egg){seen.egg=1;store('yec_seen',JSON.stringify(seen));addXP(20,'rahasia ditemukan')}}});
 /* roda cuan */
 var WS=[['Cek tensi','Tawarkan cek tensi gratis ke 3 customer berikutnya.'],['Tanya member','Sebelum customer pergi, tanyakan status member dan ajak daftar.'],['ProMax!','Tawarkan satu produk ProMax yang sesuai kebutuhan, satu kalimat pembuka saja.'],['Rapikan rak','Rapikan satu rak: depan rapi, short ED mudah dilihat dan masuk Menu 4.'],['Sebut target','Sebut angka cuanmu hari ini ke rekan shift, lalu saling ingatkan.'],['Senyum 3x','Sapa tiga customer dengan senyum pertama sebelum mereka bertanya.'],['Tos tim!','Beri apresiasi nyata ke satu rekan yang tadi membantu closing.'],['Cek short ED','Cek daftar short ED di kasir sebelum menawarkan solusi keluhan ringan.']];
 var wg=$('#wg'),CL=['#E4262F','#1D43A0','#EF5B2A','#2A58CC','#C81F28','#0B1F55','#FFC629','#14307A'],ns2='http://www.w3.org/2000/svg',h='';

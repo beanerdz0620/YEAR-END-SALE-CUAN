@@ -269,6 +269,24 @@ details.fq p{padding:0 0 14px 30px;color:var(--cream)}
 .skl i{font-style:normal;flex:0 0 auto;width:10px;height:10px;border-radius:50%}
 input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-radius:10px;padding:10px 12px;min-height:44px;color:var(--cream);width:100%}
 .rtrack{position:relative;height:96px;margin:6px 8px 0}
+
+.poster-grid{display:grid;gap:18px;grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}
+@media (max-width:760px){.poster-grid{grid-template-columns:minmax(0,1fr)}}
+.poster-btn{display:block;width:100%;padding:0;border:3px solid var(--gold);border-radius:20px;overflow:hidden;cursor:zoom-in;background:var(--ink2);position:relative;box-shadow:0 8px 0 rgba(0,0,0,.35)}
+.poster-btn img{display:block;width:100%;height:auto}
+.poster-btn span{position:absolute;right:10px;bottom:10px;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:800;font-size:12px;padding:6px 12px;border-radius:99px}
+.stat{background:var(--ink2);border:2px solid var(--gold);border-radius:16px;padding:14px 16px;min-width:0}
+.stat small{display:block;font-weight:700;color:var(--muted);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(26px,4.6vw,40px);color:var(--gold);line-height:1.05}
+.stat.big{background:var(--red);border-color:var(--gold)}.stat.big b{color:#fff;font-size:clamp(34px,7vw,58px)}
+.stat.big small{color:var(--gold)}
+.src{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.src span{background:var(--ink3);border:1.5px solid var(--line);padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px}
+.src i{font-style:normal;color:var(--hot);font-weight:800}
+.lbx{position:fixed;inset:0;z-index:80;background:rgba(5,12,40,.92);display:none;align-items:center;justify-content:center;padding:16px}
+.lbx.on{display:flex}
+.lbx img{max-width:100%;max-height:100%;border-radius:14px;border:3px solid var(--gold)}
+.lbx button{position:absolute;top:12px;right:12px}
 </style>
 </head>
 <body>
@@ -319,6 +337,26 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
     </div>
   </div>
   <div class="ticker" aria-hidden="true"><div>YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★ VOUCHER PEAK DAY 11–20 DES ★ TOP SPENDER ★ RAK RAPI, ED HABIS ★ HIT L1 WAJIB ★ YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★</div></div>
+
+  <div class="sec">
+    <h3>Poster resmi <span>Year-End Cuan 2026</span></h3>
+    <div class="poster-grid">
+      <button type="button" class="poster-btn" id="pbtn" aria-label="Perbesar poster resmi Year-End Cuan 2026"><img src="poster.jpg" alt="Poster resmi Year-End Cuan 2026: Cuan Cuan Besar. Estimasi total insentif Rp2,5 miliar, grand prize satu unit motor untuk 10 personil terbaik ProMax, tiga pilar masing-masing Rp150.000, komisi ProMax naik dari 6 persen ke 8 persen, kompetisi outlet total payout Rp14.800.000, Best Area Manager Rp2.000.000. 1 sampai 31 Desember 2026." width="900" height="1206"><span>Ketuk untuk perbesar</span></button>
+      <div class="grid" style="gap:12px">
+        <div class="stat big"><small>Estimasi total insentif Desember</small><b data-cu="2.5" data-t="m">Rp2,5 Milyar</b></div>
+        <div class="src" aria-label="Sumber insentif"><b style="font-family:var(--display);color:var(--gold)">Berasal dari:</b><span>Target Incentive (Omzet WIN)</span><i>+</i><span>Product Incentive (komisi produk)</span><i>+</i><span>Pillar Incentive (3 Pilar)</span><i>+</i><span>Competition Incentive (ProMax, Outlet, AM)</span><i>+</i><span>Incentive lainnya</span></div>
+        <div class="grid g2" style="gap:12px">
+          <div class="stat"><small>Grand Prize</small><b>1 unit motor</b><small style="text-transform:none;font-weight:500">untuk 10 personil terbaik ProMax (undian)</small></div>
+          <div class="stat"><small>Potensi 3 Pilar / personil</small><b data-cu="450000" data-t="r">Rp450.000</b><small style="text-transform:none;font-weight:500">3 × Rp150.000</small></div>
+          <div class="stat"><small>Kompetisi outlet, total payout</small><b data-cu="14800000" data-t="r">Rp14.800.000</b><small style="text-transform:none;font-weight:500">semua kategori outlet</small></div>
+          <div class="stat"><small>Best Area Manager</small><b data-cu="2000000" data-t="r">Rp2.000.000</b></div>
+        </div>
+        <div class="card hot" style="padding:14px"><b style="font-family:var(--display);font-size:20px;color:var(--ink)">FCS PROMAX · komisi upgrade 6% → 8%</b><p style="margin-top:4px">Jika outlet ≥ 110% dan target individu hit. Syarat dan ketentuan program berlaku.</p></div>
+        <p class="note" style="margin:0">Pilar 1: FCS ProMax, 69 SKU, semua jalur. Pilar 2: Rack Management + Clearance ED + validasi stock take. Pilar 3: GPO + MK (termasuk CK) + RR/New Member.</p>
+      </div>
+    </div>
+  </div>
+  <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Poster resmi diperbesar"><button type="button" class="btn" id="lbc">Tutup</button><img src="poster.jpg" alt="Poster resmi Year-End Cuan 2026, ukuran penuh"></div>
 
   <div class="sec">
     <h3>Empat senjata, <span>satu shift</span></h3>
@@ -1452,6 +1490,14 @@ function kcat(){var q=($('#ks').value||'').toLowerCase().trim(),n=0,h='';
   $('#skl').innerHTML=h||'<p class="note">Tidak ada SKU yang cocok.</p>';$('#kn').textContent=n+' SKU ditampilkan'+(kf==='all'?'':' · '+KN[kf]);}
 var ks=$('#kseg');KL.forEach(function(x){var b=document.createElement('button');b.type='button';b.textContent=x[1];b.setAttribute('aria-pressed',x[0]==='all');b.addEventListener('click',function(){kf=x[0];$$('button',ks).forEach(function(y){y.setAttribute('aria-pressed',y===b)});kcat()});ks.appendChild(b)});
 $('#ks').addEventListener('input',kcat);kcat();
+
+/* poster lightbox + stat count-up */
+(function(){var lb=$('#lbx');function op(){lb.classList.add('on');$('#lbc').focus()}function cl(){lb.classList.remove('on');$('#pbtn').focus()}
+ $('#pbtn').addEventListener('click',op);$('#lbc').addEventListener('click',cl);lb.addEventListener('click',function(e){if(e.target===lb)cl()});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&lb.classList.contains('on'))cl()})})();
+function statUp(){if(RM)return;$$('[data-cu]').forEach(function(el){var n=+el.getAttribute('data-cu'),t=el.getAttribute('data-t'),t0=null;function f(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/1100),e=1-Math.pow(1-k,3),v=n*e;el.textContent=t==='m'?'Rp'+v.toFixed(1).replace('.',',')+' Milyar':rp(Math.round(v));if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+statUp();
+var _cu=countUp;countUp=function(){_cu();statUp()};
 
 calc();show();
 })();

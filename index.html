@@ -2154,6 +2154,7 @@ if(w){
    var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#C9D3EA');g.addColorStop(.5,'#EEF2FB');g.addColorStop(1,'#AAB8DA');ctx.globalCompositeOperation='source-over';ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
    ctx.fillStyle='#14307A';ctx.font='700 15px Figtree,sans-serif';ctx.textAlign='center';ctx.fillText('GOSOK DI SINI',W/2,H/2+5)}
   fit();
+  if(window.ResizeObserver)new ResizeObserver(function(){if(!cnt&&!dn_&&store('yec_sc')!==today)fit()}).observe(w);
   function sc(e){if(!dn_)return;var r=cv.getBoundingClientRect();ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(e.clientX-r.left,e.clientY-r.top,18,0,6.3);ctx.fill();
    if(++cnt%6===0){try{var d=ctx.getImageData(0,0,W,H).data,c=0,t=0;for(var i=3;i<d.length;i+=64){t++;if(d[i]<20)c++}if(c/t>.45)reveal()}catch(x){reveal()}}}
   cv.addEventListener('pointerdown',function(e){dn_=true;try{cv.setPointerCapture(e.pointerId)}catch(x){}sc(e)});

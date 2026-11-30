@@ -280,6 +280,27 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
 .stat b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(26px,4.6vw,40px);color:var(--gold);line-height:1.05}
 .stat.big{background:var(--red);border-color:var(--gold)}.stat.big b{color:#fff;font-size:clamp(34px,7vw,58px)}
 .stat.big small{color:var(--gold)}
+.mega{position:relative;isolation:isolate;overflow:hidden;border:4px solid var(--gold);border-radius:28px;text-align:center;margin:0 0 18px;box-shadow:0 10px 0 rgba(0,0,0,.4)}
+.mega .lbl{display:inline-block;background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(12px,2.6vw,17px);letter-spacing:.12em;text-transform:uppercase;padding:7px 18px;border-radius:99px;box-shadow:3px 3px 0 var(--ink)}
+.mega.cash{background:repeating-conic-gradient(from 0deg at 50% 120%,#ff3b30 0 5deg,var(--red) 5deg 10deg);padding:clamp(22px,4vw,44px) 14px clamp(20px,3.5vw,38px)}
+.mega.cash .num{display:block;font-family:var(--display);font-weight:800;font-size:clamp(56px,16vw,168px);line-height:.95;letter-spacing:-.03em;margin:12px 0 4px;color:var(--gold);background:linear-gradient(100deg,#fff2a8 0%,#ffc629 30%,#fff 48%,#ffc629 62%,#ef5b2a 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(4px 5px 0 var(--ink)) drop-shadow(0 0 22px rgba(255,198,41,.55));animation:shine 3.2s linear infinite,pulse 2.2s ease-in-out infinite}
+.mega.cash .sub{font-family:var(--display);font-weight:800;color:#fff;font-size:clamp(16px,3.4vw,28px);text-shadow:2px 2px 0 var(--ink);margin:0}
+.mega.cash .sub2{color:var(--cream);font-weight:600;font-size:clamp(13px,2.2vw,16px);margin:8px auto 0;max-width:640px}
+.mega .fc{position:absolute;width:clamp(34px,7vw,74px);height:auto;z-index:-1;animation:floatY 3.4s ease-in-out infinite;filter:drop-shadow(2px 3px 0 rgba(11,31,85,.4))}
+.mega.prize{background:radial-gradient(ellipse at 50% 55%,#2a5be0 0,var(--ink3) 38%,var(--ink) 80%);padding:clamp(20px,4vw,40px) 14px clamp(18px,3vw,30px);cursor:pointer}
+.mega.prize:before{content:"";position:absolute;left:50%;top:58%;width:170%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:-1;background:repeating-conic-gradient(rgba(255,198,41,.28) 0 7deg,transparent 7deg 18deg);border-radius:50%;animation:spin 28s linear infinite}
+.mega.prize h4{font-family:var(--display);font-weight:800;font-size:clamp(40px,10.5vw,112px);line-height:.92;color:var(--cream);text-shadow:4px 4px 0 var(--red),8px 8px 0 var(--ink);letter-spacing:-.02em;margin:12px 0 0;text-transform:uppercase}
+.mega.prize h4 span{color:var(--gold)}
+.mega.prize svg.bike{display:block;width:min(560px,92%);height:auto;margin:6px auto 0;filter:drop-shadow(0 0 26px rgba(255,198,41,.7)) drop-shadow(6px 8px 0 rgba(0,0,0,.4));animation:floatY 3s ease-in-out infinite}
+.mega.prize .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.mega.prize .chips span{background:var(--gold);color:var(--ink);font-family:var(--display);font-weight:800;font-size:clamp(13px,2.4vw,18px);padding:8px 16px;border-radius:99px;box-shadow:3px 3px 0 var(--red)}
+.mega.prize .chips span.r{background:var(--red);color:#fff;box-shadow:3px 3px 0 var(--gold)}
+.mega.prize .tap{margin:12px 0 0;color:var(--muted);font-weight:700;font-size:13px}
+@keyframes shine{to{background-position:-220% 0}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mega .num,.mega svg.bike,.mega .fc,.mega.prize:before{animation:none!important}}
+
 .src{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .src span{background:var(--ink3);border:1.5px solid var(--line);padding:6px 12px;border-radius:99px;font-weight:700;font-size:13px}
 .src i{font-style:normal;color:var(--hot);font-weight:800}
@@ -353,14 +374,32 @@ input[type=search]{background:var(--ink);border:1.5px solid var(--gold);border-r
   <div class="ticker" aria-hidden="true"><div>YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★ VOUCHER PEAK DAY 11–20 DES ★ TOP SPENDER ★ RAK RAPI, ED HABIS ★ HIT L1 WAJIB ★ YEAR-END CUAN ★ KOMISI 8% ★ UNDIAN MOTOR ★</div></div>
 
   <div class="sec">
+    <div class="mega cash" id="mcash">
+      <svg class="fc" style="left:3%;top:14%" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-coin"/></svg>
+      <svg class="fc" style="right:4%;top:10%;animation-delay:-1.2s" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-coin"/></svg>
+      <svg class="fc" style="left:9%;bottom:8%;animation-delay:-2.1s" viewBox="0 0 100 110" aria-hidden="true"><use href="#i-moneybag"/></svg>
+      <svg class="fc" style="right:8%;bottom:10%;animation-delay:-.6s" viewBox="0 0 100 100" aria-hidden="true"><use href="#i-coin"/></svg>
+      <span class="lbl">Estimasi total insentif Desember</span>
+      <b class="num" data-cu="2.5" data-t="m">Rp2,5 Milyar</b>
+      <p class="sub">CUAN CUAN BESAR untuk seluruh tim outlet!</p>
+      <p class="sub2">Dari Target, Product, Pillar, Competition, dan insentif lainnya. 1 sampai 31 Desember 2026.</p>
+    </div>
+    <div class="mega prize" id="mprize" role="button" tabindex="0" aria-label="Grand prize satu unit motor. Ketuk untuk confetti">
+      <span class="lbl">Grand Prize · Undian 10 personil ProMax terbaik</span>
+      <h4>1 UNIT <span>MOTOR!</span></h4>
+      <svg class="bike" viewBox="0 0 200 120" role="img" aria-label="Satu unit motor"><use href="#i-scooter"/></svg>
+      <div class="chips"><span>Peringkat 1 = 10 tiket</span><span>Peringkat 10 = 1 tiket</span><span class="r">Total 55 tiket undian</span></div>
+      <p class="tap">Ketuk motornya, rayakan dulu!</p>
+    </div>
+  </div>
+  <div class="sec">
     <h3>Poster resmi <span>Year-End Cuan 2026</span></h3>
     <div class="poster-grid">
       <button type="button" class="poster-btn" id="pbtn" aria-label="Perbesar poster resmi Year-End Cuan 2026"><img src="poster.jpg" alt="Poster resmi Year-End Cuan 2026: Cuan Cuan Besar. Estimasi total insentif Rp2,5 miliar, grand prize satu unit motor untuk 10 personil terbaik ProMax, tiga pilar masing-masing Rp150.000, komisi ProMax naik dari 6 persen ke 8 persen, kompetisi outlet total payout Rp14.800.000, Best Area Manager Rp2.000.000. 1 sampai 31 Desember 2026." width="900" height="1206"><span>Ketuk untuk perbesar</span></button>
       <div class="grid" style="gap:12px">
-        <div class="stat big"><small>Estimasi total insentif Desember</small><b data-cu="2.5" data-t="m">Rp2,5 Milyar</b></div>
         <div class="src" aria-label="Sumber insentif"><b style="font-family:var(--display);color:var(--gold)">Berasal dari:</b><span>Target Incentive (Omzet WIN)</span><i>+</i><span>Product Incentive (komisi produk)</span><i>+</i><span>Pillar Incentive (3 Pilar)</span><i>+</i><span>Competition Incentive (ProMax, Outlet, AM)</span><i>+</i><span>Incentive lainnya</span></div>
         <div class="grid g2" style="gap:12px">
-          <div class="stat"><small>Grand Prize</small><b>1 unit motor</b><small style="text-transform:none;font-weight:500">untuk 10 personil terbaik ProMax (undian)</small></div>
+          <div class="stat"><small>Tiket undian motor</small><b>55 tiket</b><small style="text-transform:none;font-weight:500">10 + 9 + … + 1, untuk 10 personil ProMax terbaik</small></div>
           <div class="stat"><small>Potensi 3 Pilar / personil</small><b data-cu="450000" data-t="r">Rp450.000</b><small style="text-transform:none;font-weight:500">3 × Rp150.000</small></div>
           <div class="stat"><small>Kompetisi outlet, total payout</small><b data-cu="14800000" data-t="r">Rp14.800.000</b><small style="text-transform:none;font-weight:500">semua kategori outlet</small></div>
           <div class="stat"><small>Best Area Manager</small><b data-cu="2000000" data-t="r">Rp2.000.000</b></div>
@@ -1532,6 +1571,7 @@ var IM=[
  function pan(i){var x=IM[i];$('#ipan').innerHTML='<h4>'+x.t+'</h4><p style="font-weight:700">'+x.h+'</p><p style="margin-top:6px">'+x.p+'</p><div class="kv">'+x.kv.map(function(k){return '<div><small>'+k[0]+'</small><b>'+k[1]+'</b></div>'}).join('')+'</div><a class="btn" href="#hal-'+x.go+'">'+x.gl+' →</a><p class="note">Nominal dan level mengikuti master target yang dibagikan AM. Syarat dan ketentuan program berlaku.</p>'}
  pan(0)})();
 
+(function(){var m=document.getElementById('mprize');if(!m)return;function go(){try{confetti()}catch(e){}}m.addEventListener('click',go);m.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}})})();
 calc();show();
 })();
 </script>

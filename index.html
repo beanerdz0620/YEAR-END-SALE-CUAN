@@ -504,7 +504,9 @@ body{overflow-x:clip}
 @media (prefers-reduced-motion:reduce){.ksb{animation:none}.ksh{animation:none}.pg.on{animation:none}.rv{opacity:1;transform:none;transition:none}}
 
 /* ===== Hadiah harian, misi 5 minggu, sprint ===== */
-.dh{display:grid;gap:14px}
+.dh{display:grid;gap:14px;background:linear-gradient(160deg,var(--ink3),var(--ink2) 55%,var(--ink));border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(255,198,41,.15),0 14px 34px rgba(0,0,0,.35)}
+.dh .kicker{color:var(--gold)}
+.dh .sm{color:var(--muted)}
 .dh .tri{display:grid;gap:14px;grid-template-columns:1fr}
 @media(min-width:760px){.dh .tri{grid-template-columns:repeat(3,1fr)}}
 .dh .bx{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,198,41,.45);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -671,7 +673,7 @@ body{overflow-x:clip}
     </div>
   </div>
   <div class="sec">
-    <div class="card gold dh" id="dh">
+    <div class="card dh" id="dh">
       <div><div class="kicker">Hadiah harian</div><h3 style="margin:2px 0 4px">Buka tiap hari, kumpulkan XP</h3><p class="sm">Satu check-in, satu kartu gosok, satu kuis per hari. Besok ada yang baru.</p></div>
       <div class="tri">
         <div class="bx"><h4>Streak hari beruntun</h4><div class="fl" id="dhf" aria-hidden="true"></div><p class="sm" id="dhsm">Belum check-in hari ini.</p><button class="btn" id="dhsb" type="button">Check-in hari ini</button></div>

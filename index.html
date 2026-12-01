@@ -649,7 +649,6 @@ button.mt{cursor:pointer}button.mt:hover:not(.lock){transform:translateY(-4px)}b
 #mjtable[hidden]{display:none}
 @media(max-width:520px){.tbl{padding:6px;gap:5px}.cw{font-size:1.8rem}.ld{--tw:38px}}
 
-
 /* ===== Mahjong Cuan v3 ===== */
 .shd{display:flex;align-items:center;gap:8px;margin-bottom:4px;min-width:0}
 .av{width:34px;height:34px;border-radius:50%;flex:none;display:inline-grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:.8rem;color:#fff;border:2px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.4);object-fit:cover;background:#fff}
@@ -2599,6 +2598,8 @@ Game.prototype.discard=function(p,idx){var all=this.comb(p),t=all.splice(idx,1)[
 /* cek Ron oleh AI selain p. return winner index atau -1 */
 Game.prototype.ronBy=function(p,t){for(var k=1;k<=3;k++){var q=(p+k)%4;if(q===0)continue;if(E.canWin(this.hand[q].concat([t]),3)){return q}}return -1};
 Game.prototype.ronAI=function(p,t){for(var k=1;k<=3;k++){var q=(p+k)%4;if(q===0||q===p)continue;if(E.canWin(this.hand[q].concat([t]),3))return q}return -1};
+/* urutan Hu sesuai putaran meja: after=false bot yang giliran klaimnya sebelum pemain, after=true sesudah pemain */
+Game.prototype.ronOrder=function(p,t,after){var seen=false;for(var k=1;k<=3;k++){var q=(p+k)%4;if(q===0){seen=true;continue}if(seen!==!!after)continue;if(E.canWin(this.hand[q].concat([t]),3))return q}return -1};
 Game.prototype.playerClaims=function(t,from){var h=this.hand[0],c=E.counts(h),o={hu:false,pong:false,kong:false,chi:[]};
   if(E.canWin(h.concat([t]),this.sets(0)))o.hu=true;
   if(c[t]>=2)o.pong=true;if(c[t]>=3&&this.melds[0].length<2)o.kong=true;
@@ -2751,8 +2752,9 @@ function aiTurn(p){
  if(!G||G.over)return;act=p;var evs=G.aiTurn(p);
  for(var i=0;i<evs.length;i++){if(evs[i].type==='end'){renderTable();return endGame()}}
  var t=G.lastT;renderTable();msg(NM[p]+' membuang '+TN[t].split(' (')[0]+'.');
- var q=G.ronAI(p,t);if(q>=0)return aiWin(q,t,p);
+ var q=G.ronOrder(p,t,false);if(q>=0)return aiWin(q,t,p);
  var c=G.playerClaims(t,p);
+ if(!c.hu){q=G.ronOrder(p,t,true);if(q>=0)return aiWin(q,t,p)}
  if(c.hu||c.pong||c.kong||c.chi.length){claimBar(c,t,p);return}
  next(p)}
 function next(p){var n=(p+1)%4;if(n===0){tmr=setTimeout(turn0,DL)}else tmr=setTimeout(function(){aiTurn(n)},DL)}
@@ -2766,7 +2768,7 @@ function claimBar(c,t,p){
  $('#mjclaim').innerHTML=h;$('#mjact').innerHTML='';busy=false;
  $$('#mjclaim button').forEach(function(b){b.addEventListener('click',function(){
   var k=b.getAttribute('data-c');$('#mjclaim').innerHTML='';
-  if(k==='pass'){msg('Kamu lewati.');busy=true;return next(p)}
+  if(k==='pass'){msg('Kamu lewati.');busy=true;var q2=G.ronOrder(p,t,true);if(q2>=0)return aiWin(q2,t,p);return next(p)}
   if(k==='hu'){G.hand[0].push(t);G.river[p].pop();G.lastFrom=p;var r=G.declareWin(0,null,false);if(!r.res.fans){r.res.fans={pts:E.BASE,list:[]}}return endGame()}
   if(k==='pong'){G.claim('pong');msg('Pong! Sekarang buang satu tile.')}
   if(k==='kong'){G.claim('kong');var fb=G.flowers[0].length,ev=G.drawTurn(true);if(ev.type==='end')return finish(-1,'Wall habis, imbang.');flowerMsg(fb);msg('Kong! Tile pengganti ditarik, lalu buang satu tile.')}

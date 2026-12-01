@@ -550,6 +550,73 @@ body{overflow-x:clip}
 @media(prefers-reduced-motion:no-preference){#d1.on .bx{animation:d1in .55s cubic-bezier(.2,1.3,.4,1)}#d1 .em{display:inline-block;animation:d1w 1.6s ease-in-out infinite}}
 @keyframes d1in{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
 @keyframes d1w{50%{transform:rotate(-10deg) scale(1.12)}}
+
+/* ===== Mahjong Cuan ===== */
+#mj{--tw:clamp(34px,8.8vw,52px);background:radial-gradient(ellipse at 50% -10%,#16936D 0,#0B5A43 55%,#06382B 100%);border:3px solid var(--gold);border-radius:22px;padding:16px;margin-bottom:22px;box-shadow:0 0 0 5px rgba(255,198,41,.18),0 18px 40px rgba(0,0,0,.4);color:var(--cream)}
+#mj h3{margin:2px 0 4px;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.5rem,5vw,2.2rem);color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+#mj .kicker{color:#FFD97A}
+#mj .sm{font-size:.88rem;color:#CDEBDD;margin:0 0 6px;line-height:1.45}
+#mj .sm em{color:#9FD9BF;font-style:normal;display:block;font-size:.8rem}
+.mjtop{display:grid;gap:10px;margin:10px 0}
+#mjst{font-weight:800;color:var(--cream)}
+#mjstamps{display:flex;gap:5px;flex-wrap:wrap}
+#mjstamps i{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;border:2px solid rgba(255,198,41,.45);color:#CDEBDD;background:rgba(0,0,0,.25)}
+#mjstamps i.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+#mjstamps i.half{background:#2C8F72;color:#fff}
+#mjstamps i.cur{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,38,47,.45)}
+#mjstamps i.miss{opacity:.4}
+.tb{height:12px;border-radius:99px;background:rgba(0,0,0,.35);overflow:hidden}.tf{height:100%;background:linear-gradient(90deg,var(--hot),var(--gold));border-radius:99px;transition:width .5s}
+.tt{font-size:.85rem;margin-top:5px;color:#E7F6EE}
+#mjtabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#mjtabs button{min-height:40px;border-radius:999px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);padding:6px 14px;font:inherit;font-weight:700;cursor:pointer}
+#mjtabs button.on{background:var(--gold);color:var(--ink)}
+.mis{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.25);min-height:44px;cursor:pointer;font-size:.92rem}
+.mis input{width:22px;height:22px;accent-color:#FFC629;flex:none;margin-top:1px}
+.mis em{color:var(--gold);font-style:normal}
+#mjrs{display:grid;gap:8px;grid-template-columns:repeat(3,1fr);margin:12px 0}
+.rc{display:block;padding:8px;border-radius:12px;background:rgba(0,0,0,.28);border:1.5px solid rgba(255,255,255,.18);font-size:.78rem;line-height:1.3}
+.rc b{display:block;color:var(--gold);font-size:.9rem}.rc em{display:block;font-style:normal;color:#CDEBDD}
+.rc.nx{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,198,41,.35)}.rc.ok{background:rgba(55,232,168,.2);border-color:var(--mint)}.rc.no{opacity:.75}
+.big2{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.3rem;margin:6px 0;color:var(--cream)}
+#mjinfo{display:flex;gap:8px 16px;flex-wrap:wrap;font-size:.85rem;color:#E7F6EE;margin-bottom:8px}
+#mjinfo b{color:var(--gold)}
+.lb{font-size:.78rem;font-weight:800;color:#FFD97A;margin-right:4px;align-self:center}
+#mjbunga,#mjexp,#mjriver{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0;align-items:center;min-height:0}
+.kg{display:inline-flex;gap:2px;margin-right:8px}
+#mjhand{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0;padding:12px 8px;border-radius:14px;background:rgba(0,0,0,.22);justify-content:center}
+#mjhand.ting{box-shadow:0 0 0 3px var(--gold),0 0 24px rgba(255,198,41,.6)}
+.gap{width:14px}
+.mt{position:relative;width:var(--tw);height:calc(var(--tw)*1.36);padding:2px 0;border:0;border-radius:8px;background:linear-gradient(#FFFEF6,#EFE3BE);box-shadow:0 4px 0 #1B8F6B,0 6px 8px rgba(0,0,0,.4);display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--ink);cursor:default;font-family:inherit}
+button.mt{cursor:pointer}button.mt:hover:not(.lock){transform:translateY(-4px)}button.mt:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.mt .mn{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:calc(var(--tw)*.5);line-height:1}.mt .mn.l3{font-size:calc(var(--tw)*.34)}
+.mt .ml{font-style:normal;font-weight:800;font-size:calc(var(--tw)*.17);letter-spacing:.03em}
+.mt svg{width:74%;height:calc(var(--tw)*.62)}
+.mt.s0{color:#0B8A5C}.mt.s1{color:#C81E28}.mt.s2{color:#1D43A0}
+.mt.wd{background:linear-gradient(#FFF3B8,#FFC629);color:var(--ink)}
+.mt.bg{background:linear-gradient(#FFF0F0,#FFD0D4)}
+.mt.sm{--tw:30px;box-shadow:0 3px 0 #1B8F6B}
+.mt.new{box-shadow:0 4px 0 var(--red),0 0 0 3px var(--gold),0 6px 8px rgba(0,0,0,.4)}
+.mt.hint{outline:4px solid var(--mint);outline-offset:2px}
+.mt.lock{opacity:.75}
+@media(prefers-reduced-motion:no-preference){.mt.new{animation:mtn .35s ease-out}@keyframes mtn{from{transform:translateY(-22px) scale(.8);opacity:0}}}
+#mjact{display:flex;gap:8px;flex-wrap:wrap}
+#mjact .btn,#mj .row .btn{min-height:44px}
+#mjmsg{font-size:.9rem;margin:8px 0;min-height:1.3em;color:#E7F6EE}
+.resb{border-radius:16px;padding:14px;margin-top:10px;background:rgba(0,0,0,.3);border:2px solid var(--gold)}
+.resb.w{background:linear-gradient(160deg,rgba(228,38,47,.45),rgba(0,0,0,.3))}
+.resb .rh{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;color:var(--gold)}
+.resb .gl{color:var(--gold);font-size:1.15rem}
+.mjtb{width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:8px}
+.mjtb th{text-align:left;color:var(--gold);padding:6px;border-bottom:2px solid rgba(255,198,41,.5)}
+.mjtb td{padding:6px;border-bottom:1px solid rgba(255,255,255,.12);vertical-align:top}.mjtb tr.cur td{background:rgba(255,198,41,.15)}
+.mjp[hidden]{display:none}
+.tg{display:grid;gap:10px;grid-template-columns:1fr}@media(min-width:700px){.tg{grid-template-columns:1fr 1fr}}
+.tgi{display:flex;gap:12px;align-items:center;background:rgba(0,0,0,.22);border-radius:12px;padding:10px}
+.rl{margin:0;padding-left:20px;display:grid;gap:7px;line-height:1.45}
+.mjb{background:radial-gradient(ellipse at 20% 0,#16936D,#06382B);border:3px solid var(--gold);border-radius:20px;padding:16px;display:grid;gap:8px;box-shadow:0 0 0 4px rgba(255,198,41,.2),0 12px 28px rgba(0,0,0,.35);color:var(--cream)}
+.mjb h3{margin:0;font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(1.4rem,5vw,2rem);color:var(--gold)}
+.mjb .badge2{display:inline-block;background:var(--red);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.1em;padding:5px 12px;border-radius:999px;justify-self:start}
+.mjb p{margin:0;color:#E7F6EE}
 </style>
 </head>
 <body>
@@ -690,6 +757,7 @@ body{overflow-x:clip}
       <div class="dfoot">Jangan fast track: <b>dampingi customer</b> melewati wahana yang relevan. Closing adalah hasil, mendampingi adalah kewajiban.</div>
     </div>
   </div>
+  <div class="sec" id="mjbw"><div class="mjb" id="mjb"><span class="badge2">EVENT 1 SAMPAI 10 DESEMBER</span><h3>Mahjong Cuan Alpro 麻将</h3><p>Susun Tiga Pilar, FCS, dan ProMax jadi Hu. Tiga putaran tiap hari, XP dan gelar menanti.</p><p><b id="mjbs"></b></p><div class="row"><button class="btn" id="mjgo" type="button">Main sekarang</button></div></div></div>
   <div class="sec">
     <div class="card dh" id="dh">
       <div><div class="kicker">Hadiah harian</div><h3 style="margin:2px 0 4px">Buka tiap hari, kumpulkan XP</h3><p class="sm">Satu check-in, satu kartu gosok, satu kuis per hari. Besok ada yang baru.</p></div>
@@ -1250,6 +1318,18 @@ body{overflow-x:clip}
   <div class="pg-head">
     <div><div class="kicker">Latihan sambil seru</div><h2 id="t9">Mini <em>games</em></h2></div>
     <p class="lead">Mainkan di briefing pagi atau saat istirahat. Skor terbaik dan lencana tersimpan di perangkat ini.</p>
+  </div>
+  <div class="sec mjx" id="mj" aria-labelledby="mjh">
+    <div class="kicker">Event terbatas · 1 sampai 10 Desember</div>
+    <h3 id="mjh">Mahjong Cuan Alpro 麻将</h3>
+    <p class="sm">Susun tile Pilar, FCS, dan ProMax jadi Hu. Pelajari kombinasi yang sama dengan insentif toko kamu.</p>
+    <div class="mjtop"><div id="mjst"></div><div id="mjstamps" aria-label="Kartu 10 hari"></div><div id="mjtier"></div></div>
+    <div id="mjtabs" role="tablist"><button type="button" role="tab" class="on">Main</button><button type="button" role="tab">Aturan</button><button type="button" role="tab">Skor dan Kombinasi</button><button type="button" role="tab">Tile</button><button type="button" role="tab">Riwayat</button></div>
+    <div class="mjp"><div id="mjmis"></div><div id="mjrs"></div><div id="mjgame"></div><div id="mjinfo"></div><div id="mjbunga"></div><div id="mjexp"></div><div id="mjriver"></div><div id="mjhand" aria-label="Tile di tanganmu"></div><div id="mjact"></div><div id="mjmsg" aria-live="polite"></div><div id="mjres"></div></div>
+    <div class="mjp" hidden><ol class="rl"><li><b>Tujuan:</b> susun <b>3 set + 1 pasangan</b> dari 11 tile. Itu namanya <b>Hu</b>.</li><li><b>Set</b> bisa berupa <b>Pung</b> (3 tile sama) atau <b>Urutan</b> (satu jenis lengkap: Pilar 1-2-3, FCS 30-31-32, atau ProMax 100-105-110).</li><li>Tiap giliran kamu <b>tarik 1 tile, lalu buang 1 tile</b>. Klik tile yang mau dibuang. Tile paling kanan (berbingkai emas) adalah hasil tarikan.</li><li><b>Motor</b> adalah tile pengganti (wild), bisa jadi tile apa saja. <b>Bunga Natal</b> otomatis disisihkan, kamu dapat poin dan tile pengganti.</li><li><b>Kong:</b> kalau punya 4 tile sama, tombol Kong muncul. Kong memberi poin besar dan tile pengganti.</li><li><b>Ting:</b> kalau tinggal kurang satu tile, umumkan Ting. Tile dibuang otomatis sampai kamu menang, tapi poinnya besar.</li><li><b>Petunjuk:</b> 2 kali per putaran, menyorot tile yang sebaiknya dibuang. Menang tanpa petunjuk dapat bonus.</li><li><b>Meja harian:</b> 3 putaran sehari. Angin Timur 10 tarikan ×1, Selatan 8 tarikan ×1,5, Barat 6 tarikan ×2. Susunan tile sama untuk semua pemain, bandingkan skor dengan rekan.</li><li><b>Hadiah:</b> XP harian, bonus Sapu Bersih, dan gelar dari Pemain Meja sampai Dewa Mahjong Cuan.</li><li><b>Berlaku 1 sampai 10 Desember 2026.</b> Setelah itu event ditutup. Kalau halaman ditutup di tengah putaran, putaran itu dihitung belum Hu.</li></ol></div>
+    <div class="mjp" hidden><div id="mjfan"></div></div>
+    <div class="mjp" hidden><div id="mjtil"></div></div>
+    <div class="mjp" hidden><div id="mjhist"></div></div>
   </div>
   <div class="badges" id="bdg" aria-label="Lencana pencapaian"></div>
 
@@ -2276,6 +2356,267 @@ setTimeout(function(){last=document.activeElement;o.classList.add('on');var b=$(
  try{confetti(90)}catch(e){}try{if(window.coinRain)coinRain()}catch(e){}},700);
 $('#d1b').addEventListener('click',function(){var first=store('yec_d1x')!=='1';store('yec_d1x','1');close();try{confetti(120)}catch(e){}if(first&&window.addXP)addXP(25,'semangat hari pertama!')});
 })();
+
+/* ===== Mahjong Cuan ===== */
+var MJE=(function(){
+/* id: 0-2 Pilar, 3-5 FCS, 6-8 ProMax, 9 Voucher, 10 Cuan, 11 Motor(wild), 12-15 Bunga */
+function enumerate(c,w,sets,pair,out,acc,first){
+  if(first&&acc.length)return;
+  var i=0;while(i<11&&c[i]===0)i++;
+  if(i===11){ if(w===3*sets+2*pair){var o=out.slice(),k;for(k=0;k<sets;k++)o.push({t:'wset'});if(pair)o.push({t:'pair',id:-1,wild:2});acc.push(o)}return}
+  var u,v;
+  if(pair){
+    if(c[i]>=2){c[i]-=2;enumerate(c,w,sets,0,out.concat([{t:'pair',id:i,wild:0}]),acc,first);c[i]+=2}
+    if(w>=1){c[i]--;enumerate(c,w-1,sets,0,out.concat([{t:'pair',id:i,wild:1}]),acc,first);c[i]++}
+  }
+  if(sets>0){
+    for(u=3;u>=1;u--){ if(c[i]>=u&&w>=3-u){c[i]-=u;enumerate(c,w-(3-u),sets-1,pair,out.concat([{t:'pung',id:i,wild:3-u}]),acc,first);c[i]+=u}}
+    if(i<9){var s=Math.floor(i/3),b=s*3,need=0,used=[];
+      for(v=b;v<b+3;v++){if(c[v]>0)used.push(v);else need++}
+      if(need<=w){used.forEach(function(x){c[x]--});enumerate(c,w-need,sets-1,pair,out.concat([{t:'chow',s:s,wild:need}]),acc,first);used.forEach(function(x){c[x]++})}}
+  }
+}
+function counts(hand){var c=[0,0,0,0,0,0,0,0,0,0,0],w=0;hand.forEach(function(t){if(t===11)w++;else if(t<11)c[t]++});return{c:c,w:w}}
+function decomps(hand,sets,first){var x=counts(hand),acc=[];enumerate(x.c,x.w,sets,1,[],acc,first);return acc}
+function canWin(hand,sets){return decomps(hand,sets,true).length>0}
+function waits(h10,sets){var r=[];for(var t=0;t<12;t++){if(canWin(h10.concat([t]),sets))r.push(t)}return r}
+function score10(h,sets){
+  var x=counts(h),c=x.c,sc=waits(h,sets).length*100+x.w*6,i,s,v,n;
+  for(i=0;i<11;i++){if(c[i]>=3)sc+=12;else if(c[i]===2)sc+=7;else if(c[i]===1)sc+=1}
+  for(s=0;s<3;s++){n=0;for(v=0;v<3;v++)if(c[s*3+v])n++;if(n===3)sc+=12;else if(n===2)sc+=6}
+  return sc}
+function bestDiscard(h,sets){var best=-1,bi=0,i,g,sc;for(i=0;i<h.length;i++){g=h.slice();g.splice(i,1);sc=score10(g,sets);if(sc>best){best=sc;bi=i}}return bi}
+function rng(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+function makeWall(r){var d=[],t,k;for(t=0;t<11;t++)for(k=0;k<4;k++)d.push(t);d.push(11,11);d.push(12,13,14,15);for(var i=d.length-1;i>0;i--){var j=Math.floor(r()*(i+1)),x=d[i];d[i]=d[j];d[j]=x}return d}
+var SUIT=['Pilar','FCS','ProMax'];
+var FAN={
+ pilar:{n:'Tiga Pilar Lengkap',p:20,tip:'Tiga Pilar masing-masing Rp150.000, total maksimal Rp450.000.'},
+ fcs:{n:'Booster FCS Aktif',p:20,tip:'FCS ≥32%: booster +30% untuk staf, +50% untuk BM.'},
+ pmx:{n:'Komisi ProMax 8%',p:20,tip:'Komisi ProMax naik dari 6% ke 8% saat ≥110% dan target individu tercapai.'},
+ pungn:{n:'Pung Angka',p:10,tip:'Tiga tile sama = tiga kali konsisten.'},
+ pungv:{n:'Pung Voucher',p:15,tip:'Ingatkan syarat voucher di setiap transaksi.'},
+ pungc:{n:'Pung Cuan',p:20,tip:'Cuan bersama: target Rp2,5 Milyar.'},
+ kong:{n:'Kong',p:25,tip:'Empat tile sama, tarik tile pengganti.'},
+ mata:{n:'Mata Cuan',p:10,tip:'Pasangan terakhir berupa tile Cuan.'},
+ satu:{n:'Satu Warna',p:40,tip:'Semua set dari satu jenis tile angka.'},
+ hat:{n:'Tiga Senjata Lengkap',p:40,tip:'Satu urutan Pilar, satu FCS, satu ProMax. Tiga senjata jalan bersama.'},
+ murni:{n:'Murni Tanpa Motor',p:10,tip:'Menang tanpa memakai tile Motor.'},
+ kilat:{n:'Hu Kilat',p:25,tip:'Menang dalam 3 tarikan pertama.'},
+ akhir:{n:'Rezeki Terakhir',p:15,tip:'Menang di tarikan paling akhir.'},
+ ting:{n:'Ting Berani',p:30,tip:'Umumkan Ting lalu menang. Berani, hasilnya besar.'},
+ bunga:{n:'Bunga Natal',p:8,tip:'Setiap tile Bunga yang terkumpul.'},
+ natal:{n:'Natal Lengkap',p:30,tip:'Keempat Bunga terkumpul.'},
+ nohint:{n:'Tanpa Petunjuk',p:10,tip:'Menang tanpa memakai Petunjuk.'}
+};
+var BASE=30;
+function fans(dc,ctx){ // dc: decomposition; ctx:{kongs:[ids],bunga:n,draws,maxDraws,hints,ting,wilds}
+  var L=[],pts=0;function add(k,mul){var f=FAN[k];var p=f.p*(mul||1);L.push({k:k,n:f.n+(mul>1?' ×'+mul:''),p:p,tip:f.tip});pts+=p}
+  var melds=dc.slice(),suitsChow={},allNum=true,suitSet={},ok=true;
+  (ctx.kongs||[]).forEach(function(id){add('kong');melds.push({t:'pung',id:id,wild:0,kong:1})});
+  dc.forEach(function(m){ if(m.t==='chow'){suitsChow[m.s]=1;suitSet[m.s]=1}
+    else if(m.t==='pung'){ if(m.id<9)suitSet[Math.floor(m.id/3)]=1;else allNum=false}
+    else if(m.t==='pair'){ if(m.id<0)ok=false;else if(m.id>=9)allNum=false;else suitSet[Math.floor(m.id/3)]=1}
+    else ok=false});
+  (ctx.kongs||[]).forEach(function(id){if(id<9)suitSet[Math.floor(id/3)]=1;else allNum=false});
+  if(suitsChow[0])add('pilar');if(suitsChow[1])add('fcs');if(suitsChow[2])add('pmx');
+  var pn=0;dc.forEach(function(m){if(m.t==='pung'){if(m.id<9)pn++;else if(m.id===9)add('pungv');else add('pungc')}});
+  if(pn)add('pungn',pn);
+  var pr=dc.filter(function(m){return m.t==='pair'})[0];if(pr&&pr.id===10)add('mata');
+  if(ok&&allNum&&Object.keys(suitSet).length===1)add('satu');
+  if(suitsChow[0]&&suitsChow[1]&&suitsChow[2])add('hat');
+  if(!ctx.wilds)add('murni');
+  if(ctx.draws<=3)add('kilat');
+  if(ctx.draws>=ctx.maxDraws)add('akhir');
+  if(ctx.ting)add('ting');
+  if(ctx.bunga)add('bunga',ctx.bunga);
+  if(ctx.bunga===4)add('natal');
+  if(!ctx.hints)add('nohint');
+  return{list:L,pts:BASE+pts}}
+function bestFans(hand,sets,ctx){var ds=decomps(hand,sets,false),best=null;ds.forEach(function(d){var f=fans(d,ctx);if(!best||f.pts>best.pts)best=f});return best}
+return{enumerate:enumerate,counts:counts,decomps:decomps,canWin:canWin,waits:waits,bestDiscard:bestDiscard,rng:rng,makeWall:makeWall,fans:fans,bestFans:bestFans,FAN:FAN,BASE:BASE}
+})();
+
+(function(){
+var NOW=new Date(),mm=location.search.match(/[?&]mjd=(\d+)/),OV=!!mm;
+var DAY=mm?+mm[1]:(NOW.getFullYear()===2026&&NOW.getMonth()===11&&NOW.getDate()<=10?NOW.getDate():(NOW.getFullYear()<2026||(NOW.getFullYear()===2026&&NOW.getMonth()<11)?0:11));
+var KEY='yec_mj'+(OV?'T':'');
+var root=$('#mj'),ban=$('#mjb');
+if(!root)return;
+if(DAY>10){if(ban)ban.parentNode.removeChild(ban)}
+var TN=['Pilar 1 · FCS ProMax','Pilar 2 · Rak dan ED','Pilar 3 · GPO, MK, RR','FCS 30%','FCS 31%','FCS 32%','ProMax 100%','ProMax 105%','ProMax 110%','Voucher','Cuan','Motor (wild)','Bunga Santa','Bunga Pohon','Bunga Permen','Bunga Bintang'];
+var BIG=['1','2','3','30','31','32','100','105','110'],LAB=['PILAR','FCS','PROMAX'];
+var SY=[['i-ticket','0 0 220 100'],['i-moneybag','0 0 100 110'],['i-scooter','0 0 200 120'],['i-santa','0 0 100 100'],['i-tree','0 0 100 124'],['i-candy','0 0 100 100'],['i-xstar','0 0 100 100']];
+var HL=['VOUCHER','CUAN','MOTOR','BUNGA','BUNGA','BUNGA','BUNGA'];
+function tile(id,o){o=o||{};var s=id<9?Math.floor(id/3):-1,cl='mt'+(s>=0?' s'+s:' h'+(id>=12?' bg':id===11?' wd':''))+(o.cls?' '+o.cls:'');
+ var inner;if(id<9)inner='<b class="mn'+(BIG[id].length===3?' l3':'')+'">'+BIG[id]+'</b><i class="ml">'+LAB[s]+'</i>';
+ else{var y=SY[id-9];inner='<svg viewBox="'+y[1]+'" aria-hidden="true"><use href="#'+y[0]+'"/></svg><i class="ml">'+HL[id-9]+'</i>'}
+ return '<'+(o.btn?'button type="button"':'span')+' class="'+cl+'" '+(o.btn?'data-k="'+o.k+'" ':'')+'aria-label="'+TN[id]+'" title="'+TN[id]+'">'+inner+'</'+(o.btn?'button':'span')+'>'}
+function two(n){return n<10?'0'+n:''+n}
+function ld(){try{var v=store(KEY);return v?JSON.parse(v):null}catch(e){return null}}
+var ST=ld()||{d:{},cum:0,tier:{}};function sv(){store(KEY,JSON.stringify(ST))}
+function dayS(n){if(!ST.d[n])ST.d[n]={r:[],xp:0,task:0};return ST.d[n]}
+var RC=[{n:'Angin Timur',max:10,mul:1},{n:'Angin Selatan',max:8,mul:1.5},{n:'Angin Barat',max:6,mul:2}];
+var TIERS=[[500,'Pemain Meja',30],[1500,'Jago Mahjong',60],[3000,'Suhu Mahjong Cuan',100],[4800,'Dewa Mahjong Cuan',150]];
+var DM=['Briefing 5 menit di depan tim: sebut target Rp2,5 Milyar dan motor.','Pilar 1: tawarkan produk FCS ProMax di setiap transaksi.','Pilar 2: cek rak dan ED sebelum buka, rapikan yang dekat tanggal.','Pilar 3: ajak customer daftar member (RR / New Member).','Booster FCS: cek progres FCS toko, kejar ≥32%.','ProMax: cek progres individu terhadap target.','Voucher: ingatkan syarat voucher di setiap kasir.','Link-sell: tawarkan satu produk pelengkap tiap transaksi.','Rapat 5 menit: cek progres Rp2,5 Milyar dan motor, tutup celah.','Sprint terakhir: dampingi customer, tutup dengan senyum, rayakan closing.'];
+BD.push(['mj','Dewa Mahjong Cuan']);if(typeof bdraw2==='function')bdraw2();
+// anti-ulang: putaran yang ditinggalkan dihitung belum Hu
+(function(){if(DAY<1||DAY>10)return;var d=dayS(DAY);if(d.live!==undefined&&!d.r[d.live]){d.r[d.live]={hu:false,pts:0,list:[],forfeit:1};delete d.live;sv()}})();
+var G=null,tab=0,res=null,tmr=null;
+function sumDay(n){var d=ST.d[n];if(!d)return 0;var t=0;d.r.forEach(function(x){if(x)t+=x.pts});if(d.sapu)t+=60;return t}
+function huDays(){var c=0;for(var i=1;i<=10;i++){var d=ST.d[i];if(d&&d.r.some(function(x){return x&&x.hu}))c++}return c}
+function huCount(){var c=0;for(var i=1;i<=10;i++){var d=ST.d[i];if(d)d.r.forEach(function(x){if(x&&x.hu)c++})}return c}
+function tierNow(){var t=null;TIERS.forEach(function(x){if(ST.cum>=x[0])t=x});return t}
+function msg(t){var e=$('#mjmsg');if(e)e.textContent=t}
+function head(){
+ var s=$('#mjst'),st='';
+ if(DAY===0)st='Dimulai 1 Desember 2026';else if(DAY>10)st='Event selesai. Terima kasih sudah berjuang!';else st='Hari ke-'+DAY+' dari 10 · sisa '+(10-DAY)+' hari lagi';
+ if(s)s.textContent=st;
+ var h='';for(var i=1;i<=10;i++){var d=ST.d[i],cl='fut',tt='';
+  if(i<DAY||DAY>10){cl=d&&d.r.some(function(x){return x&&x.hu})?'on':(d&&d.r.length?'half':'miss')}
+  else if(i===DAY){cl='cur';if(d&&d.r.some(function(x){return x&&x.hu}))cl='cur on'}
+  h+='<i class="'+cl+'" title="Hari '+i+'">'+i+'</i>'}
+ $('#mjstamps').innerHTML=h;
+ var nx=null;TIERS.forEach(function(x){if(!nx&&ST.cum<x[0])nx=x});var cur=tierNow();
+ $('#mjtier').innerHTML='<div class="tb"><div class="tf" style="width:'+Math.min(100,nx?ST.cum/nx[0]*100:100)+'%"></div></div><div class="tt"><b>'+ST.cum+' poin</b> · '+(cur?'Gelar: '+cur[1]:'Belum ada gelar')+(nx?' · '+(nx[0]-ST.cum)+' poin lagi ke '+nx[1]+' (+'+nx[2]+' XP)':' · gelar tertinggi tercapai!')+'</div>';
+ var mb=$('#mjbs');if(mb){mb.textContent=DAY===0?'Dimulai 1 Des':DAY>10?'Event selesai':'Hari '+DAY+' dari 10 · '+ST.cum+' poin'}
+}
+function renderMis(){var e=$('#mjmis');if(!e)return;if(DAY<1||DAY>10){e.innerHTML='';return}var d=dayS(DAY);
+ e.innerHTML='<label class="mis"><input type="checkbox" id="mjtk"'+(d.task?' checked disabled':'')+'><span><b>Misi nyata hari ini:</b> '+DM[DAY-1]+' <em>(+5 XP)</em></span></label>';
+ var c=$('#mjtk');if(c&&!d.task)c.addEventListener('change',function(){if(c.checked){d.task=1;sv();c.disabled=true;addXP(5,'misi nyata hari ke-'+DAY)}})}
+function chips(){var d=DAY>=1&&DAY<=10?dayS(DAY):null,h='';
+ RC.forEach(function(r,i){var x=d&&d.r[i],cl=x?(x.hu?'ok':'no'):(d&&d.r.length===i?'nx':'');
+  h+='<span class="rc '+cl+'"><b>'+r.n+'</b> ×'+r.mul+' · '+r.max+' tarikan<em>'+(x?(x.hu?'HU +'+x.pts:'Belum Hu +'+x.pts):(d&&d.r.length===i?'giliran kamu':'menunggu'))+'</em></span>'});
+ return h}
+function playHome(){
+ clearTimeout(tmr);G=null;var box=$('#mjgame'),act=$('#mjact');act.innerHTML='';$('#mjhand').innerHTML='';$('#mjexp').innerHTML='';$('#mjriver').innerHTML='';$('#mjbunga').innerHTML='';$('#mjinfo').innerHTML='';
+ $('#mjrs').innerHTML=chips();
+ var out='';
+ if(DAY===0){out='<p class="big2">Event Mahjong Cuan dimulai 1 Desember 2026.</p><p class="sm">Pelajari aturan dan daftar skor di tab sebelah, supaya siap hari pertama.</p>'}
+ else if(DAY>10){out='<p class="big2">Event sudah berakhir.</p><p class="sm">Total skor kamu '+ST.cum+' poin dari '+huCount()+' kali Hu. Lihat Riwayat untuk rekap lengkap.</p>'}
+ else{var d=dayS(DAY),n=d.r.length;
+  if(n>=3){var tot=sumDay(DAY);out='<p class="big2">Meja hari ini selesai.</p><p class="sm">Total '+tot+' poin'+(d.sapu?' (termasuk Sapu Bersih +60)':'')+', +'+d.xp+' XP. Kembali besok untuk meja baru. Susunan tile sama untuk semua pemain, jadi bandingkan skormu dengan rekan satu toko.</p>';
+   act.innerHTML='<button class="btn alt" id="mjprac" type="button">Latihan bebas</button>'}
+  else{out='<p class="big2">'+RC[n].n+' · ×'+RC[n].mul+'</p><p class="sm">Bentuk 3 set + 1 pasangan dalam '+RC[n].max+' tarikan. Susunan tile hari ini sama untuk semua pemain Alpro. Kalau halaman ditutup di tengah putaran, putaran itu dihitung belum Hu.</p>';
+   act.innerHTML='<button class="btn" id="mjstart" type="button">Mulai putaran '+(n+1)+'</button><button class="btn alt" id="mjprac" type="button">Latihan bebas</button>'}}
+ box.innerHTML=out;
+ var a=$('#mjstart');if(a)a.addEventListener('click',function(){startRound(dayS(DAY).r.length,false)});
+ a=$('#mjprac');if(a)a.addEventListener('click',function(){startRound(0,true)});
+}
+function startRound(ri,prac){
+ var cfg=RC[ri],seed=prac?Math.floor(Math.random()*1e9):20261200+DAY*10+ri;
+ var wall=MJE.makeWall(MJE.rng(seed));
+ G={ri:ri,prac:prac,wall:wall,hand:[],drawn:null,exp:[],bunga:[],river:[],draws:0,max:cfg.max,mul:cfg.mul,hl:2,hu:0,ting:false,over:false,wl:[]};
+ if(!prac){var d=dayS(DAY);d.live=ri;sv()}
+ while(G.hand.length<10){var t=take();if(t===undefined)break;G.hand.push(t)}
+ $('#mjgame').innerHTML='';$('#mjres').innerHTML='';
+ msg(prac?'Latihan bebas: tidak ada poin dan XP. Selamat mencoba!':cfg.n+' dimulai. Semangat!');
+ draw();
+}
+function take(){var t;while(1){t=G.wall.shift();if(t===undefined)return undefined;if(t>=12){G.bunga.push(t);continue}return t}}
+function sets(){return 3-G.exp.length}
+function draw(){
+ if(G.draws>=G.max){return end(false,'Tarikan habis.')}
+ var nb=G.bunga.length,t=take();if(t===undefined)return end(false,'Wall habis.');
+ if(G.bunga.length>nb)msg('Bunga Natal! Tile pengganti sudah ditarik.');
+ G.draws++;G.drawn=t;
+ if(MJE.canWin(G.hand.concat([t]),sets()))return end(true);
+ render();
+ if(G.ting){tmr=setTimeout(function(){if(G&&!G.over&&G.drawn!=null)discard(10+99)},700)}
+}
+function comb(){return G.hand.concat(G.drawn==null?[]:[G.drawn])}
+function render(){
+ var s=sets(),h=G.hand.slice().sort(function(a,b){return a-b}),hh='',hi=G.hintIdx;
+ G.hand=h;h.forEach(function(t,i){hh+=tile(t,{btn:1,k:i,cls:(hi===i?'hint':'')+(G.ting?' lock':'')})});
+ if(G.drawn!=null)hh+='<span class="gap"></span>'+tile(G.drawn,{btn:1,k:'d',cls:'new'+(hi==='d'?' hint':'')+(G.ting?' lock':'')});
+ $('#mjhand').innerHTML=hh;
+ $('#mjexp').innerHTML=G.exp.length?'<span class="lb">Kong:</span>'+G.exp.map(function(id){return '<span class="kg">'+tile(id)+tile(id)+tile(id)+tile(id)+'</span>'}).join(''):'';
+ $('#mjbunga').innerHTML='<span class="lb">Bunga ('+G.bunga.length+'/4):</span>'+G.bunga.map(function(b){return tile(b,{cls:'sm'})}).join('')+(G.bunga.length?'':'<em class="sm">belum ada</em>');
+ $('#mjriver').innerHTML=G.river.length?'<span class="lb">Buangan:</span>'+G.river.slice(-14).map(function(b){return tile(b,{cls:'sm'})}).join(''):'';
+ $('#mjinfo').innerHTML='<span><b>'+RC[G.ri].n+'</b> ×'+G.mul+(G.prac?' · latihan':'')+'</span><span>Tarikan <b>'+G.draws+'/'+G.max+'</b></span><span>Sisa wall <b>'+G.wall.length+'</b></span><span>Petunjuk <b>'+G.hl+'</b></span>';
+ var c=MJE.counts(comb()).c,kg=-1;for(var i=0;i<11;i++)if(c[i]===4&&G.exp.length<2)kg=i;
+ var a='';
+ a+='<button class="btn alt" id="mjhint" type="button"'+((G.hl<1||G.ting||G.drawn==null)?' disabled':'')+'>Petunjuk</button>';
+ a+='<button class="btn alt" id="mjting" type="button"'+((G.ting||G.drawn==null)?' disabled':'')+'>Ting!</button>';
+ if(kg>=0)a+='<button class="btn" id="mjkong" type="button">Kong '+TN[kg]+'</button>';
+ a+='<button class="btn alt" id="mjgive" type="button">Menyerah</button>';
+ $('#mjact').innerHTML=a;
+ var q=$('#mjhint');if(q)q.addEventListener('click',hint);q=$('#mjting');if(q)q.addEventListener('click',ting);q=$('#mjkong');if(q)q.addEventListener('click',function(){kong(kg)});q=$('#mjgive');if(q)q.addEventListener('click',function(){end(false,'Kamu menyerah.')});
+ if(!G.ting&&!G.over)msg('Pilih satu tile untuk dibuang. Tile paling kanan adalah hasil tarikan.');
+}
+function discard(k){
+ if(!G||G.over||G.drawn==null)return;
+ var all=comb(),idx=(k==='d'||k>=99)?all.length-1:+k;
+ if(k>=99&&G.ting)idx=all.length-1;
+ var t=all.splice(idx,1)[0];G.river.push(t);G.hand=all;G.drawn=null;G.hintIdx=undefined;
+ draw();
+}
+function hint(){if(G.hl<1||G.drawn==null)return;var all=comb(),bi=MJE.bestDiscard(all,sets());G.hl--;G.hu++;G.hintIdx=(bi===all.length-1)?'d':bi;
+ // hand disort: map index to sorted order not needed, because hand array is sorted and drawn last
+ render();msg('Saran: buang tile yang disorot. Petunjuk tersisa '+G.hl+'.')}
+function ting(){
+ var all=comb(),best=-1,bi=-1,bw=null,s=sets();
+ for(var i=0;i<all.length;i++){var g=all.slice();g.splice(i,1);var w=MJE.waits(g,s);if(w.length>best&&w.length>0){best=w.length;bi=i;bw=w}}
+ if(bi<0){msg('Belum bisa Ting: kamu belum menunggu tile tertentu. Susun dulu sampai tinggal kurang satu tile.');return}
+ G.ting=true;var t=all.splice(bi,1)[0];G.river.push(t);G.hand=all;G.drawn=null;G.hintIdx=undefined;
+ G.wl=bw;msg('TING! Kamu menunggu: '+bw.map(function(x){return TN[x]}).join(', ')+'. Tile dibuang otomatis sampai kamu menang.');
+ render();$('#mjhand').classList.add('ting');setTimeout(draw,500)}
+function kong(id){
+ var all=comb(),rest=[],r=0;all.forEach(function(t){if(t===id&&r<4)r++;else rest.push(t)});
+ G.exp.push(id);G.hand=rest;G.drawn=null;G.hintIdx=undefined;
+ var nb=G.bunga.length,t=take();if(t===undefined)return end(false,'Wall habis.');
+ G.drawn=t;msg('Kong! Tile pengganti: '+TN[t]+(G.bunga.length>nb?' (Bunga diganti lagi)':''));
+ if(MJE.canWin(G.hand.concat([t]),sets()))return end(true);
+ render()}
+function end(win,why){
+ if(G.over)return;G.over=true;clearTimeout(tmr);
+ var cfg=RC[G.ri],R={hu:win,pts:0,list:[],why:why||''},all=comb();
+ if(win){var ctx={kongs:G.exp,bunga:G.bunga.length,draws:G.draws,maxDraws:G.max,hints:G.hu,ting:G.ting,wilds:MJE.counts(all).w};
+  var f=MJE.bestFans(all,sets(),ctx);R.list=f.list;R.pts=Math.floor(f.pts*G.mul)}
+ else R.pts=Math.floor((5+3*G.bunga.length)*G.mul);
+ var hh='';G.hand.slice().sort(function(a,b){return a-b}).forEach(function(t){hh+=tile(t,{cls:'sm'})});if(G.drawn!=null)hh+='<span class="gap"></span>'+tile(G.drawn,{cls:'sm'});
+ $('#mjhand').innerHTML=hh;$('#mjhand').classList.remove('ting');$('#mjact').innerHTML='';
+ var h='<div class="resb '+(win?'w':'l')+'"><div class="rh">'+(win?'HU! 胡':'Belum Hu')+'</div>';
+ if(win){h+='<p class="sm">Dasar Hu <b>'+MJE.BASE+'</b>'+R.list.map(function(x){return '<br>'+x.n+' <b>+'+x.p+'</b> <em>'+x.tip+'</em>'}).join('');
+  h+='</p><p class="sm">Dikali Angin ×'+G.mul+' = <b class="gl">'+R.pts+' poin</b></p>'}
+ else h+='<p class="sm">'+(why||'')+' Poin hiburan <b>'+R.pts+'</b>. Yang penting kamu sudah berjuang, besok bisa lebih baik.</p>';
+ var cnt=0;
+ if(G.prac){h+='<p class="sm">Ini latihan, tidak masuk skor.</p>'}
+ else{var d=dayS(DAY);d.r[G.ri]=R;delete d.live;ST.cum+=R.pts;
+  if(win){try{confetti(70)}catch(e){}}
+  TIERS.forEach(function(x){if(ST.cum>=x[0]&&!ST.tier[x[0]]){ST.tier[x[0]]=1;addXP(x[2],'gelar '+x[1]+'!');try{confetti(120)}catch(e){}if(x[0]===4800&&typeof award==='function')award('mj')}});
+  if(d.r.length>=3&&!d.done){d.done=1;d.sapu=d.r.every(function(x){return x&&x.hu});if(d.sapu){ST.cum+=60;try{confetti(150)}catch(e){}}
+   var tot=sumDay(DAY);d.xp=Math.min(100,Math.round(tot/3))+(d.sapu?30:0);addXP(d.xp,'meja mahjong hari ke-'+DAY);
+   h+='<p class="sm"><b>Meja hari ini selesai:</b> '+tot+' poin'+(d.sapu?' (Sapu Bersih +60 poin, +30 XP)':'')+', +'+d.xp+' XP.</p>'}
+  sv()}
+ h+='</div>';$('#mjres').innerHTML=h;head();
+ var b=document.createElement('div');b.className='row';b.innerHTML='<button class="btn" id="mjnext" type="button">'+(!G.prac&&DAY>=1&&dayS(DAY).r.length<3?'Putaran berikutnya':'Kembali ke meja')+'</button>';
+ $('#mjres').appendChild(b);$('#mjnext').addEventListener('click',function(){$('#mjres').innerHTML='';G=null;playHome();$('#mjhand').innerHTML=''});
+ msg(win?'Hu! Selamat!':'Belum Hu kali ini.');
+}
+$('#mjhand').addEventListener('click',function(e){var b=e.target.closest('button.mt');if(!b||!G||G.over||G.ting)return;discard(b.getAttribute('data-k'))});
+// tabs
+function showTab(i){tab=i;$$('#mjtabs button').forEach(function(b,j){b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i)});$$('#mj .mjp').forEach(function(p,j){p.hidden=j!==i});if(i===4)hist()}
+$$('#mjtabs button').forEach(function(b,i){b.addEventListener('click',function(){showTab(i)})});
+function hist(){
+ var h='<table class="mjtb"><thead><tr><th>Hari</th><th>Timur</th><th>Selatan</th><th>Barat</th><th>Poin</th><th>XP</th></tr></thead><tbody>';
+ for(var i=1;i<=10;i++){var d=ST.d[i],c='';
+  for(var r=0;r<3;r++){var x=d&&d.r[r];c+='<td>'+(x?(x.hu?'Hu '+x.pts:(x.forfeit?'Keluar':'-')):'·')+'</td>'}
+  h+='<tr class="'+(i===DAY?'cur':'')+'"><td>'+i+' Des</td>'+c+'<td>'+(d?sumDay(i):0)+'</td><td>'+(d?d.xp:0)+'</td></tr>'}
+ h+='</tbody></table><p class="sm">Total '+ST.cum+' poin · '+huCount()+' kali Hu · Hu di '+huDays()+' hari berbeda.</p>';
+ $('#mjhist').innerHTML=h}
+// panel statis
+var fh='<table class="mjtb"><thead><tr><th>Kombinasi</th><th>Poin</th><th>Arti untuk toko</th></tr></thead><tbody><tr><td>Hu (3 set + 1 pasangan)</td><td>'+MJE.BASE+'</td><td>Dasar setiap kemenangan.</td></tr>';
+['pilar','fcs','pmx','hat','pungn','pungv','pungc','kong','mata','satu','murni','kilat','akhir','ting','bunga','natal','nohint'].forEach(function(k){var f=MJE.FAN[k];fh+='<tr><td>'+f.n+'</td><td>+'+f.p+(k==='pungn'?' tiap Pung':k==='bunga'?' tiap Bunga':k==='kong'?' tiap Kong':'')+'</td><td>'+f.tip+'</td></tr>'});
+fh+='</tbody></table><p class="sm">Total dikali Angin: Timur ×1, Selatan ×1,5, Barat ×2. Sapu Bersih (Hu di ketiga putaran) +60 poin dan +30 XP. XP harian = poin ÷ 3 (maksimal 100).</p>';
+$('#mjfan').innerHTML=fh;
+var th='<div class="tg">';[0,1,2,3,4,5,6,7,8,9,10,11,12].forEach(function(i){var ar=['Pilar 1: FCS ProMax, 69 SKU, semua jalur.','Pilar 2: Rack Management, Clearance ED, validasi stock take.','Pilar 3: GPO, MK (termasuk CK), RR / New Member.','FCS 30%: mendekati booster.','FCS 31%: tinggal selangkah.','FCS 32%: booster aktif, +30% staf, +50% BM.','ProMax 100%: target tercapai.','ProMax 105%: terus naik.','ProMax 110%: komisi 6% naik ke 8% (dengan target individu).','Voucher: Normal Day dan Peak Day.','Cuan: target bersama Rp2,5 Milyar.','Motor: tile pengganti (wild) untuk tile apa saja. Hadiah motor menanti pejuang.','Bunga Natal: Santa, Pohon, Permen, Bintang. Otomatis terkumpul, diganti tile baru.'][i];th+='<div class="tgi">'+tile(i)+'<div><b>'+(i===12?'Bunga Natal':TN[i])+'</b><br><span class="sm">'+ar+'</span></div></div>'});th+='</div>';
+$('#mjtil').innerHTML=th;
+document.addEventListener('visibilitychange',function(){});
+if(ban){var g=$('#mjgo');if(g)g.addEventListener('click',function(){location.hash='#hal-9';setTimeout(function(){try{root.scrollIntoView({behavior:'smooth'})}catch(e){}},250)})}
+head();renderMis();showTab(DAY>10?4:0);playHome();
+window.__mj={st:function(){return ST},day:DAY,G:function(){return G},E:MJE};
+})();
+
 calc();show();
 })();
 </script>

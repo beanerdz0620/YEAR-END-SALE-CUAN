@@ -532,6 +532,24 @@ body{overflow-x:clip}
 .ring{width:150px;height:150px;margin:auto;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring .tm{position:absolute;inset:0;display:grid;place-items:center;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.9rem;color:var(--gold)}
+
+/* ===== Pop-up 1 Desember dari Pak B ===== */
+#d1{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,16,46,.82);backdrop-filter:blur(4px)}
+#d1.on{display:flex}
+#d1 .bx{position:relative;width:100%;max-width:520px;max-height:92vh;overflow:auto;border-radius:24px;padding:26px 22px 22px;text-align:center;color:var(--cream);background:radial-gradient(circle at 50% 0,#2A56C9 0,var(--ink2) 55%,var(--ink) 100%);border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(255,198,41,.2),0 24px 60px rgba(0,0,0,.55)}
+#d1 .big{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(2rem,9vw,3rem);line-height:1;color:var(--gold);margin:6px 0 4px;text-shadow:0 3px 0 var(--red)}
+#d1 .day{display:inline-block;background:var(--red);color:#fff;font-weight:800;letter-spacing:.1em;font-size:.8rem;padding:6px 14px;border-radius:999px}
+#d1 h2{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;margin:8px 0 10px}
+#d1 p{margin:0 0 10px;line-height:1.5;font-size:1rem}
+#d1 .goal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+#d1 .goal div{background:rgba(255,255,255,.08);border:1.5px solid var(--gold);border-radius:14px;padding:12px 8px;font-weight:800;color:var(--gold);font-family:'Bricolage Grotesque',sans-serif;font-size:1.25rem}
+#d1 .goal small{display:block;font-family:Figtree,sans-serif;font-weight:600;font-size:.78rem;color:var(--muted);margin-top:2px}
+#d1 .sg{font-weight:700;color:var(--gold);margin:6px 0 14px}
+#d1 .btn{width:100%;font-size:1.1rem}
+#d1 .em{font-size:2.2rem}
+@media(prefers-reduced-motion:no-preference){#d1.on .bx{animation:d1in .55s cubic-bezier(.2,1.3,.4,1)}#d1 .em{display:inline-block;animation:d1w 1.6s ease-in-out infinite}}
+@keyframes d1in{from{transform:scale(.7) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+@keyframes d1w{50%{transform:rotate(-10deg) scale(1.12)}}
 </style>
 </head>
 <body>
@@ -2234,6 +2252,29 @@ if(spr){
  $('#sprx').addEventListener('click',reset);
  paint(tot);
 }
+})();
+
+/* ===== Pop-up 1 Desember ===== */
+(function(){
+var n=new Date(),force=/[?&]pak1\b/.test(location.search);
+var isD1=n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()===1;
+if(!isD1&&!force)return;
+if(!force&&store('yec_d1')==='1')return;
+var o=document.createElement('div');o.id='d1';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','d1t');
+o.innerHTML='<div class="bx"><div class="em" aria-hidden="true">🎅</div><div><span class="day">1 DESEMBER · HARI PERTAMA</span></div>'+
+'<div class="big">GAS DARI HARI 1!</div><h2 id="d1t">Pesan khusus dari Pak B untuk seluruh tim</h2>'+
+'<p>Halo tim hebat di semua outlet. Hari ini hari pertama Year-End Cuan, dan hari pertama menentukan irama sebulan penuh.</p>'+
+'<div class="goal"><div>Rp2,5 Milyar<small>target cuan bersama</small></div><div>1 Motor<small>hadiah untuk pejuang</small></div></div>'+
+'<p>Hadiah besar tidak datang ke toko yang menunggu. Hadiah datang ke toko yang berjuang dari pembeli pertama pagi ini: sapa, dampingi, tawarkan voucher, link-sell, tutup dengan senyum.</p>'+
+'<p>Pak B percaya sama kalian. Satu transaksi, satu senyum, satu langkah. Hari ini kita buktikan bersama.</p>'+
+'<div class="sg">Santa Pak B</div><button class="btn" id="d1b" type="button">Siap, kita gas!</button></div>';
+document.body.appendChild(o);
+var last=null;
+function close(){o.classList.remove('on');store('yec_d1','1');if(last&&last.focus)try{last.focus()}catch(e){}document.removeEventListener('keydown',key)}
+function key(e){if(e.key==='Escape')close()}
+setTimeout(function(){last=document.activeElement;o.classList.add('on');var b=$('#d1b');if(b)b.focus();document.addEventListener('keydown',key);
+ try{confetti(90)}catch(e){}try{if(window.coinRain)coinRain()}catch(e){}},700);
+$('#d1b').addEventListener('click',function(){var first=store('yec_d1x')!=='1';store('yec_d1x','1');close();try{confetti(120)}catch(e){}if(first&&window.addXP)addXP(25,'semangat hari pertama!')});
 })();
 calc();show();
 })();

@@ -696,6 +696,13 @@ button.mt{cursor:pointer}button.mt:hover:not(.lock){transform:translateY(-4px)}b
 @keyframes mjsw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 @keyframes mjgl{from{box-shadow:0 0 0 2px var(--gold),0 0 8px rgba(255,198,41,.35)}to{box-shadow:0 0 0 2px var(--gold),0 0 22px rgba(255,198,41,.8)}}
 @media(prefers-reduced-motion:reduce){.mt.pop,.fc,.bub,.mjb::after{animation:none}.stampov{animation:none;opacity:.95}}
+
+.lsn{margin:10px 0;padding:10px 12px;border-radius:14px;background:linear-gradient(160deg,#1D43A0,#0B1F55);border:2px solid var(--gold);color:#fff;text-align:left}
+.lsn .lh{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;color:var(--gold);font-size:1.05rem}
+.lsn ul{margin:6px 0 8px;padding-left:18px;font-size:.86rem;color:#E4EBFF}.lsn li{margin:2px 0}
+.lsn .lq{font-size:.9rem;margin-bottom:6px}.lsn .lo{display:flex;gap:6px;flex-wrap:wrap}
+.lsn .lo .btn{min-height:40px;padding:6px 12px;font-size:.85rem}.lsn .lo .btn.ok{background:var(--mint);color:#06382B;border-color:var(--mint)}.lsn .lo .btn.no{opacity:.55}
+.lsn .lr{margin-top:6px;font-weight:700;color:var(--gold);font-size:.85rem}
 </style>
 </head>
 <body>
@@ -2784,6 +2791,19 @@ function stamp(win,w){var st=document.createElement('div');st.className='stampov
  st.innerHTML=win?'<b>胡</b><span>HU!</span>':(w>0?'<b>輸</b><span>'+NM[w]+' Hu</span>':'<b>和</b><span>Imbang</span>');
  ($('#mjtable .tbl')||$('#mjtable')).appendChild(st);setTimeout(function(){try{st.remove()}catch(e){}},FAST?0:2400);
  if(w>0){var s=$('#mjs'+w);if(s)s.insertAdjacentHTML('beforeend','<div class="bub">'+BN[w]+'</div>')}}
+var LS=[
+{t:'Senjata 1 · Pilar',f:['Pilar 1: FCS ProMax 69 SKU (Greenlist 23, Power Life 43, FCS+ 3).','Pilar 2: Rack Management, Clearance ED, validasi stock take.','Pilar 3: GPO, MK, dan RR / New Member.','Masing-masing Pilar Rp150.000, maksimal Rp450.000 per orang.'],q:'Berapa maksimal insentif 3 Pilar per orang?',o:['Rp150.000','Rp300.000','Rp450.000'],a:2},
+{t:'Senjata 2 · Voucher',f:['Normal Day: belanja Rp500.000 dapat voucher Rp30.000, dipakai min. belanja Rp120.000.','Belanja Rp1.000.000 dapat voucher Rp50.000 + GWP, dipakai min. Rp200.000.','Peak Day 11 sampai 20 Des: Rp10.000 tiap Rp120.000, dipakai mulai 21 Des.'],q:'Voucher Peak Day mulai bisa dipakai kapan?',o:['11 Desember','21 Desember','1 Januari'],a:1},
+{t:'Senjata 3 · Promosi',f:['Pasang Flash Sale dan 30 produk fokus.','Cek label harga dan voucher di POS sebelum pelanggan membayar.','Promosi dan Top Spender jalan bersama di satu shift.'],q:'Setelah Flash Sale dan produk fokus terpasang, apa langkah berikutnya?',o:['Tunggu pelanggan bertanya','Cek label harga dan voucher di POS','Simpan di gudang'],a:1},
+{t:'Senjata 4 · Top Spender',f:['Pool A: Etawalin Group (Etawalin, Etawaku, Nutriflakes) minimal 3 dus.','Pool B: Natureline minimal 2 botol.','Tiap pool 10 pemenang. Pengumuman H+7, hadiah H+10.'],q:'Minimal pembelian Natureline untuk Pool B?',o:['1 botol','2 botol','3 botol'],a:1}];
+function lesson(ri){var L=LS[ri],k='yec_mjl',got=store(k)||'',id=DAY+'-'+ri,done=got.indexOf('|'+id+'|')>=0;
+ return '<div class="lsn" data-ri="'+ri+'"><div class="lh">Pelajaran '+L.t+'</div><ul>'+L.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="lq"><b>Cek paham:</b> '+L.q+'</div><div class="lo">'+L.o.map(function(x,i){return '<button class="btn alt" type="button" data-i="'+i+'">'+x+'</button>'}).join('')+'</div><div class="lr" aria-live="polite">'+(done?'Sudah kamu kuasai di putaran ini.':'')+'</div></div>'}
+function bindLesson(){var el=$('#mjres .lsn');if(!el)return;var ri=+el.getAttribute('data-ri'),L=LS[ri];
+ $$('#mjres .lsn .lo button').forEach(function(b){b.addEventListener('click',function(){
+  if(el.getAttribute('data-d'))return;var ok=+b.getAttribute('data-i')===L.a,r=$('#mjres .lsn .lr');
+  if(ok){el.setAttribute('data-d','1');b.classList.add('ok');var k='yec_mjl',got=store(k)||'',id=DAY+'-'+ri;
+   if(!prac&&got.indexOf('|'+id+'|')<0){store(k,got+'|'+id+'|');addXP(10,'paham '+L.t);r.textContent='Benar! +10 XP. Ingat ini saat melayani pelanggan.'}else r.textContent='Benar! Ingat ini saat melayani pelanggan.'}
+  else{b.classList.add('no');b.disabled=true;r.textContent='Belum tepat. Baca ringkasan di atas, lalu coba lagi.'}})})}
 function endGame(){
  clearTimeout(tmr);busy=true;var Rr=G.res,win=Rr.winner===0,pts=0,list=[];
  if(win){pts=Rr.fans.pts;list=Rr.fans.list}else pts=5+3*G.flowers[0].length;
@@ -2800,10 +2820,11 @@ function endGame(){
    var tot=sumDay(DAY);d.xp=Math.min(120,Math.round(tot/3))+(d.sapu?40:0);addXP(d.xp,'meja mahjong hari ke-'+DAY);
    h+='<p class="sm"><b>Meja hari ini selesai:</b> '+tot+' poin'+(d.sapu?' (Sapu Bersih +80 poin, +40 XP)':'')+', +'+d.xp+' XP.</p>'}
   sv()}
+ h+=lesson(ri0);
  h+='<div class="row"><button class="btn" id="mjnext" type="button">'+(!prac&&DAY>=1&&dayS(DAY).r.length<4?'Putaran berikutnya':'Kembali ke meja')+'</button></div></div>';
  // tampilkan tangan pemenang
  var hand='';if(Rr.winner>=0&&G.finalHand){hand='<div class="wh"><span class="lb">Tangan '+NM[Rr.winner]+':</span>'+G.finalHand.slice().sort(function(a,b){return a-b}).map(function(t){return tile(t,{cls:'xs'})}).join('')+(Rr.winner===0?G.melds[0].map(function(m){var ids=m.t==='chow'?[m.id,m.id+1,m.id+2]:m.t==='kong'?[m.id,m.id,m.id,m.id]:[m.id,m.id,m.id];return '<span class="kg">'+ids.map(function(i){return tile(i,{cls:'xs'})}).join('')+'</span>'}).join(''):'')+'</div>'}
- renderTable();$('#mjact').innerHTML='';$('#mjclaim')&&($('#mjclaim').innerHTML='');$('#mjres').innerHTML=h+hand;head();
+ renderTable();$('#mjact').innerHTML='';$('#mjclaim')&&($('#mjclaim').innerHTML='');$('#mjres').innerHTML=h+hand;head();bindLesson();
  act=-1;renderTable();stamp(win,Rr.winner);
  $('#mjnext').addEventListener('click',function(){$('#mjres').innerHTML='';playHome();$('#mjhand').innerHTML=''});
  msg(win?'Hu! Pelanggan memilih Alpro!':'Putaran selesai.')}

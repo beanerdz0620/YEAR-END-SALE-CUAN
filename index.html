@@ -1898,7 +1898,7 @@ function lm(){
 ['y1','y2','y3','y4'].forEach(function(i){$('#'+i).addEventListener('input',lm)});lm();
 
 /* ===== badges ===== */
-var BD=[['tap','Juara Tap Cuan'],['kasir','Kasir Bintang'],['rak','Rak Sempurna'],['hit','Kilat Voucher'],['stn','Master Station'],['mem','Ingatan Emas'],['mit','Pemburu Hoax']];
+var BD=[['tap','Juara Tap Cuan'],['kasir','Kasir Bintang'],['rak','Rak Sempurna'],['hit','Kilat Voucher'],['stn','Master Station'],['mem','Ingatan Emas'],['mit','Pemburu Hoax'],['sen','Master 4 Senjata'],['mj','Raja Mahjong Cuan']];
 var got={};try{got=JSON.parse(store('yec_bd')||'{}')}catch(e){got={}}
 function bdraw2(){$('#bdg').innerHTML=BD.map(function(b){return '<span class="bd'+(got[b[0]]?' on':'')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-trophy"/></svg>'+b[1]+(got[b[0]]?'':' (terkunci)')+'</span>'}).join('')}
 function award(k){if(got[k])return;got[k]=1;store('yec_bd',JSON.stringify(got));bdraw2();confetti(70)}
@@ -2792,17 +2792,23 @@ function stamp(win,w){var st=document.createElement('div');st.className='stampov
  ($('#mjtable .tbl')||$('#mjtable')).appendChild(st);setTimeout(function(){try{st.remove()}catch(e){}},FAST?0:2400);
  if(w>0){var s=$('#mjs'+w);if(s)s.insertAdjacentHTML('beforeend','<div class="bub">'+BN[w]+'</div>')}}
 var LS=[
-{t:'Senjata 1 · Pilar',f:['Pilar 1: FCS ProMax 69 SKU (Greenlist 23, Power Life 43, FCS+ 3).','Pilar 2: Rack Management, Clearance ED, validasi stock take.','Pilar 3: GPO, MK, dan RR / New Member.','Masing-masing Pilar Rp150.000, maksimal Rp450.000 per orang.'],q:'Berapa maksimal insentif 3 Pilar per orang?',o:['Rp150.000','Rp300.000','Rp450.000'],a:2},
-{t:'Senjata 2 · Voucher',f:['Normal Day: belanja Rp500.000 dapat voucher Rp30.000, dipakai min. belanja Rp120.000.','Belanja Rp1.000.000 dapat voucher Rp50.000 + GWP, dipakai min. Rp200.000.','Peak Day 11 sampai 20 Des: Rp10.000 tiap Rp120.000, dipakai mulai 21 Des.'],q:'Voucher Peak Day mulai bisa dipakai kapan?',o:['11 Desember','21 Desember','1 Januari'],a:1},
-{t:'Senjata 3 · Promosi',f:['Pasang Flash Sale dan 30 produk fokus.','Cek label harga dan voucher di POS sebelum pelanggan membayar.','Promosi dan Top Spender jalan bersama di satu shift.'],q:'Setelah Flash Sale dan produk fokus terpasang, apa langkah berikutnya?',o:['Tunggu pelanggan bertanya','Cek label harga dan voucher di POS','Simpan di gudang'],a:1},
-{t:'Senjata 4 · Top Spender',f:['Pool A: Etawalin Group (Etawalin, Etawaku, Nutriflakes) minimal 3 dus.','Pool B: Natureline minimal 2 botol.','Tiap pool 10 pemenang. Pengumuman H+7, hadiah H+10.'],q:'Minimal pembelian Natureline untuk Pool B?',o:['1 botol','2 botol','3 botol'],a:1}];
-function lesson(ri){var L=LS[ri],k='yec_mjl',got=store(k)||'',id=DAY+'-'+ri,done=got.indexOf('|'+id+'|')>=0;
- return '<div class="lsn" data-ri="'+ri+'"><div class="lh">Pelajaran '+L.t+'</div><ul>'+L.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="lq"><b>Cek paham:</b> '+L.q+'</div><div class="lo">'+L.o.map(function(x,i){return '<button class="btn alt" type="button" data-i="'+i+'">'+x+'</button>'}).join('')+'</div><div class="lr" aria-live="polite">'+(done?'Sudah kamu kuasai di putaran ini.':'')+'</div></div>'}
-function bindLesson(){var el=$('#mjres .lsn');if(!el)return;var ri=+el.getAttribute('data-ri'),L=LS[ri];
+{t:'Senjata 1 · Pilar',f:['Pilar 1: FCS ProMax 69 SKU (Greenlist 23, Power Life 43, FCS+ 3).','Pilar 2: Rack Management, Clearance ED, validasi stock take.','Pilar 3: GPO, MK, dan RR / New Member.','Masing-masing Pilar Rp150.000, maksimal Rp450.000 per orang. Komisi FCS ProMax naik 6% jadi 8% bila toko mencapai 110% dan target individu tercapai.'],
+ Q:[['Berapa maksimal insentif 3 Pilar per orang?',['Rp150.000','Rp300.000','Rp450.000'],2],['Pilar 2 berisi apa?',['Rack Management, Clearance ED, validasi stock take','GPO, MK, RR','FCS ProMax 69 SKU'],0],['Berapa SKU di Pilar 1 FCS ProMax?',['23','43','69'],2],['Komisi FCS ProMax naik dari 6% menjadi berapa bila toko mencapai 110% dan target individu tercapai?',['7%','8%','10%'],1]]},
+{t:'Senjata 2 · Voucher',f:['Normal Day (1 sampai 10 dan 21 sampai 31 Des): belanja Rp500.000 dapat voucher Rp30.000, dipakai min. belanja Rp120.000.','Belanja Rp1.000.000 dapat voucher Rp50.000 + GWP, dipakai min. Rp200.000.','Peak Day 11 sampai 20 Des: Rp10.000 tiap Rp120.000, dipakai mulai 21 Des.'],
+ Q:[['Voucher Peak Day mulai bisa dipakai kapan?',['11 Desember','21 Desember','1 Januari'],1],['Belanja berapa untuk mendapat voucher Rp30.000 di Normal Day?',['Rp250.000','Rp500.000','Rp1.000.000'],1],['Voucher Rp50.000 + GWP dipakai dengan minimal belanja berapa?',['Rp120.000','Rp200.000','Rp500.000'],1],['Peak Day berlaku pada tanggal berapa?',['1 sampai 10 Des','11 sampai 20 Des','21 sampai 31 Des'],1]]},
+{t:'Senjata 3 · Promosi',f:['Pasang Flash Sale dan 30 produk fokus.','Cek label harga dan voucher di POS sebelum pelanggan membayar.','Promosi dan Top Spender jalan bersama di satu shift.'],
+ Q:[['Setelah Flash Sale dan produk fokus terpasang, apa langkah berikutnya?',['Tunggu pelanggan bertanya','Cek label harga dan voucher di POS','Simpan di gudang'],1],['Berapa produk fokus yang dipromosikan?',['10','30','69'],1],['Promosi dan Top Spender sebaiknya dijalankan bagaimana?',['Bersama di satu shift','Bergantian tiap minggu','Hanya akhir pekan'],0],['Di mana label harga dan voucher dicek sebelum pelanggan membayar?',['Di POS','Di gudang','Di grup chat'],0]]},
+{t:'Senjata 4 · Top Spender',f:['Pool A: Etawalin Group (Etawalin, Etawaku, Nutriflakes) minimal 3 dus.','Pool B: Natureline minimal 2 botol.','Tiap pool 10 pemenang. Pengumuman H+7, hadiah H+10.'],
+ Q:[['Minimal pembelian Natureline untuk Pool B?',['1 botol','2 botol','3 botol'],1],['Pool A Etawalin Group minimal berapa dus?',['2 dus','3 dus','5 dus'],1],['Berapa pemenang di tiap pool?',['5','10','20'],1],['Kapan pengumuman pemenang Top Spender?',['H+7','H+10','H+30'],0]]}];
+function qOf(ri){var Q=LS[ri].Q;return Q[(Math.max(DAY,1)-1)%Q.length]}
+function lesson(ri){var L=LS[ri],Qa=qOf(ri),k='yec_mjl',got=store(k)||'',id=DAY+'-'+ri,done=got.indexOf('|'+id+'|')>=0;
+ return '<div class="lsn" data-ri="'+ri+'"><div class="lh">Pelajaran '+L.t+'</div><ul>'+L.f.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><div class="lq"><b>Cek paham:</b> '+Qa[0]+'</div><div class="lo">'+Qa[1].map(function(x,i){return '<button class="btn alt" type="button" data-i="'+i+'">'+x+'</button>'}).join('')+'</div><div class="lr" aria-live="polite">'+(done?'Sudah kamu kuasai di putaran ini.':'')+'</div></div>'}
+function masterChk(ri,r){try{var ms=JSON.parse(store('yec_mjs')||'[]');if(ms.indexOf(ri)<0){ms.push(ri);store('yec_mjs',JSON.stringify(ms));if(ms.length===4&&typeof award==='function'){award('sen');addXP(40,'Master 4 Senjata!');r.textContent='Benar! Kamu menguasai keempat Senjata: lencana Master 4 Senjata terbuka, +40 XP.'}}}catch(e){}}
+function bindLesson(){var el=$('#mjres .lsn');if(!el)return;var ri=+el.getAttribute('data-ri'),L=LS[ri],Qa=qOf(ri);
  $$('#mjres .lsn .lo button').forEach(function(b){b.addEventListener('click',function(){
-  if(el.getAttribute('data-d'))return;var ok=+b.getAttribute('data-i')===L.a,r=$('#mjres .lsn .lr');
+  if(el.getAttribute('data-d'))return;var ok=+b.getAttribute('data-i')===Qa[2],r=$('#mjres .lsn .lr');
   if(ok){el.setAttribute('data-d','1');b.classList.add('ok');var k='yec_mjl',got=store(k)||'',id=DAY+'-'+ri;
-   if(!prac&&got.indexOf('|'+id+'|')<0){store(k,got+'|'+id+'|');addXP(10,'paham '+L.t);r.textContent='Benar! +10 XP. Ingat ini saat melayani pelanggan.'}else r.textContent='Benar! Ingat ini saat melayani pelanggan.'}
+   if(!prac&&got.indexOf('|'+id+'|')<0){store(k,got+'|'+id+'|');addXP(10,'paham '+L.t);r.textContent='Benar! +10 XP. Ingat ini saat melayani pelanggan.'}else r.textContent='Benar! Ingat ini saat melayani pelanggan.';masterChk(ri,r)}
   else{b.classList.add('no');b.disabled=true;r.textContent='Belum tepat. Baca ringkasan di atas, lalu coba lagi.'}})})}
 function endGame(){
  clearTimeout(tmr);busy=true;var Rr=G.res,win=Rr.winner===0,pts=0,list=[];

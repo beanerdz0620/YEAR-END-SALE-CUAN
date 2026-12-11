@@ -703,6 +703,48 @@ button.mt{cursor:pointer}button.mt:hover:not(.lock){transform:translateY(-4px)}b
 .lsn .lq{font-size:.9rem;margin-bottom:6px}.lsn .lo{display:flex;gap:6px;flex-wrap:wrap}
 .lsn .lo .btn{min-height:40px;padding:6px 12px;font-size:.85rem}.lsn .lo .btn.ok{background:var(--mint);color:#06382B;border-color:var(--mint)}.lsn .lo .btn.no{opacity:.55}
 .lsn .lr{margin-top:6px;font-weight:700;color:var(--gold);font-size:.85rem}
+
+/* ===== Peak Day ===== */
+.pk[hidden]{display:none!important}
+.pkc{background:linear-gradient(160deg,var(--ink3),var(--ink2) 55%,var(--ink));border:2px solid var(--gold);border-radius:20px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.3);position:relative;overflow:hidden}
+.pkh{display:grid;gap:6px;margin-bottom:12px}.pkh h3{margin:0;font-family:var(--display);font-size:clamp(1.3rem,4.6vw,1.9rem);color:#fff}.pkh p{margin:0;color:#CFDAFB;font-size:.92rem}
+.pkh .badge2{display:inline-block;justify-self:start;background:var(--red);color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.1em;padding:5px 12px;border-radius:999px}
+.pk.live .pkh .badge2{animation:pkb 1.6s ease-in-out infinite}
+@keyframes pkb{0%,100%{box-shadow:0 0 0 0 rgba(228,38,47,.7)}50%{box-shadow:0 0 0 8px rgba(228,38,47,0)}}
+.pkg{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:16px;align-items:start}
+.pkv{position:relative;min-width:0}.pkv video{display:block;width:100%;aspect-ratio:9/16;background:#000;border-radius:16px;border:3px solid var(--gold);box-shadow:0 6px 0 rgba(0,0,0,.35)}
+.slip{position:absolute;left:50%;bottom:12%;width:22px;height:84px;background:repeating-linear-gradient(#FFFBEA 0 7px,#D9CFA6 7px 8px);border:1px solid #D9CFA6;border-radius:2px;pointer-events:none;z-index:4;box-shadow:0 2px 4px rgba(0,0,0,.3)}
+.pkr{display:grid;gap:12px;min-width:0}
+.prn{position:relative;filter:drop-shadow(0 5px 0 rgba(0,0,0,.3))}
+.prn .slot{height:16px;border-radius:9px;background:linear-gradient(#2E4691,#0B1F55);border:2px solid var(--gold);position:relative;z-index:2}
+.prn .slot::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:3px;border-radius:3px;background:#000;opacity:.55}
+.rcpw{height:330px;overflow:hidden;margin:-5px 16px 0;position:relative;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.rcp{background:#FFFBEA;color:#1B2440;font:700 12.5px/1.55 'Courier New',ui-monospace,monospace;padding:8px 12px;border-left:1px dashed #D9CFA6;border-right:1px dashed #D9CFA6;animation:rcpf 18s linear infinite}
+@keyframes rcpf{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.rcp .c{text-align:center}.rcp .h{font-size:14px;letter-spacing:.06em}.rcp hr{border:0;border-top:2px dashed #B9AE82;margin:6px 0}
+.rcp .ln{display:flex;gap:8px;justify-content:space-between}.rcp .ln b{color:#0E8A55}
+.rcp .vc{margin:4px 0;border:1.5px dashed #E4262F;color:#E4262F;text-align:center;padding:3px 0;font-weight:800;letter-spacing:.04em}
+.rcp .bar{height:30px;margin:8px 8px 4px;background:repeating-linear-gradient(90deg,#1B2440 0 2px,transparent 2px 4px,#1B2440 4px 5px,transparent 5px 8px,#1B2440 8px 11px,transparent 11px 13px)}
+.pkch{display:flex;flex-wrap:wrap;gap:6px}
+.pkch button{font-family:var(--display);font-weight:800;font-size:.78rem;background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,198,41,.55);border-radius:999px;padding:7px 11px;min-height:36px;cursor:pointer}
+.pkch button.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.pkk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pkk div{background:#FFFBEA;color:#1B2440;border-radius:8px;padding:8px 10px;font-size:.84rem;line-height:1.35;border-left:5px solid var(--red)}.pkk b{display:block;font-family:var(--display);color:var(--red);font-size:.8rem;letter-spacing:.05em}
+.pkf{margin:12px 0 0;color:var(--gold);font-weight:700;font-size:.9rem}
+.pkpop{position:fixed;left:12px;bottom:148px;z-index:36;width:min(310px,calc(100vw - 24px));opacity:0;pointer-events:none}
+.pkpop.on{opacity:1;pointer-events:auto}
+.pkpop .sl{height:12px;background:linear-gradient(#2E4691,#0B1F55);border:2px solid var(--gold);border-radius:8px;margin:0 8px;position:relative;z-index:2}
+.pkpop .pap{position:relative;background:#FFFBEA;color:#1B2440;font-family:'Courier New',ui-monospace,monospace;padding:12px 14px 14px;margin:-3px 0 0;border-left:2px solid var(--ink);border-right:2px solid var(--ink);box-shadow:0 8px 0 rgba(0,0,0,.28)}
+.pkpop .pap::after{content:"";position:absolute;left:-2px;right:-2px;bottom:-10px;height:10px;background:linear-gradient(135deg,#FFFBEA 5px,transparent 0) 0 0/10px 10px,linear-gradient(225deg,#FFFBEA 5px,transparent 0) 0 0/10px 10px}
+.pkpop.on .pap{animation:prt .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes prt{from{clip-path:inset(0 0 100% 0);transform:translateY(-16px) rotate(-1.5deg)}to{clip-path:inset(0 0 -14px 0);transform:rotate(-1.5deg)}}
+.pkpop small{display:block;font-weight:800;letter-spacing:.08em;color:#E4262F;font-size:11px}
+.pkpop h4{margin:2px 0 4px;font-size:15px;line-height:1.25}.pkpop p{margin:0;font-size:13px;line-height:1.4;font-weight:700}
+.pkpop .ky{margin-top:7px;padding-top:6px;border-top:2px dashed #B9AE82;font-size:12px;font-weight:800;color:#0E8A55}
+.pkpop .go{margin-top:8px;font-family:var(--display);font-weight:800;font-size:.8rem;background:var(--red);color:#fff;border:0;border-radius:999px;padding:7px 14px;min-height:36px;cursor:pointer}
+.pkpop .px{position:absolute;top:6px;right:8px;background:none;border:0;font-weight:800;font-size:18px;cursor:pointer;color:#1B2440;line-height:1}
+@media(max-width:760px){.pkg{grid-template-columns:1fr}.pkv{max-width:360px;margin:0 auto;width:100%}.rcpw{height:230px}}
+@media(prefers-reduced-motion:reduce){.rcp{animation:none;transform:none}.pk.live .pkh .badge2{animation:none}.pkpop.on .pap{animation:none}}
 </style>
 </head>
 <body>
@@ -841,6 +883,22 @@ button.mt{cursor:pointer}button.mt:hover:not(.lock){transform:translateY(-4px)}b
       <div class="rides" id="drides" role="group" aria-label="Pilih wahana"></div>
       <div class="dpan" id="dpan" aria-live="polite"></div>
       <div class="dfoot">Jangan fast track: <b>dampingi customer</b> melewati wahana yang relevan. Closing adalah hasil, mendampingi adalah kewajiban.</div>
+    </div>
+  </div>
+  <div class="sec pk" id="pk" hidden>
+    <div class="pkc">
+      <div class="pkh"><span class="badge2" id="pkb">PEAK DAY 11–20 DES</span><h3>8 Trik Voucher Peak Day</h3><p id="pkp">Tonton 2 menit sebelum shift. Tiap trik muncul lagi sebagai struk pengingat.</p></div>
+      <div class="pkg">
+        <div class="pkv" id="pkv">
+          <video id="pkvid" controls playsinline preload="metadata" poster="peak-day-poster.jpg" src="peak-day-8-trik.mp4" aria-label="Video Top 8 Trik Voucher Peak Day, 2 menit"></video>
+        </div>
+        <div class="pkr">
+          <div class="prn" aria-hidden="true"><div class="slot"></div><div class="rcpw"><div class="rcp" id="rcp"></div></div></div>
+          <div class="pkch" id="pkch" role="group" aria-label="Loncat ke trik"></div>
+          <div class="pkk" id="pkk"></div>
+        </div>
+      </div>
+      <p class="pkf" id="pkf" aria-live="polite"></p>
     </div>
   </div>
   <div class="sec" id="mjbw"><div class="mjb" id="mjb"><span class="badge2">EVENT 1 SAMPAI 10 DESEMBER</span><h3>Mahjong Cuan Alpro 麻将</h3><p>Susun item 4 Senjata (GPO, RR, FCS ProMax, ED, Greenlist, Top Spender) jadi Hu. Pong, Chi, Kong, lawan tiga kompetitor fiksi. Empat putaran tiap hari.</p><div class="mjbt" id="mjbt" aria-hidden="true"></div><p><b id="mjbs"></b></p><div class="row"><button class="btn" id="mjgo" type="button">Main sekarang</button></div></div></div>
@@ -1898,7 +1956,7 @@ function lm(){
 ['y1','y2','y3','y4'].forEach(function(i){$('#'+i).addEventListener('input',lm)});lm();
 
 /* ===== badges ===== */
-var BD=[['tap','Juara Tap Cuan'],['kasir','Kasir Bintang'],['rak','Rak Sempurna'],['hit','Kilat Voucher'],['stn','Master Station'],['mem','Ingatan Emas'],['mit','Pemburu Hoax'],['sen','Master 4 Senjata'],['mj','Raja Mahjong Cuan']];
+var BD=[['tap','Juara Tap Cuan'],['kasir','Kasir Bintang'],['rak','Rak Sempurna'],['hit','Kilat Voucher'],['stn','Master Station'],['mem','Ingatan Emas'],['mit','Pemburu Hoax'],['sen','Master 4 Senjata'],['mj','Raja Mahjong Cuan'],['pk','Jagoan Peak Day']];
 var got={};try{got=JSON.parse(store('yec_bd')||'{}')}catch(e){got={}}
 function bdraw2(){$('#bdg').innerHTML=BD.map(function(b){return '<span class="bd'+(got[b[0]]?' on':'')+'"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#i-trophy"/></svg>'+b[1]+(got[b[0]]?'':' (terkunci)')+'</span>'}).join('')}
 function award(k){if(got[k])return;got[k]=1;store('yec_bd',JSON.stringify(got));bdraw2();confetti(70)}
@@ -2201,7 +2259,7 @@ var Q=['Hit L1 itu wajib, tapi senyum pertama itu gratis. Mulai dari sapaan.','S
 var TD=function(){var h=new Date().getHours();return h<11?'Semangat pagi!':h<15?'Semangat siang!':h<19?'Semangat sore!':'Semangat malam!'};
 var on=store('yec_mot')!=='0',shown=0,last=0,qi=Math.floor(Math.random()*Q.length),hide=0,gcap=5;
 var cb=$('#motc');cb.checked=on;cb.addEventListener('change',function(){on=cb.checked;store('yec_mot',on?'1':'0');if(on)setTimeout(quote,400)});
-function busyNow(){try{return !!((typeof G!=='undefined'&&G.run)||(typeof H!=='undefined'&&H.run))}catch(e){return false}}
+function busyNow(){try{return !!((typeof G!=='undefined'&&G.run)||(typeof H!=='undefined'&&H.run)||window.__pkBusy)}catch(e){return false}}
 function quote(){if(!on||document.hidden||busyNow()||shown>=16)return false;
  var b=$('#motb');qi=(qi+1+Math.floor(Math.random()*5))%Q.length;$('#mots').textContent=TD();$('#motp').textContent=Q[qi];b.classList.add('on');shown++;last=Date.now();
  clearTimeout(hide);hide=setTimeout(function(){b.classList.remove('on')},7500);return true}
@@ -2457,6 +2515,72 @@ $('#d1b').addEventListener('click',function(){var first=store('yec_d1x')!=='1';s
 })();
 
 
+
+/* ===== Peak Day ===== */
+(function(){
+var root=$('#pk');if(!root)return;
+var NOW=new Date(),inDec=NOW.getFullYear()===2026&&NOW.getMonth()===11,d=NOW.getDate(),fm=location.search.match(/[?&]peak(?:=(\d))?/);
+var phase=fm?(+fm[1]||1):(inDec&&d>=11&&d<=20?1:(inDec&&d>=21?2:0));
+if(!phase)return;
+root.hidden=false;if(phase===1)root.classList.add('live');
+var RMq=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+$('#pkb').textContent=phase===1?'LAGI BERLANGSUNG · 11–20 DES':'FASE TEBUS · PUTAR ULANG';
+$('#pkp').textContent=phase===1?'Tonton 2 menit sebelum shift. Tiap trik muncul lagi sebagai struk pengingat selama Peak Day.':'Peak Day sudah selesai. Fokus sekarang: bantu customer menebus voucher mulai 21 Des. Putar ulang kalau perlu.';
+var CH=[
+{t:7,c:'Pegangan',n:'PEGANGAN KASIR',h:'Hafalkan 4 hal ini dulu',p:'Dapat 11–20 Des: Rp10 ribu tiap Rp120 ribu belanja. Pakai mulai 21 Des. Berlaku 30 hari sejak tercetak. Cek selalu di POS.',k:'Dapat 11–20 Des, pakai mulai 21 Des'},
+{t:17,c:'1 · Rp120 pertama',n:'TRIK 1/8',h:'Kejar Rp120 ribu pertama',p:'Mulai dari kebutuhan customer yang belum diambil. Kejar peluang, bukan paksa orang belanja.',k:'Tidak butuh? Tetap layani dengan senang hati.'},
+{t:29,c:'2 · Tangga',n:'TRIK 2/8',h:'Tunjukkan tangga berikutnya',p:'Rp120rb = 1 voucher, Rp240rb = 2, Rp360rb = 3. Sebut dua angka terpisah: bayar lebih hari ini dan voucher untuk nanti.',k:'Jangan dicampur.',f:0},
+{t:41,c:'3 · Struk',n:'TRIK 3/8',h:'Bikin momen "wah" saat serahkan struk',p:'Struknya panjang, tapi yang penting vouchernya! Tunjuk jumlah voucher yang benar-benar tercetak dan tanggal mulai pakai.',k:'Sebut 21 Des sebelum customer bayar.',f:1},
+{t:53,c:'4 · Bayangkan',n:'TRIK 4/8',h:'Bantu customer bayangkan belanja berikutnya',p:'Contoh: belanja Rp100 ribu, 2 voucher x Rp10 ribu = potong Rp20 ribu, bayar Rp80 ribu.',k:'Sesuaikan dengan rencana customer, bukan sebaliknya.'},
+{t:65,c:'5 · Kapan balik?',n:'TRIK 5/8',h:'Tutup transaksi dengan "kapan balik?"',p:'Mulainya 21 Des, tidak harus persis tanggal itu. Batas pakai ada di struk, customer cukup membawa struknya.',k:'Tidak perlu titip struk atau minta nomor HP untuk alarm.'},
+{t:77,c:'6 · Ingatkan',n:'TRIK 6/8',h:'Ingatkan dengan manfaat jelas',p:'Hanya kalau customer setuju. Pakai WhatsApp resmi sesuai proses, prioritaskan customer dengan 3+ voucher.',k:'Satu customer, satu jalur reminder. Jangan dobel outlet dan pusat.'},
+{t:89,c:'7 · Bantu tebus',n:'TRIK 7/8',h:'Customer balik? Bantu tebus',p:'Cek voucher di POS, lalu tunjukkan hematnya: total sebelum potongan, voucher dipakai, total dibayar.',k:'Hemat harus terlihat di layar customer.',f:1},
+{t:101,c:'8 · BM ukur',n:'TRIK 8/8',h:'BM: ukur sampai tebus, bukan sampai cetak',p:'Fase DAPAT 11–20 Des, fase TEBUS mulai 21 Des. Hitung berapa customer benar-benar kembali dan berapa voucher batch Peak Day ditebus.',k:'Jangan putus alurnya di kasir. GAS!'}];
+var v=$('#pkvid'),pv=$('#pkv'),cur=-1,hideT=0,watched=store('yec_pkw')==='1';
+/* struk mengalir keluar dari printer */
+var LN=['Rp120 ribu pertama = 1 voucher','Rp240rb = 2, Rp360rb = 3 voucher','Tunjuk voucher di struk','2 voucher x Rp10rb = hemat Rp20rb','Mulai pakai 21 Des, 30 hari','Ingatkan hanya yang setuju','Bantu tebus, hemat terlihat','BM: ukur sampai TEBUS'];
+function paper(){var h='<div class="c h">APOTEK ALPRO</div><div class="c">STRUK PENGINGAT PEAK DAY</div><div class="c">11–20 DES 2026</div><hr>';
+ LN.forEach(function(x,i){h+='<div class="ln"><span>0'+(i+1)+' '+x+'</span><b>✓</b></div>'});
+ h+='<hr><div class="vc">VOUCHER Rp10 ribu</div><div class="vc">VOUCHER Rp10 ribu</div><div class="vc">VOUCHER Rp10 ribu</div><hr><div class="c">TERIMA KASIH. GAS!</div><div class="bar"></div><div class="c">· · · · · · · · · ·</div>';return h}
+$('#rcp').innerHTML='<div>'+paper()+'</div><div>'+paper()+'</div>';
+var KC=[['DAPAT','11–20 Des: 1 voucher Rp10 ribu tiap Rp120 ribu belanja bersih yang memenuhi syarat'],['PAKAI','Mulai 21 Des: 1 voucher tiap Rp50 ribu belanja berikutnya yang memenuhi syarat'],['BERLAKU','30 hari sejak tanggal yang tercetak di voucher'],['CEK','Selalu di POS: produk dan kombinasi yang memenuhi syarat']];
+$('#pkk').innerHTML=KC.map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('');
+function foot(){$('#pkf').textContent=watched?'Sudah ditonton sampai habis. Kamu jagoan Peak Day!':'Tonton sampai habis: +20 XP dan lencana Jagoan Peak Day.'}foot();
+/* bab */
+$('#pkch').innerHTML=CH.map(function(c,i){return '<button type="button" data-i="'+i+'">'+c.c+'</button>'}).join('');
+$$('#pkch button').forEach(function(b){b.addEventListener('click',function(){var c=CH[+b.getAttribute('data-i')];v.currentTime=c.t+.05;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})})});
+function chap(t){var r=-1;for(var i=0;i<CH.length;i++)if(t>=CH[i].t)r=i;return r}
+/* pop-out struk */
+var pop=document.createElement('div');pop.className='pkpop';pop.setAttribute('role','status');pop.setAttribute('aria-live','polite');document.body.appendChild(pop);
+function hidePop(){pop.classList.remove('on')}
+function showPop(html,ms){pop.innerHTML='<div class="sl"></div><div class="pap"><button type="button" class="px" aria-label="Tutup struk">×</button>'+html+'</div>';
+ pop.classList.remove('on');void pop.offsetWidth;pop.classList.add('on');clearTimeout(hideT);hideT=setTimeout(hidePop,ms||8000);
+ $('.px',pop).addEventListener('click',hidePop)}
+function tip(i){var c=CH[i];showPop('<small>'+c.n+'</small><h4>'+c.h+'</h4><p>'+c.p+'</p><div class="ky">KUNCI: '+c.k+'</div>',9000)}
+/* struk berhamburan dari video */
+function spill(n){if(RMq||!pv.animate)return;for(var i=0;i<n;i++)(function(i){var s=document.createElement('div');s.className='slip';pv.appendChild(s);
+ var dx=(Math.random()-.5)*pv.clientWidth*.9,up=pv.clientHeight*(.35+Math.random()*.4),r=(Math.random()-.5)*140;
+ var a=s.animate([{transform:'translate(-50%,0) rotate(0)',opacity:0},{opacity:1,offset:.15},{transform:'translate(calc(-50% + '+dx+'px),-'+up+'px) rotate('+r+'deg)',opacity:0}],{duration:1500+Math.random()*900,delay:i*90,easing:'cubic-bezier(.2,.7,.3,1)',fill:'forwards'});
+ a.onfinish=function(){try{s.remove()}catch(e){}}})(i)}
+function onTime(){var i=chap(v.currentTime);var chips=$$('#pkch button');chips.forEach(function(b,k){b.classList.toggle('on',k===i)});
+ if(i!==cur){var was=cur;cur=i;if(i>=0&&!v.paused&&i!==was){tip(i);if(CH[i].f===1){spill(7);if(window.confetti)confetti(40)}else spill(3)}}}
+v.addEventListener('timeupdate',onTime);v.addEventListener('seeked',onTime);
+v.addEventListener('play',function(){window.__pkBusy=true;cur=chap(v.currentTime);var i=cur;if(i>=0)tip(i)});
+v.addEventListener('pause',function(){window.__pkBusy=false});
+v.addEventListener('ended',function(){window.__pkBusy=false;hidePop();spill(10);if(window.confetti)confetti(90);
+ if(!watched){watched=true;store('yec_pkw','1');if(window.addXP)addXP(20,'nonton 8 Trik Peak Day');if(typeof award==='function')award('pk');foot()}});
+v.addEventListener('error',function(){$('#pkf').textContent='Video belum bisa dimuat di perangkat ini. Coba buka lewat tautan resmi di GitHub Pages.'});
+/* pengingat struk berkala saat Peak Day */
+if(phase===1){var RT=[0,2,3,4,5,6,7,8],k0=Math.floor(Math.random()*RT.length),KEY='yec_pkr';
+ function today(){var n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate()}
+ function remind(){var g=(store(KEY)||'').split('|'),c=g[0]===today()?+g[1]||0:0;
+  var mb=$('#motb');var busy=window.__pkBusy||document.hidden||c>=6||(mb&&mb.classList.contains('on'))||(window.__mj&&window.__mj.G&&!window.__mj.G.over&&$('#mjtable')&&!$('#mjtable').hidden);
+  if(!busy){var i=RT[k0%RT.length]||1;if(i<1)i=1;k0++;var cc=CH[i];store(KEY,today()+'|'+(c+1));
+   showPop('<small>STRUK PENGINGAT · PEAK DAY</small><h4>'+cc.h+'</h4><p>'+cc.p+'</p><div class="ky">KUNCI: '+cc.k+'</div><button type="button" class="go">Tonton videonya</button>',10000);
+   var b=$('.go',pop);if(b)b.addEventListener('click',function(){hidePop();location.hash='#hal-1';setTimeout(function(){root.scrollIntoView({behavior:RMq?'auto':'smooth',block:'start'})},350)})}
+  setTimeout(remind,(95+Math.random()*70)*1000)}
+ setTimeout(remind,45000)}
+})();
 
 /* ===== Mahjong Cuan ===== */
 var MJE=(function(){
